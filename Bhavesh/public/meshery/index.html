@@ -17,15 +17,15 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,Bl
 a{color:#60a5fa}
 header{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.97);border-bottom:1px solid var(--line);padding:12px 14px}
 .wrap{max-width:920px;margin:0 auto;padding:0 14px 60px}
-h1{font-size:22px;margin:0 0 2px}
+h1{font-size:26px;margin:0 0 2px;letter-spacing:-.02em}
 .sub{color:var(--mut);font-size:13px;margin:0 0 10px}
 .topnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px}
-.topnav a{display:inline-block;background:#1f2937;border:1px solid #374151;border-radius:99px;padding:6px 14px;color:#e5e7eb;text-decoration:none;font-size:14px}
+.topnav a{display:inline-block;background:#1f2937;border:1px solid #374151;border-radius:99px;padding:6px 14px;color:#e5e7eb;text-decoration:none;font-size:14px;transition:background .15s ease,border-color .15s ease}
 .topnav a:hover{background:#374151}
 .topnav a.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
-.stat b{font-size:26px;display:block;line-height:1.1}
+.stat b{font-size:30px;display:block;line-height:1.1;letter-spacing:-.02em}
 .stat span{color:var(--mut);font-size:12px}
 .stat .g{color:var(--acc)}
 .stat .a{color:var(--amber)}
@@ -36,8 +36,9 @@ h1{font-size:22px;margin:0 0 2px}
 h2{font-size:18px;margin:28px 0 4px}
 h2 .cnt{color:var(--mut);font-size:14px;font-weight:400}
 .secsub{color:var(--mut);font-size:13px;margin:0 0 4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:14px}
-.card h3{margin:0 0 6px;font-size:16px;line-height:1.35}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:16px;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);border-color:#374151;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.card h3{margin:0 0 6px;font-size:17px;line-height:1.35}
 .card h3 a{color:#e5e7eb;text-decoration:none}
 .card h3 a:hover{color:#60a5fa;text-decoration:underline}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
@@ -65,7 +66,6 @@ footer{color:var(--mut);font-size:12px;margin-top:28px;text-align:center;line-he
     <nav class="topnav">
       <a href="https://thebhavesh.online">🏠 Portfolio</a>
       <a href="/meshery/" class="on">☸️ Meshery — GSoC log</a>
-      <a href="/hack/">🛡️ Hack Checklist</a>
     </nav>
   </div>
 </header>
