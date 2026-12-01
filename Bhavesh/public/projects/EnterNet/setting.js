@@ -66,6 +66,36 @@ document.getElementById("clearHistoryBtn").addEventListener("click", () => {
     document.getElementById("historyFeedback").hidden = false;
 });
 
+// Reset demo data: two taps to confirm, so a stray click cannot wipe
+// My List, progress, ratings and history. Settings stay untouched.
+const resetBtn = document.getElementById("resetDataBtn");
+const resetFeedback = document.getElementById("resetFeedback");
+let resetArmed = false;
+let resetTimer = null;
+
+resetBtn.addEventListener("click", () => {
+    if (!resetArmed) {
+        resetArmed = true;
+        resetBtn.textContent = "Tap again to confirm reset";
+        resetTimer = setTimeout(() => {
+            resetArmed = false;
+            resetBtn.textContent = "Reset demo data";
+        }, 4000);
+        return;
+    }
+    clearTimeout(resetTimer);
+    resetArmed = false;
+    resetBtn.textContent = "Reset demo data";
+    ["enternet.mylist", "enternet.progress", "enternet.ratings", "enternet.history"].forEach((key) => {
+        try { localStorage.removeItem(key); } catch (error) { /* Ignore storage failures. */ }
+    });
+    localStorage.setItem("enternet.historyCleared", "true");
+    resetFeedback.hidden = false;
+    if (window.EnterNet && window.EnterNet.showToast) {
+        window.EnterNet.showToast("Demo data reset.", "info");
+    }
+});
+
 document.getElementById("signOutBtn").addEventListener("click", () => {
     sessionStorage.removeItem("enternet.signedIn");
     localStorage.removeItem("enternet.username");
