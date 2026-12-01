@@ -1,0 +1,447 @@
+/* EnterNet — shared navigation extras: animated nav search, notifications
+   dropdown, profile switcher and toasts.
+   Loaded after the page stylesheet so it reuses that page's --accent,
+   --surface, --surface-2, --border, --text and --muted tokens. The same
+   tokens exist on every page, so this file works unchanged on home, watch,
+   account, history and settings. No icon font dependency — icons are inline
+   SVG / text glyphs. */
+
+/* ---------- Right-hand nav cluster ---------- */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---------- Animated search ---------- */
+.nav-search {
+    display: flex;
+    align-items: center;
+    width: 38px;
+    overflow: hidden;
+    background-color: var(--surface);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: width 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-search.active {
+    width: 250px;
+    border-color: var(--accent);
+    background-color: var(--surface-2);
+}
+
+.nav-search-btn,
+.nav-search-clear {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.nav-search-btn:hover,
+.nav-search-clear:hover {
+    color: var(--text);
+}
+
+.nav-search-btn svg,
+.nav-search-clear svg {
+    display: block;
+}
+
+.nav-search-clear {
+    display: none;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.nav-search.active .nav-search-clear {
+    display: flex;
+}
+
+.nav-search-input {
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    padding: 9px 0;
+}
+
+.nav-search-input::placeholder {
+    color: #7d7466;
+}
+
+/* ---------- Dropdowns (notifications + profile) ---------- */
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-icon-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-icon-btn:hover,
+.nav-icon-btn[aria-expanded="true"] {
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.nav-icon-btn svg {
+    display: block;
+}
+
+.badge-dot {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent);
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    display: none;
+    flex-direction: column;
+    min-width: 220px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    z-index: 1200;
+    animation: dropdownIn 0.22s ease forwards;
+}
+
+.dropdown-menu.open {
+    display: flex;
+}
+
+@keyframes dropdownIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-header {
+    padding: 13px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+}
+
+.notif-menu {
+    width: 320px;
+}
+
+.notif-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.2s ease;
+}
+
+.notif-item:last-child {
+    border-bottom: none;
+}
+
+.notif-item:hover {
+    background-color: var(--surface-2);
+}
+
+.notif-item img {
+    width: 52px;
+    height: 36px;
+    flex: 0 0 auto;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.notif-text {
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+.notif-text strong {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.notif-text em {
+    display: block;
+    margin-top: 2px;
+    font-style: normal;
+    font-size: 0.76rem;
+    color: var(--muted);
+}
+
+/* ---------- Profile switcher ---------- */
+.profile-avatar {
+    display: block;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.profile-avatar:hover,
+.profile-avatar[aria-expanded="true"] {
+    border-color: var(--accent);
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-menu {
+    width: 230px;
+}
+
+.profile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.profile-option:hover {
+    background-color: var(--surface-2);
+}
+
+.profile-option.active-profile {
+    background-color: rgba(232, 182, 76, 0.14);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.profile-option img {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.menu-actions {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 10px;
+}
+
+.menu-actions a {
+    padding: 9px 10px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.menu-actions a:hover {
+    color: var(--text);
+    background-color: var(--surface-2);
+}
+
+/* ---------- Toasts ---------- */
+.toast-container {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: min(360px, calc(100vw - 48px));
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+    transform: translateX(-120%);
+    animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastIn {
+    to { transform: translateX(0); }
+}
+
+.toast.hide {
+    animation: toastOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastOut {
+    to { transform: translateX(-120%); opacity: 0; }
+}
+
+.toast.error {
+    border-left-color: #e07856;
+}
+
+.toast.info {
+    border-left-color: var(--muted);
+}
+
+.toast-mark {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.toast.error .toast-mark {
+    background-color: #e07856;
+    color: #fff;
+}
+
+.toast.info .toast-mark {
+    background-color: var(--muted);
+    color: var(--bg);
+}
+
+/* ---------- Mobile drawer: profile + notifications ---------- */
+.mnav .b {
+    overflow-y: auto;
+}
+
+.drawer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.drawer-heading {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.drawer-section .profile-option {
+    padding: 9px 8px;
+}
+
+.drawer-section .notif-item {
+    padding: 9px 8px;
+    border-bottom: none;
+    border-radius: 8px;
+}
+
+.drawer-section .notif-item img {
+    width: 46px;
+    height: 32px;
+}
+
+/* ---------- Narrow desktop: keep the header from crowding ---------- */
+@media (max-width: 900px) {
+    .nav-search.active {
+        width: 180px;
+    }
+
+    .nav-links a {
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 700px) {
+    .nav-actions {
+        gap: 6px;
+    }
+
+    .nav-right {
+        gap: 8px;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+body.reduce-motion .nav-search,
+body.reduce-motion .dropdown-menu,
+body.reduce-motion .toast {
+    animation: none;
+    transition: none;
+}
+
+body.reduce-motion .toast {
+    transform: none;
+}
