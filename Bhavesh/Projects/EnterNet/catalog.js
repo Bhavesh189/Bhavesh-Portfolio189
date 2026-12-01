@@ -14,6 +14,7 @@ window.EnterNetCatalog = (function () {
             year: 2022,
             genre: "Action · Crime",
             genres: ["Action", "Crime"],
+            badge: "No. 1 Trending",
             poster: "b.jpg",
             desc: "Two years into his war on crime, Batman ventures into Gotham City's underworld when a sadistic killer leaves a trail of cryptic clues aimed at the city's elite."
         },
@@ -23,6 +24,7 @@ window.EnterNetCatalog = (function () {
             year: 2025,
             genre: "Horror · Mystery",
             genres: ["Horror", "Mystery"],
+            badge: "New arrival",
             poster: "l.jpg",
             desc: "A radio jockey and his crew spend a night inside a haunted village mansion, where every broadcast seems to wake something that was listening."
         },
@@ -50,6 +52,7 @@ window.EnterNetCatalog = (function () {
             year: 2025,
             genre: "Crime · Thriller",
             genres: ["Crime", "Thriller"],
+            badge: "New arrival",
             poster: "y.jpg",
             desc: "Two strangers' lives collide after a single night, unravelling a chain of events neither of them can escape."
         },
