@@ -126,6 +126,8 @@
         closeDropdowns();
         closeMobileDrawer();
         showToast("Switched profile to " + selected + ".");
+        // Pages that show profile data (Account) re-render on this event.
+        window.dispatchEvent(new CustomEvent("enternet:profile-changed", { detail: { profile: selected } }));
     });
 
     // ---------- Dropdowns ----------
