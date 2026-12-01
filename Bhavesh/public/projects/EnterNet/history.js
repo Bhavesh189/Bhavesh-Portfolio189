@@ -32,6 +32,18 @@ function showEmpty() {
     clearButton.style.cursor = "default";
 }
 
+// ---------- Stats strip (real data from this browser) ----------
+function renderStats() {
+    const watched = window.EnterNetCatalog.loadHistory().length;
+    const inProgress = window.EnterNetCatalog.continueWatching().length;
+    const rated = Object.keys(window.EnterNetCatalog.loadRatings()).length;
+    document.getElementById("statWatched").textContent = watched;
+    document.getElementById("statProgress").textContent = inProgress;
+    document.getElementById("statRated").textContent = rated;
+}
+
+renderStats();
+
 // Titles watched in this browser, newest first. They use the same row
 // markup as the demo entries, with "In progress" when playback was left
 // unfinished (see Continue Watching on the home page).
@@ -73,7 +85,16 @@ function renderWatchedEntries() {
 
         const status = document.createElement("span");
         status.className = "status";
-        status.textContent = progress[entry.slug] ? "In progress" : "Completed";
+        const entryProgress = progress[entry.slug];
+        status.textContent = entryProgress ? "In progress" : "Completed";
+        if (entryProgress && entryProgress.d > 0) {
+            const bar = document.createElement("div");
+            bar.className = "history-progress";
+            const fill = document.createElement("span");
+            fill.style.width = `${Math.round((entryProgress.t / entryProgress.d) * 100)}%`;
+            bar.append(fill);
+            info.append(bar);
+        }
 
         row.append(img, info, status);
         historyList.prepend(row);
@@ -101,4 +122,5 @@ clearButton.addEventListener("click", () => {
     localStorage.setItem("enternet.historyCleared", "true");
     window.EnterNetCatalog.clearHistory();
     showEmpty();
+    renderStats();
 });
