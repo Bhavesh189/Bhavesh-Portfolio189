@@ -93,6 +93,18 @@
         <button class="chip" data-status="stuck" type="button">Stuck</button>
         <button class="chip" data-status="done" type="button">Done</button>
       </div>
+      <div class="toolbar-row">
+        <div class="status-filters" id="categoryFilters" role="group" aria-label="Filter by category"></div>
+        <label class="sort-wrap">
+          <span class="visually-hidden">Sort tasks</span>
+          <select id="sortSelect" aria-label="Sort tasks">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="followers">Most followed</option>
+            <option value="due">Due soonest</option>
+          </select>
+        </label>
+      </div>
       <label class="search">
         <span class="visually-hidden">Search tasks</span>
         <input type="search" id="searchInput" placeholder="Search tasks or people&hellip;" aria-label="Search tasks">
@@ -111,6 +123,11 @@
       <button class="btn btn-ghost btn-small" id="resetDemoBtn" type="button">Restore sample tasks</button>
     </footer>
   </main>
+
+  <!-- Task detail dialog -->
+  <dialog class="dialog dialog-wide" id="taskDialog">
+    <div id="taskDetail"></div>
+  </dialog>
 
   <!-- Identity dialog -->
   <dialog class="dialog" id="identityDialog">
