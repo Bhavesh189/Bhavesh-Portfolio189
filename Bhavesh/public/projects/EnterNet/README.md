@@ -6,15 +6,15 @@ Live demo: **https://bhavesh189.github.io/EnterNet/home.html**
 
 ## What it does
 
-- **Sign-in page** (`index.html`): floating-label username/password form with a "remember me" option, a loading spinner on the button, and toast notifications for success and failure. Only the username is remembered (in `localStorage`); the password is never stored. A public demo account is shown on the page, and "Create a demo account" fills it in with one click. Failed sign-ins show an inline error instead of an alert.
-- **Home page** (`home.html`): "EnterNet" branding, a featured-title carousel, live search across titles and genres with one-tap genre chips, and scrolling rows ("Continue Watching", "Top picks for you", "My List", "Hollywood", "Indian cinema"). Every card links to the watch page for that title. A hamburger drawer replaces the top nav on mobile.
-- **Continue Watching**: playback position is saved while watching, so a half-watched title reappears on the home page with a progress bar — opening it resumes where it stopped. Finishing a title (or tapping ×) removes it.
-- **My List**: any title can be saved from its watch page ("+ My List") and shows up in the My List row on the home page and in the nav. Saved titles persist in `localStorage`.
+- **Sign-in page** (`index.html`): floating-label username/password form with a show/hide password toggle, a custom gold "remember me" checkbox, a loading spinner on the button, and toast notifications for success and failure. Only the username is remembered (in `localStorage`); the password is never stored. A public demo account is shown on the page, and "Create a demo account" fills it in with one click. Failed sign-ins show an inline error instead of an alert.
+- **Home page** (`home.html`): "EnterNet" branding, a featured-title carousel with arrows, dots and auto-advance (pauses on hover and when the tab is hidden), live search across titles and genres with one-tap genre chips, and scrolling rows ("Continue Watching", "Top picks for you", "My List", "Hollywood", "Indian cinema") with desktop scroll buttons. Every card links to the watch page for that title. A hamburger drawer replaces the top nav on mobile.
+- **Continue Watching**: playback position is saved while watching, so a half-watched title reappears on the home page with a progress bar and a "Resume · 12:34 left" label — opening it resumes where it stopped. Finishing a title (or tapping ×) removes it.
+- **My List**: any title can be saved from its watch page ("+ My List") or straight from a hero slide, and shows up in the My List row on the home page and in the nav. Saved titles persist in `localStorage`. Cards carry a gold badge for featured titles ("No. 1 Trending", "New arrival") and show your star rating once rated.
 - **Navigation everywhere**: every page shares the same header — an animated search box (expands on click; filters the catalogue on Home, jumps to Home with the query from other pages), a notifications dropdown with real catalogue news, and a profile switcher (Bhavesh / Kids / Guest) that persists across pages. The mobile drawer carries the same profile and notification sections.
-- **Watch page** (`watch.html`): an HTML5 video player that plays the 30-second sample clip, with the title, year, genre and synopsis loaded from the `?title=` parameter, a 1–5 star rating saved per title, a My List toggle, plus a "More like this" grid. If "Autoplay next title" is enabled in Settings, the next catalogue title starts when the clip ends.
-- **History page** (`history.html`): previously watched titles with watched-on dates. Each row links back to its watch page, and "Clear history" empties the list (remembered in `localStorage`). Titles actually watched in this browser appear at the top, marked "In progress" or "Completed".
-- **Account page** (`account.html`): a demo profile card (avatar, name, plan, member details) with working sign-out.
-- **Settings page** (`setting.html`): real, persisted preferences — autoplay next title, reduce motion (pauses the home carousel), clear watch history, and sign out. Preferences live in `localStorage` under `enternet.settings` and are honoured by the home and watch pages.
+- **Watch page** (`watch.html`): a custom video player (no native browser controls) with a big centre play button, click-to-seek progress bar with buffered indicator, 10-second skip buttons, volume slider and mute, fullscreen, auto-hiding controls, and keyboard shortcuts (Space/K play-pause, arrows seek, F fullscreen, M mute). It plays the 30-second sample clip, with the title, year, genre pills and synopsis loaded from the `?title=` parameter, a 1–5 star rating saved per title, a My List toggle, plus a "More like this" grid. When the clip ends, an end card offers replay or the next title — with a 5-second autoplay countdown if "Autoplay next title" is enabled in Settings.
+- **History page** (`history.html`): previously watched titles with watched-on dates, a stats strip (titles watched, in progress, titles rated), and a gold progress bar on unfinished titles. Each row links back to its watch page, and "Clear history" empties the list (remembered in `localStorage`). Titles actually watched in this browser appear at the top, marked "In progress" or "Completed".
+- **Account page** (`account.html`): a profile card that follows the active profile (Bhavesh / Kids / Guest) — avatar, name, plan and details change with the switcher in the nav or on the card itself — plus live stats (My List, titles watched, titles rated) and working sign-out.
+- **Settings page** (`setting.html`): real, persisted preferences — autoplay next title, reduce motion (pauses the home carousel), clear watch history, reset all demo data (two taps to confirm; settings stay untouched), and sign out. Preferences live in `localStorage` under `enternet.settings` and are honoured by the home and watch pages.
 
 ## How the data works
 
@@ -41,11 +41,11 @@ EnterNet/
 ├── catalog.js      # Shared catalogue + localStorage helpers (My List, progress, ratings, history)
 ├── nav.js          # Shared navigation: toasts, nav search, notifications, profile switcher
 ├── s.js            # Sign-in logic (demo credentials, loader, toasts, inline errors)
-├── home.js         # Mobile nav, live search, genre chips, Continue Watching, My List
-├── watch.js        # Mobile nav, resume playback, My List toggle, star rating, autoplay-next
+├── home.js         # Mobile nav, hero carousel, live search, genre chips, Continue Watching, My List, row scroll buttons
+├── watch.js        # Mobile nav, custom player controls, resume playback, My List toggle, star rating, end card + autoplay-next
 ├── history.js      # Mobile nav, clear-history, watched titles from this browser
-├── account.js      # Animated grid background, mobile drawer, sign-out
-├── setting.js      # Settings toggles + persistence
+├── account.js      # Animated grid background, mobile drawer, profile-aware card, sign-out
+├── setting.js      # Settings toggles + persistence, clear history, reset demo data
 ├── nav.css         # Shared nav extras: animated search, dropdowns, profile, toasts
 ├── st.css          # Sign-in page styles
 ├── s.css           # Home page styles
