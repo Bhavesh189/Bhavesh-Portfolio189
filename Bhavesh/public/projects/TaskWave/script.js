@@ -18,6 +18,7 @@ const STATUSES = {
   "done":        { label: "Done",        defaultProgress: 100 },
 };
 const STATUS_ORDER = ["planned", "started", "in-progress", "stuck", "done"];
+const CATEGORIES = ["Work", "Study", "Health", "Home", "Personal", "Side Project"];
 
 /* ---------- Sample data (first visit only) ---------- */
 function sampleTasks() {
@@ -41,6 +42,10 @@ function sampleTasks() {
       createdAt: hoursAgo(52),
       followers: 14,
       followedByMe: false,
+      comments: [
+        { at: hoursAgo(28), author: "Priya Nair", text: "The welcome checklist is the part everyone skips — good call building it first." },
+        { at: hoursAgo(5), author: "Maya Chen", text: "Checklist is in. Two screens to go." },
+      ],
       updates: [
         { at: hoursAgo(52), status: "planned", note: "Scoped the flow with design. Three screens, one email step." },
         { at: hoursAgo(30), status: "started", note: "First screen built and wired to the signup API." },
@@ -94,6 +99,9 @@ function sampleTasks() {
       createdAt: hoursAgo(96),
       followers: 31,
       followedByMe: false,
+      comments: [
+        { at: hoursAgo(30), author: "Sofia Rossi", text: "Export as CSV is exactly what I needed for my own tracker — stealing this idea." },
+      ],
       updates: [
         { at: hoursAgo(96), status: "planned", note: "Sketched the layout on paper. Categories: food, rent, transport, fun." },
         { at: hoursAgo(70), status: "started", note: "Expense form works, data saves to localStorage." },
@@ -108,6 +116,8 @@ function sampleTasks() {
 let state = loadState();
 let view = "all";            // all | following | mine
 let statusFilter = "all";
+let categoryFilter = "all";
+let sortMode = "newest";     // newest | oldest | followers | due
 let searchQuery = "";
 const openJourneys = new Set();   // task ids with the timeline expanded
 const openUpdateForms = new Set(); // task ids with the update form open
@@ -117,12 +127,50 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.tasks)) return parsed;
+      if (parsed && Array.isArray(parsed.tasks)) {
+        return {
+          identity: typeof parsed.identity === "string" ? parsed.identity : "",
+          tasks: parsed.tasks
+            .filter((t) => t && typeof t.id === "string" && typeof t.title === "string")
+            .map(normalizeTask),
+        };
+      }
     }
   } catch (error) {
     console.warn("TaskWave: could not read saved data, starting fresh.", error);
   }
-  return { identity: "", tasks: sampleTasks() };
+  return { identity: "", tasks: sampleTasks().map(normalizeTask) };
+}
+
+/* Fill in safe defaults for any field an older or hand-edited saved record
+   is missing, so one bad record can never blank the whole board. */
+function normalizeTask(task) {
+  const status = STATUSES[task.status] ? task.status : "planned";
+  const updates = Array.isArray(task.updates)
+    ? task.updates.filter((u) => u && STATUSES[u.status] && typeof u.at === "string")
+    : [];
+  return {
+    ...task,
+    author: typeof task.author === "string" && task.author.trim() ? task.author : "Guest",
+    details: typeof task.details === "string" ? task.details : "",
+    category: typeof task.category === "string" ? task.category : "Personal",
+    due: typeof task.due === "string" && /^\d{4}-\d{2}-\d{2}$/.test(task.due) ? task.due : "",
+    status,
+    progress: Number.isFinite(task.progress)
+      ? Math.min(100, Math.max(0, task.progress))
+      : STATUSES[status].defaultProgress,
+    createdAt: typeof task.createdAt === "string" && !Number.isNaN(Date.parse(task.createdAt))
+      ? task.createdAt
+      : new Date().toISOString(),
+    followers: Number.isFinite(task.followers) ? Math.max(0, task.followers) : 0,
+    followedByMe: task.followedByMe === true,
+    comments: Array.isArray(task.comments)
+      ? task.comments.filter((c) => c && typeof c.text === "string" && typeof c.author === "string")
+      : [],
+    updates: updates.length
+      ? updates
+      : [{ at: new Date().toISOString(), status, note: "Task posted." }],
+  };
 }
 
 function saveState() {
@@ -150,8 +198,8 @@ function initials(name) {
     .trim()
     .split(/\s+/)
     .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join("");
+    .map((part) => (part[0] || "").toUpperCase())
+    .join("") || "?";
 }
 
 function uid() {
@@ -211,15 +259,25 @@ function renderBoard() {
 
 function visibleTasks() {
   const query = searchQuery.trim().toLowerCase();
-  return state.tasks
+  const list = state.tasks
     .filter((task) => {
       if (view === "following" && !task.followedByMe) return false;
       if (view === "mine" && !isMine(task)) return false;
       if (statusFilter !== "all" && task.status !== statusFilter) return false;
+      if (categoryFilter !== "all" && task.category !== categoryFilter) return false;
       if (query && !(task.title + " " + task.details + " " + task.author).toLowerCase().includes(query)) return false;
       return true;
-    })
-    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    });
+  const byCreatedDesc = (a, b) => new Date(b.createdAt) - new Date(a.createdAt);
+  if (sortMode === "oldest") return list.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+  if (sortMode === "followers") return list.sort((a, b) => (b.followers - a.followers) || byCreatedDesc(a, b));
+  if (sortMode === "due") return list.sort((a, b) => {
+    if (!a.due && !b.due) return byCreatedDesc(a, b);
+    if (!a.due) return 1;
+    if (!b.due) return -1;
+    return (a.due < b.due ? -1 : a.due > b.due ? 1 : 0) || byCreatedDesc(a, b);
+  });
+  return list.sort(byCreatedDesc);
 }
 
 function taskCard(task) {
@@ -235,7 +293,7 @@ function taskCard(task) {
       <div class="task-meta">
         <span class="task-author">${escapeHtml(task.author)}</span>
         <span class="task-time"> &middot; ${escapeHtml(relativeTime(task.createdAt))}</span>
-        <h3 class="task-title">${escapeHtml(task.title)}</h3>
+        <h3 class="task-title"><button type="button" class="task-title-btn" data-action="detail">${escapeHtml(task.title)}</button></h3>
       </div>
       <span class="status status-${task.status}">${STATUSES[task.status].label}</span>
     </div>
@@ -259,6 +317,9 @@ function taskCard(task) {
       <button type="button" class="action-btn" data-action="update">Post update</button>
       <button type="button" class="action-btn" data-action="journey">
         ${journeyOpen ? "Hide journey" : "View journey"} (${task.updates.length})
+      </button>
+      <button type="button" class="action-btn" data-action="detail">
+        Details${task.comments.length ? ` (${task.comments.length})` : ""}
       </button>
       ${isMine(task) ? `<button type="button" class="action-btn danger" data-action="delete">Delete</button>` : ""}
     </div>
@@ -316,6 +377,71 @@ function renderFeed() {
   $("#followingCount").textContent = state.tasks.filter((t) => t.followedByMe).length;
 }
 
+/* ---------- Task detail & comments ---------- */
+function taskDetailHtml(task) {
+  const due = formatDue(task.due);
+  const comments = task.comments.map((comment) => `
+    <li class="comment">
+      <div class="comment-head">
+        <span class="comment-author">${escapeHtml(comment.author)}</span>
+        <span class="comment-time">${escapeHtml(relativeTime(comment.at))}</span>
+      </div>
+      <p class="comment-text">${escapeHtml(comment.text)}</p>
+    </li>`).join("");
+  return `
+  <div class="detail-head-row">
+    <h2 class="section-title detail-title">${escapeHtml(task.title)}</h2>
+    <span class="status status-${task.status}">${STATUSES[task.status].label}</span>
+  </div>
+  <p class="detail-byline">By ${escapeHtml(task.author)} &middot; ${escapeHtml(relativeTime(task.createdAt))}</p>
+  ${task.details ? `<p class="task-desc">${escapeHtml(task.details)}</p>` : ""}
+  <div class="task-tags">
+    <span class="tag">${escapeHtml(task.category)}</span>
+    ${due ? `<span class="tag tag-due${due.overdue ? " is-overdue" : ""}">${escapeHtml(due.text)}</span>` : ""}
+    <span class="tag">${task.followers} follower${task.followers === 1 ? "" : "s"}</span>
+    <span class="tag">${task.progress}% complete</span>
+  </div>
+  <div class="progress-track" role="progressbar" aria-valuenow="${task.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress on ${escapeHtml(task.title)}">
+    <div class="progress-fill" style="width: ${task.progress}%"></div>
+  </div>
+  <div class="detail-actions">
+    <button type="button" class="btn ${task.followedByMe ? "btn-ghost" : "btn-primary"} btn-small" data-detail-action="follow">
+      ${task.followedByMe ? "Following ✓" : "＋ Follow journey"}
+    </button>
+    <button type="button" class="btn btn-ghost btn-small" data-detail-action="close">Close</button>
+  </div>
+  ${journeyHtml(task)}
+  <h3 class="detail-subtitle">Comments (${task.comments.length})</h3>
+  ${task.comments.length
+    ? `<ol class="comments">${comments}</ol>`
+    : `<p class="detail-empty">No comments yet — ask a question or cheer them on.</p>`}
+  <form class="comment-form" data-comment-form="${task.id}">
+    <label class="field">
+      <span class="field-label">Add a comment as ${escapeHtml(myName())}</span>
+      <textarea name="comment" rows="2" maxlength="300" placeholder="e.g. How is the checklist going?" required></textarea>
+    </label>
+    <button class="btn btn-primary btn-small" type="submit">Post comment</button>
+  </form>`;
+}
+
+function openTaskDetail(taskId) {
+  const task = state.tasks.find((t) => t.id === taskId);
+  if (!task) return;
+  $("#taskDetail").innerHTML = taskDetailHtml(task);
+  $("#taskDetail").dataset.taskId = task.id;
+  $("#taskDialog").showModal();
+}
+
+function refreshTaskDetail() {
+  const detail = $("#taskDetail");
+  const task = state.tasks.find((t) => t.id === detail.dataset.taskId);
+  if (!task) {
+    $("#taskDialog").close();
+    return;
+  }
+  detail.innerHTML = taskDetailHtml(task);
+}
+
 function renderAll() {
   renderIdentity();
   renderBoard();
@@ -340,6 +466,7 @@ function addTask(event) {
     createdAt: new Date().toISOString(),
     followers: 0,
     followedByMe: true,
+    comments: [],
     updates: [{ at: new Date().toISOString(), status, note: "Task posted." }],
   };
   state.tasks.unshift(task);
@@ -347,10 +474,12 @@ function addTask(event) {
   event.target.reset();
   view = "all";
   statusFilter = "all";
+  categoryFilter = "all";
   searchQuery = "";
   $("#searchInput").value = "";
   syncViewButtons();
   syncStatusChips();
+  renderCategoryChips();
   renderAll();
   const card = document.querySelector(`[data-task-id="${task.id}"]`);
   if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -374,6 +503,8 @@ function handleFeedClick(event) {
     } else if (action === "journey") {
       openJourneys.has(task.id) ? openJourneys.delete(task.id) : openJourneys.add(task.id);
       renderFeed();
+    } else if (action === "detail") {
+      openTaskDetail(task.id);
     } else if (action === "delete") {
       if (window.confirm(`Delete "${task.title}"? This cannot be undone.`)) {
         state.tasks = state.tasks.filter((t) => t.id !== task.id);
@@ -446,6 +577,18 @@ function setStatusFilter(next) {
   renderFeed();
 }
 
+function renderCategoryChips() {
+  $("#categoryFilters").innerHTML =
+    `<button class="chip${categoryFilter === "all" ? " is-active" : ""}" data-category="all" type="button">All categories</button>` +
+    CATEGORIES.map((c) => `<button class="chip${categoryFilter === c ? " is-active" : ""}" data-category="${c}" type="button">${c}</button>`).join("");
+}
+
+function setCategoryFilter(next) {
+  categoryFilter = next;
+  renderCategoryChips();
+  renderFeed();
+}
+
 /* ---------- Identity dialog ---------- */
 function openIdentityDialog() {
   const dialog = $("#identityDialog");
@@ -483,6 +626,47 @@ function init() {
     renderFeed();
   });
 
+  renderCategoryChips();
+  $("#categoryFilters").addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-category]");
+    if (chip) setCategoryFilter(chip.dataset.category);
+  });
+  $("#sortSelect").addEventListener("change", (event) => {
+    sortMode = event.target.value;
+    renderFeed();
+  });
+
+  // Task detail dialog: follow + close buttons, comment form.
+  $("#taskDetail").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-detail-action]");
+    if (!button) return;
+    const task = state.tasks.find((t) => t.id === $("#taskDetail").dataset.taskId);
+    if (!task) return;
+    if (button.dataset.detailAction === "close") {
+      $("#taskDialog").close();
+    } else if (button.dataset.detailAction === "follow") {
+      task.followedByMe = !task.followedByMe;
+      task.followers += task.followedByMe ? 1 : -1;
+      saveState();
+      refreshTaskDetail();
+      renderAll();
+    }
+  });
+  $("#taskDetail").addEventListener("submit", (event) => {
+    const form = event.target.closest("[data-comment-form]");
+    if (!form) return;
+    event.preventDefault();
+    const task = state.tasks.find((t) => t.id === form.dataset.commentForm);
+    if (!task) return;
+    const text = new FormData(form).get("comment");
+    const comment = String(text || "").trim();
+    if (!comment) return;
+    task.comments.push({ at: new Date().toISOString(), author: myName(), text: comment });
+    saveState();
+    refreshTaskDetail();
+    renderFeed();
+  });
+
   $("#editIdentityBtn").addEventListener("click", openIdentityDialog);
   $("#identityForm").addEventListener("submit", (event) => {
     if (event.submitter && event.submitter.value === "save") {
@@ -497,7 +681,7 @@ function init() {
 
   $("#resetDemoBtn").addEventListener("click", () => {
     if (window.confirm("Restore the sample tasks? Your current tasks will be replaced.")) {
-      state.tasks = sampleTasks();
+      state.tasks = sampleTasks().map(normalizeTask);
       openJourneys.clear();
       openUpdateForms.clear();
       saveState();
