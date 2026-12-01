@@ -126,28 +126,50 @@
     <main class="page">
         <section class="profile-card">
             <div class="avatar">
-                <img src="bhavesh.jpg" alt="Profile photo of Bhavesh Sharma">
+                <img id="profileAvatar" src="bhavesh.jpg" alt="Profile photo of Bhavesh Sharma">
             </div>
-            <h1>Bhavesh Sharma</h1>
-            <p class="username">@Bhavesh189</p>
-            <span class="plan-badge">Premium &middot; Demo plan</span>
+            <h1 id="profileName">Bhavesh Sharma</h1>
+            <p class="username" id="profileUsername">@Bhavesh189</p>
+            <span class="plan-badge" id="profileBadge">Premium &middot; Demo plan</span>
+
+            <!-- Switch profile without opening the nav menu -->
+            <div class="profile-switch" role="group" aria-label="Switch profile">
+                <button class="profile-option" data-profile="Bhavesh" type="button"><img src="p.jpg" alt=""><span>Bhavesh</span></button>
+                <button class="profile-option" data-profile="Kids" type="button"><img src="l.jpg" alt=""><span>Kids</span></button>
+                <button class="profile-option" data-profile="Guest" type="button"><img src="t.jpg" alt=""><span>Guest</span></button>
+            </div>
+
+            <div class="profile-stats" aria-label="Your activity in this browser">
+                <div class="profile-stat">
+                    <span class="profile-stat-num" id="statMyList">0</span>
+                    <span class="profile-stat-label">In My List</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="profile-stat-num" id="statWatched">0</span>
+                    <span class="profile-stat-label">Titles watched</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="profile-stat-num" id="statRated">0</span>
+                    <span class="profile-stat-label">Titles rated</span>
+                </div>
+            </div>
 
             <dl class="details">
                 <div class="detail">
                     <dt>Email</dt>
-                    <dd>bhavesh189@gmail.com</dd>
+                    <dd id="detailEmail">bhavesh189@gmail.com</dd>
                 </div>
                 <div class="detail">
                     <dt>Location</dt>
-                    <dd>Jaipur, Rajasthan, India</dd>
+                    <dd id="detailLocation">Jaipur, Rajasthan, India</dd>
                 </div>
                 <div class="detail">
                     <dt>Member since</dt>
-                    <dd>2024</dd>
+                    <dd id="detailSince">2024</dd>
                 </div>
                 <div class="detail">
                     <dt>Plan</dt>
-                    <dd>Premium — 4K, 4 screens, downloads</dd>
+                    <dd id="detailPlan">Premium — 4K, 4 screens, downloads</dd>
                 </div>
             </dl>
 
@@ -160,6 +182,7 @@
         </section>
     </main>
 
+    <script src="catalog.js"></script>
     <script src="account.js"></script>
     <!-- Shared toasts (notifications + profile switching) -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
