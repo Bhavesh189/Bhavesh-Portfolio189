@@ -151,50 +151,6 @@ export const projects = [
     accent: 'violet',
   },
   {
-    id: 'LeetCodeMetrix',
-    name: 'LeetCode Metrix',
-    blurb: 'A competitive-programming analytics dashboard for tracking real progress.',
-    detail:
-      'Visualises 50+ problem-solving metrics via REST APIs to map strengths, gaps and momentum over time.',
-    tags: ['HTML5', 'CSS3', 'Dashboard'],
-    live: '/projects/LeetCodeMetrix/index.html',
-    year: '2025',
-    accent: 'cyan',
-  },
-  {
-    id: 'BusTracking',
-    name: 'Bus Tracking System',
-    blurb: 'A real-time transit tracker panel for bus schedule and route planning.',
-    detail:
-      'Provides passengers and dispatchers with live bus coordinates, schedule tables, and status highlights.',
-    tags: ['HTML5', 'CSS3', 'JavaScript'],
-    live: '/projects/BusTracking/index.html',
-    year: '2026',
-    accent: 'violet',
-  },
-  {
-    id: 'DataChatNew',
-    name: 'DataChat AI',
-    blurb: 'An AI-powered voice-to-text chat application with speech recognition.',
-    detail:
-      'Features full vocal messaging using Web Speech APIs, automated typing, and seamless interaction logs.',
-    tags: ['JavaScript', 'REST APIs', 'AI'],
-    live: '/projects/DataChatNew/index.html',
-    year: '2026',
-    accent: 'cyan',
-  },
-  {
-    id: 'REsult',
-    name: 'BTU Result Analytics',
-    blurb: 'A BTU student semester result tracker with 3D WebGL visuals.',
-    detail:
-      'Enables students to view SGPA/CGPA breakdowns. Integrates a custom canvas background and roll number caching.',
-    tags: ['JavaScript', 'REST APIs', 'Three.js'],
-    live: '/projects/REsult/index.html',
-    year: '2026',
-    accent: 'violet',
-  },
-  {
     id: 'TaskWave',
     name: 'TaskWave',
     blurb: 'A modern, interactive layout for progress and task management.',
