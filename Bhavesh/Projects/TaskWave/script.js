@@ -181,6 +181,36 @@ function saveState() {
   }
 }
 
+/* ---------- Toast & confirm ---------- */
+let toastTimer = null;
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2800);
+}
+
+/* Styled confirm dialog (replaces the native window.confirm). Resolves
+   true when the user confirms, false otherwise. */
+let confirmResolve = null;
+function askConfirm({ title, message, okLabel, cancelLabel }) {
+  $("#confirmTitle").textContent = title;
+  $("#confirmMessage").textContent = message;
+  $("#confirmOk").textContent = okLabel || "Delete";
+  $("#confirmCancel").textContent = cancelLabel || "Keep it";
+  $("#confirmDialog").showModal();
+  return new Promise((resolve) => { confirmResolve = resolve; });
+}
+function closeConfirm(result) {
+  $("#confirmDialog").close();
+  if (confirmResolve) {
+    const resolve = confirmResolve;
+    confirmResolve = null;
+    resolve(result);
+  }
+}
+
 /* ---------- Helpers ---------- */
 const $ = (selector) => document.querySelector(selector);
 
@@ -220,15 +250,34 @@ function relativeTime(iso) {
 
 function formatDue(dateString) {
   if (!dateString) return "";
-  const due = new Date(dateString + "T12:00:00");
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const diffDays = Math.round((due - today) / 86400e3);
-  const label = due.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-  if (diffDays < 0) return { text: "Overdue · " + label, overdue: true };
-  if (diffDays === 0) return { text: "Due today", overdue: false };
-  if (diffDays === 1) return { text: "Due tomorrow", overdue: false };
-  return { text: "Due " + label, overdue: false };
+  /* Compare calendar dates only (UTC midnight on both sides), so a task
+     due yesterday never reads as "Due today". */
+  const parts = dateString.split("-").map(Number);
+  const dueMs = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+  const now = new Date();
+  const todayMs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.round((dueMs - todayMs) / 86400e3);
+  const label = new Date(dueMs).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  if (diffDays < 0) return { text: "Overdue · " + label, tone: "overdue", label };
+  if (diffDays === 0) return { text: "Due today", tone: "soon", label };
+  if (diffDays === 1) return { text: "Due tomorrow", tone: "soon", label };
+  if (diffDays <= 7) return { text: "Due in " + diffDays + " days", tone: "soon", label };
+  return { text: "Due " + label, tone: "normal", label };
+}
+
+function isOverdue(task) {
+  return !!task.due && formatDue(task.due).tone === "overdue" && task.status !== "done";
+}
+
+/* The due tag for a task: a finished task is never "overdue" — its due
+   date is just history. */
+function dueTag(task) {
+  if (!task.due) return "";
+  const due = formatDue(task.due);
+  if (task.status === "done" && due.tone === "overdue") {
+    return { text: "Due " + due.label, tone: "normal" };
+  }
+  return due;
 }
 
 function myName() {
@@ -246,15 +295,43 @@ function renderIdentity() {
   $("#identityAvatar").textContent = initials(name);
 }
 
+function updateComposerCounts() {
+  $("#titleCount").textContent = `${$("#taskTitle").value.length} / 120`;
+  $("#detailsCount").textContent = `${$("#taskDetails").value.length} / 500`;
+}
+
 function renderBoard() {
   const counts = Object.fromEntries(STATUS_ORDER.map((s) => [s, 0]));
   state.tasks.forEach((task) => { counts[task.status] = (counts[task.status] || 0) + 1; });
   $("#statusBoard").innerHTML = STATUS_ORDER.map((status) => `
     <button type="button" class="board-cell${statusFilter === status ? " is-active" : ""}"
-            data-status="${status}" aria-label="Show ${STATUSES[status].label} tasks">
+            data-status="${status}" aria-label="Show ${STATUSES[status].label} tasks" aria-pressed="${statusFilter === status}">
       <span class="board-count">${counts[status]}</span>
       <span class="board-label">${STATUSES[status].label}</span>
     </button>`).join("");
+  renderLedgerLine(counts);
+}
+
+/* One-line summary under the masthead: the ledger at a glance. */
+function renderLedgerLine(counts) {
+  const total = state.tasks.length;
+  const done = counts.done || 0;
+  const stuck = counts.stuck || 0;
+  const overdue = state.tasks.filter(isOverdue).length;
+  const following = state.tasks.filter((t) => t.followedByMe).length;
+  const line = $("#ledgerLine");
+  if (!total) {
+    line.innerHTML = "The board is empty &mdash; post the first task above.";
+    return;
+  }
+  const plural = (n, word) => `<strong>${n}</strong> ${word}${n === 1 ? "" : "s"}`;
+  line.innerHTML =
+    `${plural(total, "task")} on the board &middot; ${plural(done, "done")} &middot; ` +
+    `${plural(stuck, "stuck")} &middot; ` +
+    (overdue
+      ? `<span class="is-overdue"><strong>${overdue}</strong> overdue</span> &middot; `
+      : `<strong>${overdue}</strong> overdue &middot; `) +
+    `${following} followed by you`;
 }
 
 function visibleTasks() {
@@ -281,7 +358,7 @@ function visibleTasks() {
 }
 
 function taskCard(task) {
-  const due = formatDue(task.due);
+  const due = dueTag(task);
   const journeyOpen = openJourneys.has(task.id);
   const updateOpen = openUpdateForms.has(task.id);
   const latestNote = task.updates.length ? task.updates[task.updates.length - 1].note : "";
@@ -293,23 +370,23 @@ function taskCard(task) {
       <div class="task-meta">
         <span class="task-author">${escapeHtml(task.author)}</span>
         <span class="task-time"> &middot; ${escapeHtml(relativeTime(task.createdAt))}</span>
-        <h3 class="task-title"><button type="button" class="task-title-btn" data-action="detail">${escapeHtml(task.title)}</button></h3>
       </div>
       <span class="status status-${task.status}">${STATUSES[task.status].label}</span>
     </div>
+    <h3 class="task-title"><button type="button" class="task-title-btn" data-action="detail">${escapeHtml(task.title)}</button></h3>
     ${task.details ? `<p class="task-desc">${escapeHtml(task.details)}</p>` : ""}
     <div class="task-tags">
       <span class="tag">${escapeHtml(task.category)}</span>
-      ${due ? `<span class="tag tag-due${due.overdue ? " is-overdue" : ""}">${escapeHtml(due.text)}</span>` : ""}
+      ${due ? `<span class="tag tag-due${due.tone === "overdue" ? " is-overdue" : ""}${due.tone === "soon" ? " is-soon" : ""}">${escapeHtml(due.text)}</span>` : ""}
       <span class="tag">${task.followers} follower${task.followers === 1 ? "" : "s"}</span>
     </div>
     <div class="progress-wrap">
-      <div class="progress-label"><span>Progress</span><span>${task.progress}%</span></div>
+      <div class="progress-label"><span>Progress</span><strong>${task.progress}%</strong></div>
       <div class="progress-track" role="progressbar" aria-valuenow="${task.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress on ${escapeHtml(task.title)}">
         <div class="progress-fill" style="width: ${task.progress}%"></div>
       </div>
     </div>
-    ${latestNote ? `<p class="task-desc"><strong>Latest update:</strong> ${escapeHtml(latestNote)}</p>` : ""}
+    ${latestNote ? `<blockquote class="task-latest"><span class="task-latest-kicker">Latest update</span>${escapeHtml(latestNote)}</blockquote>` : ""}
     <div class="task-actions">
       <button type="button" class="action-btn follow-btn${task.followedByMe ? " is-following" : ""}" data-action="follow">
         ${task.followedByMe ? "Following ✓" : "＋ Follow journey"}
@@ -356,7 +433,7 @@ function updateFormHtml(task) {
 
 function journeyHtml(task) {
   const items = [...task.updates].reverse().map((update) => `
-    <li class="${update.status === "done" ? "tl-done" : ""}${update.status === "stuck" ? " tl-stuck" : ""}">
+    <li class="tl-${update.status}">
       <div class="timeline-head">
         <span class="timeline-status">${STATUSES[update.status].label}</span>
         <span class="timeline-time">${escapeHtml(relativeTime(update.at))}</span>
@@ -365,28 +442,57 @@ function journeyHtml(task) {
     </li>`).join("");
   return `
   <div class="journey">
-    <h4 class="journey-title">The journey so far</h4>
+    <h4 class="journey-title">The journey so far <span>(${task.updates.length} update${task.updates.length === 1 ? "" : "s"})</span></h4>
     <ol class="timeline">${items}</ol>
   </div>`;
+}
+
+function emptyFeedMessage() {
+  const query = searchQuery.trim();
+  if (query) {
+    return `<strong>Nothing found</strong>No tasks match &ldquo;${escapeHtml(query)}&rdquo;. Try a different word, or clear the search.`;
+  }
+  if (view === "following") {
+    return `<strong>Nothing here yet</strong>You are not following any task. Follow a journey from the feed and it will live here.`;
+  }
+  if (view === "mine") {
+    return `<strong>No tasks of yours yet</strong>You have not posted a task. Your tasks will appear here once you do.`;
+  }
+  if (statusFilter !== "all") {
+    return `<strong>No ${STATUSES[statusFilter].label.toLowerCase()} tasks</strong>Nothing is ${STATUSES[statusFilter].label.toLowerCase()} right now.`;
+  }
+  if (categoryFilter !== "all") {
+    return `<strong>No ${escapeHtml(categoryFilter)} tasks</strong>Nothing in ${escapeHtml(categoryFilter)} yet. Try another category.`;
+  }
+  return `<strong>The board is empty</strong>No tasks on the board yet. Post the first one above.`;
 }
 
 function renderFeed() {
   const tasks = visibleTasks();
   $("#feed").innerHTML = tasks.map(taskCard).join("");
-  $("#feedEmpty").hidden = tasks.length > 0;
+  const empty = $("#feedEmpty");
+  empty.hidden = tasks.length > 0;
+  if (tasks.length === 0) empty.innerHTML = emptyFeedMessage();
+  $("#feedCount").textContent = tasks.length
+    ? `Showing ${tasks.length} of ${state.tasks.length} task${state.tasks.length === 1 ? "" : "s"}` +
+      (searchQuery.trim() ? ` for “${searchQuery.trim()}”` : "")
+    : "";
   $("#followingCount").textContent = state.tasks.filter((t) => t.followedByMe).length;
 }
 
 /* ---------- Task detail & comments ---------- */
 function taskDetailHtml(task) {
-  const due = formatDue(task.due);
+  const due = dueTag(task);
   const comments = task.comments.map((comment) => `
     <li class="comment">
-      <div class="comment-head">
-        <span class="comment-author">${escapeHtml(comment.author)}</span>
-        <span class="comment-time">${escapeHtml(relativeTime(comment.at))}</span>
+      <span class="comment-avatar" aria-hidden="true">${escapeHtml(initials(comment.author))}</span>
+      <div class="comment-body">
+        <div class="comment-head">
+          <span class="comment-author">${escapeHtml(comment.author)}</span>
+          <span class="comment-time">${escapeHtml(relativeTime(comment.at))}</span>
+        </div>
+        <p class="comment-text">${escapeHtml(comment.text)}</p>
       </div>
-      <p class="comment-text">${escapeHtml(comment.text)}</p>
     </li>`).join("");
   return `
   <div class="detail-head-row">
@@ -397,12 +503,15 @@ function taskDetailHtml(task) {
   ${task.details ? `<p class="task-desc">${escapeHtml(task.details)}</p>` : ""}
   <div class="task-tags">
     <span class="tag">${escapeHtml(task.category)}</span>
-    ${due ? `<span class="tag tag-due${due.overdue ? " is-overdue" : ""}">${escapeHtml(due.text)}</span>` : ""}
+    ${due ? `<span class="tag tag-due${due.tone === "overdue" ? " is-overdue" : ""}${due.tone === "soon" ? " is-soon" : ""}">${escapeHtml(due.text)}</span>` : ""}
     <span class="tag">${task.followers} follower${task.followers === 1 ? "" : "s"}</span>
     <span class="tag">${task.progress}% complete</span>
   </div>
-  <div class="progress-track" role="progressbar" aria-valuenow="${task.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress on ${escapeHtml(task.title)}">
-    <div class="progress-fill" style="width: ${task.progress}%"></div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Progress</span><strong>${task.progress}%</strong></div>
+    <div class="progress-track" role="progressbar" aria-valuenow="${task.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress on ${escapeHtml(task.title)}">
+      <div class="progress-fill" style="width: ${task.progress}%"></div>
+    </div>
   </div>
   <div class="detail-actions">
     <button type="button" class="btn ${task.followedByMe ? "btn-ghost" : "btn-primary"} btn-small" data-detail-action="follow">
@@ -472,6 +581,7 @@ function addTask(event) {
   state.tasks.unshift(task);
   saveState();
   event.target.reset();
+  updateComposerCounts();
   view = "all";
   statusFilter = "all";
   categoryFilter = "all";
@@ -481,11 +591,12 @@ function addTask(event) {
   syncStatusChips();
   renderCategoryChips();
   renderAll();
+  showToast(`“${task.title}” is on the board.`);
   const card = document.querySelector(`[data-task-id="${task.id}"]`);
   if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-function handleFeedClick(event) {
+async function handleFeedClick(event) {
   const button = event.target.closest("[data-action]");
   if (button) {
     const card = button.closest("[data-task-id]");
@@ -497,6 +608,9 @@ function handleFeedClick(event) {
       task.followers += task.followedByMe ? 1 : -1;
       saveState();
       renderAll();
+      showToast(task.followedByMe
+        ? `Following “${task.title}”.`
+        : `Unfollowed “${task.title}”.`);
     } else if (action === "update") {
       openUpdateForms.has(task.id) ? openUpdateForms.delete(task.id) : openUpdateForms.add(task.id);
       renderFeed();
@@ -506,12 +620,19 @@ function handleFeedClick(event) {
     } else if (action === "detail") {
       openTaskDetail(task.id);
     } else if (action === "delete") {
-      if (window.confirm(`Delete "${task.title}"? This cannot be undone.`)) {
+      const confirmed = await askConfirm({
+        title: "Delete this task?",
+        message: `“${task.title}” and its whole journey will be removed. This cannot be undone.`,
+        okLabel: "Delete task",
+        cancelLabel: "Keep it",
+      });
+      if (confirmed) {
         state.tasks = state.tasks.filter((t) => t.id !== task.id);
         openJourneys.delete(task.id);
         openUpdateForms.delete(task.id);
         saveState();
         renderAll();
+        showToast("Task deleted.");
       }
     }
     return;
@@ -540,6 +661,7 @@ function handleFeedSubmit(event) {
   openJourneys.add(task.id);
   saveState();
   renderAll();
+  showToast(`Update added — “${task.title}” is now ${STATUSES[newStatus].label.toLowerCase()} at ${progress}%.`);
 }
 
 function handleFeedInput(event) {
@@ -650,6 +772,9 @@ function init() {
       saveState();
       refreshTaskDetail();
       renderAll();
+      showToast(task.followedByMe
+        ? `Following “${task.title}”.`
+        : `Unfollowed “${task.title}”.`);
     }
   });
   $("#taskDetail").addEventListener("submit", (event) => {
@@ -665,6 +790,7 @@ function init() {
     saveState();
     refreshTaskDetail();
     renderFeed();
+    showToast("Comment posted.");
   });
 
   $("#editIdentityBtn").addEventListener("click", openIdentityDialog);
@@ -675,17 +801,53 @@ function init() {
         state.identity = name;
         saveState();
         renderAll();
+        showToast(`Posting as ${name} now.`);
       }
     }
   });
 
-  $("#resetDemoBtn").addEventListener("click", () => {
-    if (window.confirm("Restore the sample tasks? Your current tasks will be replaced.")) {
+  // Confirm dialog buttons.
+  $("#confirmOk").addEventListener("click", () => closeConfirm(true));
+  $("#confirmCancel").addEventListener("click", () => closeConfirm(false));
+  $("#confirmDialog").addEventListener("close", () => closeConfirm(false));
+  $("#confirmDialog").addEventListener("click", (event) => {
+    if (event.target === $("#confirmDialog")) closeConfirm(false);
+  });
+
+  // Detail dialog close (×) button.
+  $("#taskDialog").addEventListener("click", (event) => {
+    if (event.target.closest("[data-detail-close]")) $("#taskDialog").close();
+  });
+
+  // Composer character counters.
+  $("#taskTitle").addEventListener("input", updateComposerCounts);
+  $("#taskDetails").addEventListener("input", updateComposerCounts);
+  updateComposerCounts();
+
+  // Press / anywhere to jump to search.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target;
+    if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+    if (document.querySelector("dialog[open]")) return;
+    event.preventDefault();
+    $("#searchInput").focus();
+  });
+
+  $("#resetDemoBtn").addEventListener("click", async () => {
+    const confirmed = await askConfirm({
+      title: "Restore the sample tasks?",
+      message: "Your current tasks will be replaced with the four sample tasks.",
+      okLabel: "Restore samples",
+      cancelLabel: "Keep my tasks",
+    });
+    if (confirmed) {
       state.tasks = sampleTasks().map(normalizeTask);
       openJourneys.clear();
       openUpdateForms.clear();
       saveState();
       renderAll();
+      showToast("Sample tasks restored.");
     }
   });
 
