@@ -120,40 +120,81 @@
         </div>
     </div>
 
-    <!-- Featured titles -->
-    <section class="tops" aria-label="Featured titles">
-        <a href="watch.html?title=the-batman" class="top1 slide">
-            <img src="b.jpg" alt="The Batman poster">
+    <!-- Featured titles — JavaScript-driven carousel (home.js): arrows,
+         dots, pause on hover, auto-advance every 6 seconds. -->
+    <section class="tops" id="heroCarousel" aria-label="Featured titles" aria-roledescription="carousel">
+        <article class="slide top1 is-active" data-slide="0">
+            <a class="slide-media" href="watch.html?title=the-batman" tabindex="-1" aria-hidden="true"><img src="b.jpg" alt=""></a>
             <div class="name">
+                <span class="hero-badge">No. 1 Trending</span>
                 <h2>The Batman</h2>
-                <p>2022 &middot; Action &middot; Crime</p>
-                <span class="watch-cta">Watch now</span>
+                <p class="hero-meta">2022 &middot; Action &middot; Crime</p>
+                <p class="hero-desc">Two years into his war on crime, Batman ventures into Gotham City&rsquo;s underworld when a sadistic killer leaves a trail of cryptic clues aimed at the city&rsquo;s elite.</p>
+                <div class="hero-actions">
+                    <a class="watch-cta" href="watch.html?title=the-batman">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        Watch now
+                    </a>
+                    <button class="hero-list-btn" type="button" data-slug="the-batman">+ My List</button>
+                </div>
             </div>
-        </a>
-        <a href="watch.html?title=kishkindhapuri" class="top2 slide">
-            <img src="l.jpg" alt="Kishkindhapuri poster">
+        </article>
+        <article class="slide top2" data-slide="1">
+            <a class="slide-media" href="watch.html?title=kishkindhapuri" tabindex="-1" aria-hidden="true"><img src="l.jpg" alt=""></a>
             <div class="name">
+                <span class="hero-badge">New arrival</span>
                 <h2>Kishkindhapuri</h2>
-                <p>2025 &middot; Horror &middot; Mystery</p>
-                <span class="watch-cta">Watch now</span>
+                <p class="hero-meta">2025 &middot; Horror &middot; Mystery</p>
+                <p class="hero-desc">A radio jockey and his crew spend a night inside a haunted village mansion, where every broadcast seems to wake something that was listening.</p>
+                <div class="hero-actions">
+                    <a class="watch-cta" href="watch.html?title=kishkindhapuri">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        Watch now
+                    </a>
+                    <button class="hero-list-btn" type="button" data-slug="kishkindhapuri">+ My List</button>
+                </div>
             </div>
-        </a>
-        <a href="watch.html?title=antony" class="top3 slide">
-            <img src="p.jpg" alt="Antony poster">
+        </article>
+        <article class="slide top3" data-slide="2">
+            <a class="slide-media" href="watch.html?title=antony" tabindex="-1" aria-hidden="true"><img src="p.jpg" alt=""></a>
             <div class="name">
+                <span class="hero-badge">Featured</span>
                 <h2>Antony</h2>
-                <p>2023 &middot; Action &middot; Drama</p>
-                <span class="watch-cta">Watch now</span>
+                <p class="hero-meta">2023 &middot; Action &middot; Drama</p>
+                <p class="hero-desc">A hardened enforcer raised in the world of crime must protect the family he has built when his past returns to settle its debts.</p>
+                <div class="hero-actions">
+                    <a class="watch-cta" href="watch.html?title=antony">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        Watch now
+                    </a>
+                    <button class="hero-list-btn" type="button" data-slug="antony">+ My List</button>
+                </div>
             </div>
-        </a>
-        <a href="watch.html?title=dna" class="top4 slide">
-            <img src="y.jpg" alt="DNA poster">
+        </article>
+        <article class="slide top4" data-slide="3">
+            <a class="slide-media" href="watch.html?title=dna" tabindex="-1" aria-hidden="true"><img src="y.jpg" alt=""></a>
             <div class="name">
+                <span class="hero-badge">New arrival</span>
                 <h2>DNA</h2>
-                <p>2025 &middot; Crime &middot; Thriller</p>
-                <span class="watch-cta">Watch now</span>
+                <p class="hero-meta">2025 &middot; Crime &middot; Thriller</p>
+                <p class="hero-desc">Two strangers&rsquo; lives collide after a single night, unravelling a chain of events neither of them can escape.</p>
+                <div class="hero-actions">
+                    <a class="watch-cta" href="watch.html?title=dna">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        Watch now
+                    </a>
+                    <button class="hero-list-btn" type="button" data-slug="dna">+ My List</button>
+                </div>
             </div>
-        </a>
+        </article>
+        <button class="hero-arrow hero-prev" id="heroPrev" type="button" aria-label="Previous featured title">&#8249;</button>
+        <button class="hero-arrow hero-next" id="heroNext" type="button" aria-label="Next featured title">&#8250;</button>
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured titles">
+            <button class="hero-dot is-active" type="button" role="tab" aria-label="The Batman" data-slide="0"></button>
+            <button class="hero-dot" type="button" role="tab" aria-label="Kishkindhapuri" data-slide="1"></button>
+            <button class="hero-dot" type="button" role="tab" aria-label="Antony" data-slide="2"></button>
+            <button class="hero-dot" type="button" role="tab" aria-label="DNA" data-slide="3"></button>
+        </div>
     </section>
 
     <!-- Continue Watching (filled in by home.js from saved playback) -->
