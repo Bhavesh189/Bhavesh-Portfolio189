@@ -123,17 +123,65 @@
     <main class="page">
         <a class="back" href="home.html">&larr; Back to browse</a>
 
-        <!-- Player -->
+        <!-- Player — custom controls (watch.js); no native browser chrome -->
         <div class="video">
-            <video id="player" controls preload="metadata" poster="b.jpg">
-                <source src="sample-30s.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
+            <div class="player" id="playerWrap">
+                <video id="player" preload="metadata" poster="b.jpg" playsinline>
+                    <source src="sample-30s.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <button class="big-play" id="bigPlay" type="button" aria-label="Play">
+                    <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <div class="player-controls" id="playerControls">
+                    <div class="seek" id="seekBar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="seek-track">
+                            <div class="seek-buffered" id="seekBuffered"></div>
+                            <div class="seek-fill" id="seekFill"></div>
+                            <span class="seek-knob" id="seekKnob"></span>
+                        </div>
+                    </div>
+                    <div class="controls-row">
+                        <button class="ctl-btn" id="playPauseBtn" type="button" aria-label="Play">
+                            <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                            <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                        </button>
+                        <button class="ctl-btn" id="back10Btn" type="button" aria-label="Back 10 seconds">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l-5-5 5-5"/><path d="M18 17l-5-5 5-5"/></svg>
+                        </button>
+                        <button class="ctl-btn" id="fwd10Btn" type="button" aria-label="Forward 10 seconds">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 17l5-5-5-5"/><path d="M6 17l5-5-5-5"/></svg>
+                        </button>
+                        <button class="ctl-btn" id="muteBtn" type="button" aria-label="Mute">
+                            <svg class="icon-volume" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                            <svg class="icon-muted" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                        </button>
+                        <input class="volume-range" id="volumeRange" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+                        <span class="time" id="timeLabel">0:00 / 0:30</span>
+                        <span class="controls-spacer"></span>
+                        <button class="ctl-btn" id="fullBtn" type="button" aria-label="Fullscreen">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="end-card" id="endCard" hidden>
+                    <p class="end-eyebrow" id="endEyebrow">Sample finished</p>
+                    <p class="end-title" id="endTitle">Up next</p>
+                    <p class="end-sub" id="endSub"></p>
+                    <div class="end-actions">
+                        <button class="btn-gold" id="endPlayNext" type="button">Play next</button>
+                        <button class="btn-ghost" id="endReplay" type="button">Watch again</button>
+                        <button class="btn-ghost" id="endCancel" type="button">Stay here</button>
+                    </div>
+                    <div class="end-countdown" id="endCountdown"><span id="endCountFill"></span></div>
+                </div>
+            </div>
         </div>
 
         <section class="details">
             <h1 id="titleHeading">The Batman</h1>
             <p class="meta" id="titleMeta">2022 &middot; Action &middot; Crime</p>
+            <div class="genre-pills" id="genrePills" aria-label="Genres"></div>
             <p class="desc" id="titleDesc">Two years into his war on crime, Batman ventures into Gotham City's underworld when a sadistic killer leaves a trail of cryptic clues aimed at the city's elite.</p>
             <div class="title-actions">
                 <button class="btn-list" id="myListBtn" type="button">+ My List</button>
