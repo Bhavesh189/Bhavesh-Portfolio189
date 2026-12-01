@@ -14,6 +14,16 @@ const loginLoader = document.getElementById("loginLoader");
 const rememberCheckbox = document.getElementById("r");
 const errorBox = document.getElementById("loginError");
 const signUpLink = document.getElementById("signUpLink");
+const passToggle = document.getElementById("passToggle");
+
+// Show / hide password.
+passToggle.addEventListener("click", () => {
+    const showing = passInput.type === "text";
+    passInput.type = showing ? "password" : "text";
+    passToggle.setAttribute("aria-pressed", showing ? "false" : "true");
+    passToggle.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+    passInput.focus();
+});
 
 // Toasts come from the shared nav script; degrade silently without it.
 function toast(message, type) {
