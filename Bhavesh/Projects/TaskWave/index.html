@@ -16,11 +16,13 @@
       </div>
       <h1 class="masthead-title">TaskWave</h1>
       <p class="masthead-tagline">Post a task. Follow its journey. Watch it move &mdash; from first idea to done.</p>
+      <div class="masthead-ornament" aria-hidden="true"><span></span>&#9670;<span></span></div>
       <nav class="masthead-nav" aria-label="Views">
         <button class="nav-btn is-active" data-view="all" type="button">All Tasks</button>
         <button class="nav-btn" data-view="following" type="button">Following <span class="nav-count" id="followingCount">0</span></button>
         <button class="nav-btn" data-view="mine" type="button">My Tasks</button>
       </nav>
+      <p class="ledger-line" id="ledgerLine" aria-live="polite"></p>
     </div>
   </header>
 
@@ -41,11 +43,11 @@
       <p class="section-hint">Say what you are taking on. People can follow the task and see every step of its journey.</p>
       <form id="taskForm">
         <label class="field">
-          <span class="field-label">Task title</span>
+          <span class="field-label"><span>Task title</span><span class="field-count" id="titleCount">0 / 120</span></span>
           <input type="text" id="taskTitle" maxlength="120" placeholder="e.g. Redesign the onboarding flow" required>
         </label>
         <label class="field">
-          <span class="field-label">What is it about?</span>
+          <span class="field-label"><span>What is it about?</span><span class="field-count" id="detailsCount">0 / 500</span></span>
           <textarea id="taskDetails" rows="3" maxlength="500" placeholder="A sentence or two — the goal, the scope, what done looks like."></textarea>
         </label>
         <div class="field-row">
@@ -79,24 +81,34 @@
 
     <!-- Status board -->
     <section class="board" aria-label="Status overview">
-      <h2 class="section-title">Where things stand</h2>
+      <h2 class="section-title section-title-ruled">Where things stand</h2>
       <div class="board-grid" id="statusBoard"></div>
     </section>
 
     <!-- Feed toolbar -->
     <section class="toolbar" aria-label="Feed controls">
-      <div class="status-filters" id="statusFilters" role="group" aria-label="Filter by status">
-        <button class="chip is-active" data-status="all" type="button">All statuses</button>
-        <button class="chip" data-status="planned" type="button">Planned</button>
-        <button class="chip" data-status="started" type="button">Started</button>
-        <button class="chip" data-status="in-progress" type="button">In progress</button>
-        <button class="chip" data-status="stuck" type="button">Stuck</button>
-        <button class="chip" data-status="done" type="button">Done</button>
+      <div class="toolbar-group">
+        <p class="toolbar-label" id="statusFilterLabel">Filter by status</p>
+        <div class="status-filters" id="statusFilters" role="group" aria-labelledby="statusFilterLabel">
+          <button class="chip is-active" data-status="all" type="button">All statuses</button>
+          <button class="chip" data-status="planned" type="button">Planned</button>
+          <button class="chip" data-status="started" type="button">Started</button>
+          <button class="chip" data-status="in-progress" type="button">In progress</button>
+          <button class="chip" data-status="stuck" type="button">Stuck</button>
+          <button class="chip" data-status="done" type="button">Done</button>
+        </div>
       </div>
-      <div class="toolbar-row">
-        <div class="status-filters" id="categoryFilters" role="group" aria-label="Filter by category"></div>
+      <div class="toolbar-group">
+        <p class="toolbar-label" id="categoryFilterLabel">Filter by category</p>
+        <div class="status-filters" id="categoryFilters" role="group" aria-labelledby="categoryFilterLabel"></div>
+      </div>
+      <div class="toolbar-search-row">
+        <label class="search">
+          <span class="visually-hidden">Search tasks</span>
+          <input type="search" id="searchInput" placeholder="Search tasks or people&hellip;" aria-label="Search tasks" title="Press / to search">
+        </label>
         <label class="sort-wrap">
-          <span class="visually-hidden">Sort tasks</span>
+          <span class="toolbar-label">Sort by</span>
           <select id="sortSelect" aria-label="Sort tasks">
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
@@ -105,27 +117,25 @@
           </select>
         </label>
       </div>
-      <label class="search">
-        <span class="visually-hidden">Search tasks</span>
-        <input type="search" id="searchInput" placeholder="Search tasks or people&hellip;" aria-label="Search tasks">
-      </label>
     </section>
 
     <!-- Feed -->
     <section class="feed" aria-label="Task feed">
-      <h2 class="section-title">The feed</h2>
+      <h2 class="section-title section-title-ruled">The feed</h2>
+      <p class="feed-count" id="feedCount"></p>
       <p class="feed-empty" id="feedEmpty" hidden>No tasks match this view yet. Post the first one above.</p>
       <div id="feed"></div>
     </section>
 
     <footer class="footer">
-      <p>TaskWave is a front-end demo. Everything is stored in your browser (localStorage) — no account, no server.</p>
+      <p><strong>TaskWave &middot; The Daily Ledger.</strong> Set in Georgia and the system sans. Everything is stored in your browser (localStorage) &mdash; no account, no server.</p>
       <button class="btn btn-ghost btn-small" id="resetDemoBtn" type="button">Restore sample tasks</button>
     </footer>
   </main>
 
   <!-- Task detail dialog -->
   <dialog class="dialog dialog-wide" id="taskDialog">
+    <button class="dialog-close" type="button" data-detail-close aria-label="Close task details">&times;</button>
     <div id="taskDetail"></div>
   </dialog>
 
@@ -144,6 +154,19 @@
       </div>
     </form>
   </dialog>
+
+  <!-- Confirm dialog (delete / reset) -->
+  <dialog class="dialog" id="confirmDialog">
+    <h2 class="section-title" id="confirmTitle">Are you sure?</h2>
+    <p class="section-hint" id="confirmMessage"></p>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" id="confirmCancel" type="button">Keep it</button>
+      <button class="btn btn-danger" id="confirmOk" type="button">Delete</button>
+    </div>
+  </dialog>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
