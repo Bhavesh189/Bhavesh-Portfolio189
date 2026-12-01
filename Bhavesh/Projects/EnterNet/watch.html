@@ -4,138 +4,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EnterNet | Cinematic Player</title>
+    <meta name="description" content="Watch a title on EnterNet — a Netflix-style streaming demo built with HTML, CSS and vanilla JavaScript." />
+    <title>Watch — EnterNet</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e8b64c'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' text-anchor='middle' fill='%231a1405'%3EE%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="watch.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="nav.css">
 </head>
 
 <body>
-    <!-- Fullscreen Cinema Container -->
-    <div class="cinema-player-container paused" id="videoPlayerContainer">
-        <!-- Back Navigation & Title -->
-        <header class="player-header-overlay" id="playerHeader">
-            <a href="home.html" class="back-link" title="Back to Browse">
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
-            <div class="player-title-info">
-                <h2 id="playingTitle">KGF Chapter 2</h2>
-                <span id="playingType">Movie</span>
-            </div>
-        </header>
-
-        <!-- Video element -->
-        <video class="main-cinema-video" id="mainVideo" src="sample-30s.mp4" playsinline></video>
-
-        <!-- Dynamic loader spinner -->
-        <div class="video-buffering-loader" id="videoLoader"></div>
-
-        <!-- Giant Play/Pause state splash animation -->
-        <div class="play-splash-indicator" id="playSplash">
-            <i class="fa-solid fa-play"></i>
-        </div>
-
-        <!-- Custom Controls Overlay -->
-        <div class="player-controls-overlay" id="playerControls">
-            <!-- Progress Slider bar -->
-            <div class="progress-area-wrapper" id="progressArea">
-                <div class="time-tooltip" id="timeTooltip">00:00</div>
-                <div class="progress-bar-rail">
-                    <div class="progress-buffer-bar" id="bufferBar"></div>
-                    <div class="progress-active-bar" id="progressBar"></div>
-                    <div class="progress-handle-dot"></div>
+    <!-- Desktop navigation -->
+    <header class="nav">
+        <a class="logo" href="home.html">Enter<span>Net</span></a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="home.html">Home</a>
+            <a href="home.html#mylist">My List</a>
+            <a href="account.html">Account</a>
+            <a href="history.html">History</a>
+            <a href="setting.html">Settings</a>
+        </nav>
+        <div class="nav-right">
+            <div class="nav-actions">
+                <!-- Animated search: expands on click; filters the catalogue on Home -->
+                <div class="nav-search" id="navSearchBox">
+                    <button class="nav-search-btn" id="navSearchBtn" type="button" aria-label="Search">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+                    </button>
+                    <input type="search" class="nav-search-input" id="navSearchInput" placeholder="Titles, genres&hellip;" autocomplete="off" aria-label="Search titles">
+                    <button class="nav-search-clear" id="navSearchClear" type="button" aria-label="Clear search">&times;</button>
                 </div>
-            </div>
 
-            <!-- Controls Buttons Row -->
-            <div class="controls-actions-row">
-                <div class="controls-left">
-                    <!-- Play / Pause button -->
-                    <button class="control-action-btn" id="playPauseBtn" title="Play (Space)">
-                        <i class="fa-solid fa-play"></i>
+                <!-- Notifications -->
+                <div class="nav-dropdown">
+                    <button class="nav-icon-btn" id="notifBtn" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                        <span class="badge-dot" id="notifDot"></span>
                     </button>
-
-                    <!-- Skip back 10s -->
-                    <button class="control-action-btn" id="skipBackBtn" title="Rewind 10s (←)">
-                        <i class="fa-solid fa-rotate-left"></i>
-                    </button>
-
-                    <!-- Skip forward 10s -->
-                    <button class="control-action-btn" id="skipForwardBtn" title="Fast Forward 10s (→)">
-                        <i class="fa-solid fa-rotate-right"></i>
-                    </button>
-
-                    <!-- Volume slider control -->
-                    <div class="volume-control-wrapper">
-                        <button class="control-action-btn" id="muteBtn" title="Mute (M)">
-                            <i class="fa-solid fa-volume-high"></i>
-                        </button>
-                        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="1">
-                    </div>
-
-                    <!-- Time Display -->
-                    <div class="time-display-container">
-                        <span id="currentTime">00:00</span>
-                        <span class="time-sep">/</span>
-                        <span id="totalDuration">00:00</span>
+                    <div class="dropdown-menu notif-menu" id="notifMenu">
+                        <p class="dropdown-header">Notifications</p>
+                        <a class="notif-item" href="watch.html?title=kishkindhapuri">
+                            <img src="l.jpg" alt="Kishkindhapuri poster">
+                            <span class="notif-text"><strong>New arrival:</strong> Kishkindhapuri is now streaming.<em>2 hours ago</em></span>
+                        </a>
+                        <a class="notif-item" href="watch.html?title=the-batman">
+                            <img src="b.jpg" alt="The Batman poster">
+                            <span class="notif-text"><strong>Trending No. 1:</strong> The Batman is the most-watched title this week.<em>1 day ago</em></span>
+                        </a>
+                        <a class="notif-item" href="watch.html?title=dna">
+                            <img src="y.jpg" alt="DNA poster">
+                            <span class="notif-text"><strong>New arrival:</strong> DNA is now streaming.<em>3 days ago</em></span>
+                        </a>
                     </div>
                 </div>
 
-                <div class="controls-right">
-                    <!-- Playback Speed -->
-                    <div class="control-dropdown-wrapper">
-                        <button class="control-action-btn" id="speedBtn" title="Playback Speed">
-                            <span id="speedLabel">1.0x</span>
-                        </button>
-                        <div class="speed-dropdown-menu" id="speedMenu">
-                            <div class="speed-option" data-speed="0.5">0.5x</div>
-                            <div class="speed-option" data-speed="0.75">0.75x</div>
-                            <div class="speed-option active-speed" data-speed="1">Normal</div>
-                            <div class="speed-option" data-speed="1.25">1.25x</div>
-                            <div class="speed-option" data-speed="1.5">1.5x</div>
-                            <div class="speed-option" data-speed="2">2.0x</div>
+                <!-- Profile switcher -->
+                <div class="nav-dropdown">
+                    <button class="profile-avatar" id="profileBtn" type="button" aria-label="Switch profile" aria-haspopup="true" aria-expanded="false">
+                        <img data-profile-avatar src="p.jpg" alt="Bhavesh profile">
+                    </button>
+                    <div class="dropdown-menu profile-menu" id="profileMenu">
+                        <div class="profile-list">
+                            <button class="profile-option" data-profile="Bhavesh" type="button"><img src="p.jpg" alt=""><span>Bhavesh</span></button>
+                            <button class="profile-option" data-profile="Kids" type="button"><img src="l.jpg" alt=""><span>Kids</span></button>
+                            <button class="profile-option" data-profile="Guest" type="button"><img src="t.jpg" alt=""><span>Guest</span></button>
+                        </div>
+                        <div class="menu-actions">
+                            <a href="account.html">Account</a>
+                            <a href="setting.html">Settings</a>
+                            <a href="index.html">Sign out</a>
                         </div>
                     </div>
-
-                    <!-- Picture in Picture -->
-                    <button class="control-action-btn" id="pipBtn" title="Picture in Picture">
-                        <i class="fa-solid fa-square-minus"></i>
-                    </button>
-
-                    <!-- Fullscreen -->
-                    <button class="control-action-btn" id="fullscreenBtn" title="Fullscreen (F)">
-                        <i class="fa-solid fa-expand"></i>
-                    </button>
                 </div>
+            </div>
+            <a class="signout" href="index.html">Sign out</a>
+        </div>
+    </header>
+
+    <!-- Mobile header -->
+    <div class="heading">
+        <button class="icon-btn" id="bars" aria-label="Open menu">&#9776;</button>
+        <a class="logo" href="home.html">Enter<span>Net</span></a>
+        <button class="icon-btn" id="cross" aria-label="Close menu" hidden>&#10005;</button>
+    </div>
+    <div class="mnav" id="mnav">
+        <div class="b">
+            <p class="logo">Enter<span>Net</span></p>
+            <nav class="hm" aria-label="Mobile navigation">
+                <a href="home.html">Home</a>
+                <a href="home.html#mylist">My List</a>
+                <a href="account.html">Account</a>
+                <a href="history.html">History</a>
+                <a href="setting.html">Settings</a>
+                <a href="index.html">Sign out</a>
+            </nav>
+            <div class="drawer-section">
+                <p class="drawer-heading">Switch profile</p>
+                <button class="profile-option" data-profile="Bhavesh" type="button"><img src="p.jpg" alt=""><span>Bhavesh</span></button>
+                <button class="profile-option" data-profile="Kids" type="button"><img src="l.jpg" alt=""><span>Kids</span></button>
+                <button class="profile-option" data-profile="Guest" type="button"><img src="t.jpg" alt=""><span>Guest</span></button>
+            </div>
+            <div class="drawer-section">
+                <p class="drawer-heading">Notifications</p>
+                <a class="notif-item" href="watch.html?title=kishkindhapuri">
+                    <img src="l.jpg" alt="Kishkindhapuri poster">
+                    <span class="notif-text"><strong>New arrival:</strong> Kishkindhapuri is now streaming.<em>2 hours ago</em></span>
+                </a>
+                <a class="notif-item" href="watch.html?title=the-batman">
+                    <img src="b.jpg" alt="The Batman poster">
+                    <span class="notif-text"><strong>Trending No. 1:</strong> The Batman is the most-watched title this week.<em>1 day ago</em></span>
+                </a>
+                <a class="notif-item" href="watch.html?title=dna">
+                    <img src="y.jpg" alt="DNA poster">
+                    <span class="notif-text"><strong>New arrival:</strong> DNA is now streaming.<em>3 days ago</em></span>
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- Details and Dynamic Recommendations Section below the player -->
-    <section class="watch-details-scroller">
-        <div class="movie-meta-summary">
-            <h1 id="movieTitle">KGF Chapter 2</h1>
-            <div class="meta-row">
-                <span class="match-score" id="movieMatch">98% Match</span>
-                <span class="meta-tag" id="movieYear">2022</span>
-                <span class="meta-tag">18+</span>
-                <span class="duration" id="movieDuration">2h 48m</span>
-                <span class="genres-list" id="movieGenres">Action • Crime • Drama</span>
-            </div>
-            <p class="movie-desc" id="movieDesc">In the blood-soaked Kolar Gold Fields, Rocky's name strikes fear in his foes. While his allies look up to him, the government sees him as a threat to law and order.</p>
+    <main class="page">
+        <a class="back" href="home.html">&larr; Back to browse</a>
+
+        <!-- Player -->
+        <div class="video">
+            <video id="player" controls preload="metadata" poster="b.jpg">
+                <source src="sample-30s.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
         </div>
 
-        <div class="similar-recommendations-wrapper">
-            <h2>Similar Videos</h2>
-            <div class="similar-videos-grid" id="similarVideosGrid">
-                <!-- Similar videos loaded dynamically -->
+        <section class="details">
+            <h1 id="titleHeading">The Batman</h1>
+            <p class="meta" id="titleMeta">2022 &middot; Action &middot; Crime</p>
+            <p class="desc" id="titleDesc">Two years into his war on crime, Batman ventures into Gotham City's underworld when a sadistic killer leaves a trail of cryptic clues aimed at the city's elite.</p>
+            <div class="title-actions">
+                <button class="btn-list" id="myListBtn" type="button">+ My List</button>
+                <div class="rating">
+                    <span class="rating-label">Your rating</span>
+                    <span class="stars" id="starRating" role="radiogroup" aria-label="Rate this title">
+                        <button class="star" type="button" data-stars="1" aria-label="Rate 1 star">&#9733;</button>
+                        <button class="star" type="button" data-stars="2" aria-label="Rate 2 stars">&#9733;</button>
+                        <button class="star" type="button" data-stars="3" aria-label="Rate 3 stars">&#9733;</button>
+                        <button class="star" type="button" data-stars="4" aria-label="Rate 4 stars">&#9733;</button>
+                        <button class="star" type="button" data-stars="5" aria-label="Rate 5 stars">&#9733;</button>
+                    </span>
+                    <span class="rating-value" id="ratingValue">Not rated yet</span>
+                </div>
             </div>
-        </div>
-    </section>
+            <p class="demo-note">Demo stream — the catalogue preview plays a 30-second sample clip.</p>
+        </section>
 
-    <!-- Toast Alerts -->
-    <div class="toast-container" id="toastContainer"></div>
+        <section class="similar">
+            <h2>More like this</h2>
+            <div class="moviesList">
+                <a class="movie" href="watch.html?title=the-batman">
+                    <img src="b.jpg" alt="The Batman poster" loading="lazy">
+                    <span class="name">The Batman</span>
+                </a>
+                <a class="movie" href="watch.html?title=kishkindhapuri">
+                    <img src="l.jpg" alt="Kishkindhapuri poster" loading="lazy">
+                    <span class="name">Kishkindhapuri</span>
+                </a>
+                <a class="movie" href="watch.html?title=antony">
+                    <img src="p.jpg" alt="Antony poster" loading="lazy">
+                    <span class="name">Antony</span>
+                </a>
+                <a class="movie" href="watch.html?title=junior">
+                    <img src="t.jpg" alt="Junior poster" loading="lazy">
+                    <span class="name">Junior</span>
+                </a>
+                <a class="movie" href="watch.html?title=dna">
+                    <img src="y.jpg" alt="DNA poster" loading="lazy">
+                    <span class="name">DNA</span>
+                </a>
+                <a class="movie" href="watch.html?title=siren">
+                    <img src="movies1.jpg" alt="Siren poster" loading="lazy">
+                    <span class="name">Siren</span>
+                </a>
+            </div>
+        </section>
+    </main>
 
+    <script src="catalog.js"></script>
     <script src="watch.js"></script>
+    <!-- Shared toasts (notifications + profile switching) -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="nav.js"></script>
 </body>
 
 </html>
