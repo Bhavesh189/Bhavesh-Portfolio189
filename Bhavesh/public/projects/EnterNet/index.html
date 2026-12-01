@@ -4,56 +4,50 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EnterNet | Login</title>
+    <meta name="description" content="Sign in to EnterNet — a Netflix-style streaming demo built with HTML, CSS and vanilla JavaScript." />
+    <title>Sign in — EnterNet</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e8b64c'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' text-anchor='middle' fill='%231a1405'%3EE%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="st.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="nav.css" />
 </head>
 
 <body>
-    <!-- Background interactive grid -->
-    <div class="grid" id="bgGrid"></div>
+    <!-- Decorative background grid, filled in by s.js -->
+    <div class="grid" id="bgGrid" aria-hidden="true"></div>
 
-    <!-- Login Card Box -->
-    <div class="box">
-        <h1>Sign In</h1>
+    <main class="box">
+        <a class="logo" href="index.html">Enter<span>Net</span></a>
+        <h1>Sign in</h1>
+        <p class="subtitle">Welcome back. Pick up right where you left off.</p>
 
-        <div class="e">
+        <form class="e" id="loginForm" novalidate>
             <div class="input-group">
-                <input type="text" placeholder=" " id="user" required autocomplete="off" />
+                <input type="text" id="user" autocomplete="username" placeholder=" " />
                 <label class="input-label" for="user">Username</label>
             </div>
-
             <div class="input-group">
-                <input type="password" placeholder=" " id="pass" required />
+                <input type="password" id="pass" autocomplete="current-password" placeholder=" " />
                 <label class="input-label" for="pass">Password</label>
             </div>
 
-            <div class="x">
-                <label class="remember-wrapper">
-                    <input type="checkbox" id="r" class="Bhavesh" />
-                    <span>Remember me</span>
-                </label>
-                <a href="#" class="help-link">Need help?</a>
-            </div>
+            <p class="error" id="loginError" role="alert" hidden></p>
 
-            <div class="btn-container">
-                <button id="loginBtn">
-                    <span class="btn-text">Sign In</span>
-                    <div class="btn-loader" id="loginLoader"></div>
-                </button>
-            </div>
+            <label class="remember">
+                <input type="checkbox" id="r" />
+                <span>Remember me</span>
+            </label>
 
-            <div class="demo-tips">
-                Demo: <strong>bhavesh</strong> / <strong>demonking</strong>
-            </div>
+            <button type="button" id="loginBtn"><span class="btn-text">Sign in</span><span class="btn-loader" id="loginLoader" hidden></span></button>
+        </form>
 
-            <h2>New to EnterNet? <span id="signUpBtn">Sign up now.</span></h2>
-        </div>
-    </div>
+        <p class="demo-hint">Demo account — username <strong>bhavesh</strong>, password <strong>demonking</strong></p>
+        <p class="signup">New to EnterNet? <a href="#" id="signUpLink">Create a demo account</a></p>
+    </main>
 
-    <!-- Toast Notifications Container -->
-    <div class="toast-container" id="toastContainer"></div>
+    <!-- Shared toasts -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
+    <script src="nav.js"></script>
     <script src="s.js"></script>
 </body>
 
