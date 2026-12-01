@@ -32,6 +32,16 @@ a {
     color: inherit;
 }
 
+/* Soft gold glow behind the profile card */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(560px 340px at 50% 28%, rgba(232, 182, 76, 0.10), transparent 70%);
+}
+
 /* Decorative background grid */
 .grid {
     display: grid;
@@ -178,6 +188,69 @@ a {
     border: 1px solid rgba(232, 182, 76, 0.35);
     border-radius: 999px;
     padding: 6px 14px;
+}
+
+/* Inline profile switcher (the nav menu switches too — nav.js handles
+   the click and announces it, account.js re-renders the card). */
+.profile-switch {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.profile-switch .profile-option {
+    width: auto;
+    padding: 7px 12px 7px 7px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface-2);
+    font-size: 0.88rem;
+}
+
+.profile-switch .profile-option img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+}
+
+.profile-switch .profile-option.active-profile {
+    border-color: var(--accent);
+    background-color: rgba(232, 182, 76, 0.14);
+    box-shadow: none;
+}
+
+/* Live activity stats */
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-top: 22px;
+}
+
+.profile-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 6px;
+}
+
+.profile-stat-num {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+}
+
+.profile-stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
 }
 
 .details {
