@@ -149,6 +149,37 @@ a {
     border-color: var(--accent);
 }
 
+/* ---------- Stats strip ---------- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 10px;
+}
+
+.stat-num {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
 /* ---------- History rows ---------- */
 .history-list {
     display: flex;
@@ -200,6 +231,22 @@ a {
 .history-info .watched {
     color: #8d8474;
     font-size: 0.82rem;
+}
+
+/* Gold progress bar under in-progress rows (added by history.js) */
+.history-progress {
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    max-width: 260px;
+}
+
+.history-progress span {
+    display: block;
+    height: 100%;
+    background-color: var(--accent);
 }
 
 .status {
