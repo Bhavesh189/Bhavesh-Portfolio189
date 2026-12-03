@@ -7,7 +7,7 @@ import Reveal from './Reveal';
 import GlitchText from './GlitchText';
 import './Projects.css';
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, index, rank, featured }) {
   const ref = useRef(null);
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
@@ -45,7 +45,7 @@ function ProjectCard({ project, index }) {
     <Reveal className="proj-reveal" delay={index * 0.06}>
       <motion.a
         ref={ref}
-        className={`proj-card glass accent-${project.accent}`}
+        className={`proj-card glass accent-${project.accent}${featured ? ' is-featured' : ''}`}
         href={`/project/${project.id}`}
         onClick={handleClick}
         onMouseMove={handleMove}
@@ -64,7 +64,10 @@ function ProjectCard({ project, index }) {
           aria-hidden="true"
         />
         <div className="proj-top">
-          <span className="proj-year">{project.year}</span>
+          <span className="proj-top-left">
+            <span className={`proj-rank rank-${rank}`}>#{rank}</span>
+            <span className="proj-year">{project.year}</span>
+          </span>
           <span className="proj-arrow">
             <FiArrowUpRight />
           </span>
@@ -93,6 +96,10 @@ export default function Projects() {
 
   const FILTERS = ['All', 'React', 'Node.js', 'REST APIs', 'Docker', 'JavaScript'];
 
+  // Rank is the position in the projects array (1 = best). The array is
+  // already rank-ordered in content.js.
+  const rankOf = (project) => projects.indexOf(project) + 1;
+
   const filteredProjects = projects.filter((project) => {
     const matchesFilter =
       activeFilter === 'All' || project.tags.includes(activeFilter);
@@ -102,6 +109,15 @@ export default function Projects() {
       project.blurb.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesFilter && matchesSearch;
   });
+
+  // Podium layout (default view, no filter/search): top row is
+  // [Rank 2] [Rank 1] [Rank 3] with Rank 1 featured in the centre,
+  // second row is [Rank 4] [Rank 5] [Rank 6].
+  const isPodium = activeFilter === 'All' && searchQuery.trim() === '';
+  const podiumOrder = isPodium
+    ? [projects[1], projects[0], projects[2], ...projects.slice(3)].filter(Boolean)
+    : filteredProjects;
+  const displayProjects = isPodium ? podiumOrder : filteredProjects;
 
   return (
     <section id="work" className="section projects">
@@ -144,25 +160,29 @@ export default function Projects() {
         </div>
 
         {}
-        <div className="proj-grid">
+        <div className={isPodium ? 'proj-grid proj-podium' : 'proj-grid'}>
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, i) => (
-              <motion.div
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                key={project.name}
-                style={{ display: 'flex' }}
-              >
-                <ProjectCard project={project} index={i} />
-              </motion.div>
-            ))}
+            {displayProjects.map((project, i) => {
+              const rank = rankOf(project);
+              return (
+                <motion.div
+                  layout
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  key={project.name}
+                  style={{ display: 'flex' }}
+                  className={isPodium ? `podium-slot rank-${rank}` : ''}
+                >
+                  <ProjectCard project={project} index={i} rank={rank} featured={isPodium && rank === 1} />
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
         </div>
 
-        {filteredProjects.length === 0 && (
+        {displayProjects.length === 0 && (
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

@@ -1,19 +1,11 @@
-import { useEffect, useState, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { FiArrowLeft, FiExternalLink, FiRefreshCw, FiLoader } from 'react-icons/fi';
+import { FiArrowLeft, FiExternalLink, FiCheck } from 'react-icons/fi';
 import { projects } from '../data/content';
 import { navigate } from '../hooks/useRouting';
 import './ProjectViewer.css';
 
 export default function ProjectViewer({ projectId }) {
-  const [loading, setLoading] = useState(true);
-  const iframeRef = useRef(null);
-
   const project = projects.find((p) => p.id === projectId);
-
-  useEffect(() => {
-    setLoading(true);
-  }, [projectId]);
+  const rank = projects.findIndex((p) => p.id === projectId) + 1;
 
   if (!project) {
     return (
@@ -21,8 +13,8 @@ export default function ProjectViewer({ projectId }) {
         <div className="pv-error-card glass animate-fade-in">
           <h2 style={{ fontFamily: 'var(--font-display)', marginBottom: '8px' }}>Project Not Found</h2>
           <p className="muted" style={{ marginBottom: '20px' }}>The project you are looking for does not exist or has been moved.</p>
-          <button 
-            className="pv-back-btn" 
+          <button
+            className="pv-back-btn"
             onClick={() => navigate('/')}
             style={{ width: 'fit-content', margin: '0 auto' }}
           >
@@ -33,15 +25,8 @@ export default function ProjectViewer({ projectId }) {
     );
   }
 
-  const handleRefresh = () => {
-    if (iframeRef.current) {
-      setLoading(true);
-      iframeRef.current.src = iframeRef.current.src;
-    }
-  };
-
   return (
-    <div className={`pv-container accent-${project.accent || 'violet'}`}>
+    <div className={`pv-container pv-detail accent-${project.accent || 'violet'}`}>
       <header className="pv-header glass">
         <div className="pv-header-left">
           <button className="pv-back-btn" onClick={() => navigate('/')} data-cursor>
@@ -66,15 +51,12 @@ export default function ProjectViewer({ projectId }) {
               </span>
             ))}
           </div>
-          <button className="pv-action-btn" onClick={handleRefresh} title="Reload Frame" data-cursor>
-            <FiRefreshCw />
-          </button>
           <a
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
             className="pv-action-btn primary"
-            title="Open Standalone Website"
+            title="Open live site in a new tab"
             data-cursor
           >
             <span>Open Live</span>
@@ -83,28 +65,68 @@ export default function ProjectViewer({ projectId }) {
         </div>
       </header>
 
-      <div className="pv-iframe-wrapper">
-        {loading && (
-          <div className="pv-loader-overlay">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
-              className="pv-loader"
+      <main className="pv-detail-body">
+        <section className="pv-hero">
+          <span className={`pv-rank-badge rank-${rank}`}>Rank #{rank}</span>
+          <h1 className="pv-hero-title">{project.name}</h1>
+          <p className="pv-hero-blurb">{project.blurb}</p>
+          <p className="pv-hero-detail muted">{project.detail}</p>
+          <div className="pv-hero-actions">
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pv-live-btn"
+              data-cursor
             >
-              <FiLoader size={40} />
-            </motion.div>
-            <p className="muted" style={{ fontFamily: 'var(--font-mono)', fontSize: '14px' }}>Loading Live Experience...</p>
+              <span>Visit live site</span>
+              <FiExternalLink />
+            </a>
           </div>
+        </section>
+
+        {project.problem && (
+          <section className="pv-section">
+            <span className="pv-eyebrow">The problem</span>
+            <p>{project.problem}</p>
+          </section>
         )}
-        <iframe
-          ref={iframeRef}
-          src={project.live}
-          title={project.name}
-          className="pv-iframe"
-          onLoad={() => setLoading(false)}
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-        />
-      </div>
+
+        {project.why && (
+          <section className="pv-section">
+            <span className="pv-eyebrow">Why I built it</span>
+            <p>{project.why}</p>
+          </section>
+        )}
+
+        {project.features && project.features.length > 0 && (
+          <section className="pv-section">
+            <span className="pv-eyebrow">What it does</span>
+            <ul className="pv-features">
+              {project.features.map((f) => (
+                <li key={f}>
+                  <FiCheck className="pv-check" />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {project.built && (
+          <section className="pv-section">
+            <span className="pv-eyebrow">How it&rsquo;s built</span>
+            <p>{project.built}</p>
+            <div className="pv-tags pv-tags-block">
+              {project.tags.map((t) => (
+                <span className="chip" key={t}>
+                  {t}
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
     </div>
   );
 }

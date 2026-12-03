@@ -112,6 +112,19 @@ export const projects = [
     blurb: 'An AI bug bounty agent that hunts the way a researcher does — plans the hunt, runs recon, proves findings and writes the report, all inside program scope.',
     detail:
       'Full-stack AI agent: React + Vite chat frontend with live hunt steps, Node.js backend with MongoDB, scope-checked tool calls, HackerOne/Bugcrowd Armory with encrypted tokens, and manual UPI payments. Live at hackwithai.xyz.',
+    problem:
+      'Bug bounty work is mostly patience — hours of routine recon, scope checks and report writing before anything interesting shows up. The tools that exist take shortcuts: fixed-playbook scanners that run top to bottom whatever they find, or chatbots that happily suggest testing targets you have no permission to touch.',
+    why: 'I wanted an agent that hunts the way a researcher does — it decides its next step from what it just saw, follows leads, and never tests anything outside the scope of a program you linked or a domain you proved you own.',
+    features: [
+      'Plans and runs hunts on its own — recon, detection, verification, report',
+      'Live steps panel shows each step as it happens, saved with the hunt',
+      'Armory connects HackerOne and Bugcrowd with official API tokens, encrypted at rest',
+      'Scope-checked tool calls — out-of-scope targets are refused before any request goes out',
+      'Sub-agents, goals and schedules for leads it cannot finish right now',
+      'Library and War Room keep every report, log and file the agent writes',
+    ],
+    built:
+      'React + Vite frontend with vanilla CSS, Node.js + Express backend, MongoDB for hunts, findings and billing. Google sign-in, manual UPI payments with admin approval, and an admin panel. Deployed on Oracle Cloud (Always Free) at hackwithai.xyz.',
     tags: ['React', 'Node.js', 'MongoDB', 'AI Agent'],
     live: 'https://hackwithai.xyz/',
     year: '2026',
@@ -123,21 +136,23 @@ export const projects = [
     blurb: 'A full-stack MERN e-learning platform with REST APIs and progress-tracking modules.',
     detail:
       'Achieved a 98% Lighthouse performance score and lifted student engagement by 25% through fast, cross-device delivery.',
+    problem:
+      'Most course platforms feel like boring lists of videos — students lose track of where they stopped, what to watch next, and whether they are actually progressing.',
+    why: 'I wanted learning to feel like streaming — open the app and immediately know what to continue, what is saved for later, and how far you have come.',
+    features: [
+      'Netflix-style billboard hero and category rows',
+      'Continue Watching with resume-from-where-you-left-off',
+      'My List to save courses for later',
+      'Course detail pages with ratings and curriculum',
+      'Streak tracking and live search',
+      'Certificate verifier for completed courses',
+    ],
+    built:
+      'React 19 + Vite frontend, Node.js + Express REST APIs, MongoDB for courses, progress and users. Rebuilt Netflix-style from the earlier version.',
     tags: ['React', 'Node.js', 'Express', 'MongoDB'],
     live: 'https://study-top.vercel.app/',
     year: '2025',
     accent: 'violet',
-  },
-  {
-    id: 'DocAna',
-    name: 'DocAna AI',
-    blurb: 'An AI healthcare document assistant that reads clinical documents for you.',
-    detail:
-      'Integrated the Google Gemini API to parse clinical documents and cut manual review time by 60%; hardened with Jest tests to 85% coverage.',
-    tags: ['React', 'REST APIs', 'Gemini API', 'Jest'],
-    live: 'https://bhavesh189.github.io/DocAna/',
-    year: '2025',
-    accent: 'cyan',
   },
   {
     id: 'EnterNet',
@@ -145,6 +160,19 @@ export const projects = [
     blurb: 'A Netflix-style streaming experience with a modular React architecture.',
     detail:
       'Optimised media delivery to reduce video buffering by 30% and containerised the app with Docker for consistent environments.',
+    problem:
+      'A streaming UI is easy to fake with static cards — the hard part is making it feel alive: a hero that moves, a player that works, and a home page that remembers what you watched.',
+    why: 'I built it to learn how real streaming products are put together — browsing, playback, history and personal lists — as one complete, working app.',
+    features: [
+      'Hero carousel with featured titles',
+      'Custom video player with playback controls',
+      'Continue Watching and My List',
+      'Watch history with stats',
+      'Ratings and genre chips',
+      'Settings with reset demo data',
+    ],
+    built:
+      'React frontend with a modular component architecture, custom video player, local state for history and lists, containerised with Docker.',
     tags: ['React', 'Docker', 'Streaming'],
     live: '/projects/EnterNet/index.html',
     year: '2024',
@@ -156,10 +184,47 @@ export const projects = [
     blurb: 'A cross-platform productivity workspace for fast, frictionless note-taking.',
     detail:
       'Prioritised rapid state synchronisation and a minimalist UI, cutting task-management time by 20% across 100+ users.',
+    problem:
+      'College classmates needed exam-ready notes and previous-year papers, organised unit-wise — and notes that stay readable instead of being passed around as loose PDFs.',
+    why: 'I built the notes site my own classmates actually use — every subject unit-wise, with previous-year questions and a chatbot that answers from the notes themselves.',
+    features: [
+      'Unit-wise notes for every subject, semester-wise',
+      'Notes shown as page images — view-only, no PDF download',
+      'Previous-year papers and solutions, view-only',
+      'Dual mode — Normal handwritten notes and AI notes',
+      'Chatbot that answers only from the notes, in English or Hinglish',
+      'Syllabus viewer with select, copy and highlight',
+    ],
+    built:
+      'React frontend served on GitHub Pages (notes.thebhavesh.online), notes rendered as watermarked page images, access-code gate, dual Normal/AI modes.',
     tags: ['JavaScript', 'Cross-platform', 'UI/UX'],
     live: 'https://collage-notes-chi.vercel.app/',
     year: '2024',
     accent: 'violet',
+  },
+  {
+    id: 'DocAna',
+    name: 'DocAna AI',
+    blurb: 'An AI healthcare document assistant that reads clinical documents for you.',
+    detail:
+      'Integrated the Google Gemini API to parse clinical documents and cut manual review time by 60%; hardened with Jest tests to 85% coverage.',
+    problem:
+      'Reading clinical documents by hand is slow — finding the key facts in a long report takes far longer than acting on them.',
+    why: 'I wanted a document assistant that reads first and answers only from what is actually in the document — no guessing, no made-up answers.',
+    features: [
+      'Upload documents and keep them in a library',
+      'Summary and key points for every document',
+      'Ask questions — answers grounded in the document text',
+      'Multiple chat sessions per document',
+      'Export summaries and answers',
+      'Settings to control how it behaves',
+    ],
+    built:
+      'React frontend, Google Gemini API for parsing and grounded Q&A, PDF reading in the browser, Jest test suite (32 tests passing).',
+    tags: ['React', 'REST APIs', 'Gemini API', 'Jest'],
+    live: 'https://bhavesh189.github.io/DocAna/',
+    year: '2025',
+    accent: 'cyan',
   },
   {
     id: 'TaskWave',
@@ -167,6 +232,19 @@ export const projects = [
     blurb: 'A modern, interactive layout for progress and task management.',
     detail:
       'Sleek list organization to optimize workflows, trace milestones, and manage task items inside local state.',
+    problem:
+      'Task apps are solo and silent — you tick boxes alone, and nobody sees progress, momentum or what is stuck.',
+    why: 'I rebuilt TaskWave as a social task app — tasks you post, statuses people can follow, and progress that is visible instead of hidden in a private list.',
+    features: [
+      'Post tasks and follow people',
+      'Live statuses with progress bar and overdue flags',
+      'Per-task journey timeline',
+      'Status board with filters',
+      'Follow and unfollow',
+      'Everything saved in local storage',
+    ],
+    built:
+      'React + Vite frontend, localStorage persistence, rebuilt as a social task app from the earlier layout version.',
     tags: ['HTML5', 'CSS3', 'JavaScript'],
     live: '/projects/TaskWave/index.html',
     year: '2026',
