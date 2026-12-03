@@ -29,7 +29,7 @@ export const socials = [
 export const stats = [
   { value: '9.20', label: 'CGPA / 10', suffix: '' },
   { value: '419', label: 'DSA problems solved', suffix: '+' },
-  { value: '5', label: 'Projects shipped', suffix: '' },
+  { value: '6', label: 'Projects shipped', suffix: '' },
   { value: '5', label: 'Certifications', suffix: '' },
 ];
 
@@ -106,6 +106,17 @@ export const journey = [
 ];
 
 export const projects = [
+  {
+    id: 'B0SS',
+    name: 'B0SS',
+    blurb: 'An AI bug bounty agent that hunts the way a researcher does — plans the hunt, runs recon, proves findings and writes the report, all inside program scope.',
+    detail:
+      'Full-stack AI agent: React + Vite chat frontend with live hunt steps, Node.js backend with MongoDB, scope-checked tool calls, HackerOne/Bugcrowd Armory with encrypted tokens, and manual UPI payments. Live at hackwithai.xyz.',
+    tags: ['React', 'Node.js', 'MongoDB', 'AI Agent'],
+    live: 'https://hackwithai.xyz/',
+    year: '2026',
+    accent: 'cyan',
+  },
   {
     id: 'StudyTop',
     name: 'StudyTop',
