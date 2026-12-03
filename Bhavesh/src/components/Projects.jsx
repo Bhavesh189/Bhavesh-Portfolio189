@@ -65,7 +65,14 @@ function ProjectCard({ project, index, rank, featured }) {
         />
         <div className="proj-top">
           <span className="proj-top-left">
-            <span className={`proj-rank rank-${rank}`}>#{rank}</span>
+            <motion.span
+              className={`proj-rank rank-${rank}`}
+              initial={{ scale: 0, rotate: -12 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.35 + rank * 0.12 }}
+            >
+              {rank === 1 ? '★ #1' : `#${rank}`}
+            </motion.span>
             <span className="proj-year">{project.year}</span>
           </span>
           <span className="proj-arrow">
@@ -109,6 +116,21 @@ export default function Projects() {
       project.blurb.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesFilter && matchesSearch;
   });
+
+  // Scoreboard-style entrance: Rank 1 drops in centre first, then
+  // Rank 2 / Rank 3 slide in from the sides, then the bottom row rises.
+  const podiumEntrance = (rank) => {
+    switch (rank) {
+      case 1:
+        return { initial: { opacity: 0, y: 70, scale: 0.88 }, transition: { type: 'spring', stiffness: 140, damping: 14, delay: 0.1 } };
+      case 2:
+        return { initial: { opacity: 0, x: -70, y: 24 }, transition: { type: 'spring', stiffness: 140, damping: 15, delay: 0.3 } };
+      case 3:
+        return { initial: { opacity: 0, x: 70, y: 24 }, transition: { type: 'spring', stiffness: 140, damping: 15, delay: 0.4 } };
+      default:
+        return { initial: { opacity: 0, y: 44 }, transition: { type: 'spring', stiffness: 140, damping: 16, delay: 0.5 + (rank - 4) * 0.12 } };
+    }
+  };
 
   // Podium layout (default view, no filter/search): top row is
   // [Rank 2] [Rank 1] [Rank 3] with Rank 1 featured in the centre,
@@ -164,13 +186,14 @@ export default function Projects() {
           <AnimatePresence mode="popLayout">
             {displayProjects.map((project, i) => {
               const rank = rankOf(project);
+              const entrance = isPodium ? podiumEntrance(rank) : null;
               return (
                 <motion.div
                   layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={entrance ? entrance.initial : { opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  transition={entrance ? entrance.transition : { duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   key={project.name}
                   style={{ display: 'flex' }}
                   className={isPodium ? `podium-slot rank-${rank}` : ''}
