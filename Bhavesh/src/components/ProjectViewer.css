@@ -344,13 +344,6 @@
 
 /* ---- Videos ---- */
 
-.pv-video-grid {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-
 .pv-video-item {
   margin: 0;
 }
@@ -364,12 +357,12 @@
 }
 
 .pv-video-video {
-  flex: 1 1 100%;
+  width: 100%;
 }
 
 .pv-video-reel {
-  flex: 0 0 300px;
-  max-width: 300px;
+  width: 300px;
+  max-width: 100%;
 }
 
 .pv-video-item figcaption {

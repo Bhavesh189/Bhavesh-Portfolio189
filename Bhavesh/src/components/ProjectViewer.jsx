@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { FiArrowLeft, FiExternalLink, FiCheck } from 'react-icons/fi';
 import { projects } from '../data/content';
 import { navigate } from '../hooks/useRouting';
@@ -6,6 +7,27 @@ import './ProjectViewer.css';
 export default function ProjectViewer({ projectId }) {
   const project = projects.find((p) => p.id === projectId);
   const rank = projects.findIndex((p) => p.id === projectId) + 1;
+
+  // One video only, picked by device: phone -> the vertical reel,
+  // laptop / big screen -> the full demo video. Listens for resize/rotation.
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const watchVideo =
+    project && project.videos && project.videos.length > 0
+      ? (isMobile
+          ? project.videos.find((v) => v.kind === 'reel')
+          : project.videos.find((v) => v.kind === 'video')) || project.videos[0]
+      : null;
 
   if (!project) {
     return (
@@ -85,17 +107,13 @@ export default function ProjectViewer({ projectId }) {
           </div>
         </section>
 
-        {project.videos && project.videos.length > 0 && (
+        {watchVideo && (
           <section className="pv-section pv-videos">
             <span className="pv-eyebrow">Watch</span>
-            <div className="pv-video-grid">
-              {project.videos.map((v) => (
-                <figure className={`pv-video-item pv-video-${v.kind || 'video'}`} key={v.src}>
-                  <video src={v.src} controls preload="metadata" playsInline />
-                  {v.title && <figcaption>{v.title}</figcaption>}
-                </figure>
-              ))}
-            </div>
+            <figure className={`pv-video-item pv-video-${watchVideo.kind || 'video'}`}>
+              <video src={watchVideo.src} controls preload="metadata" playsInline />
+              {watchVideo.title && <figcaption>{watchVideo.title}</figcaption>}
+            </figure>
           </section>
         )}
 
