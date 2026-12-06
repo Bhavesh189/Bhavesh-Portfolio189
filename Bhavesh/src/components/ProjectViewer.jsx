@@ -85,6 +85,20 @@ export default function ProjectViewer({ projectId }) {
           </div>
         </section>
 
+        {project.videos && project.videos.length > 0 && (
+          <section className="pv-section pv-videos">
+            <span className="pv-eyebrow">Watch</span>
+            <div className="pv-video-grid">
+              {project.videos.map((v) => (
+                <figure className={`pv-video-item pv-video-${v.kind || 'video'}`} key={v.src}>
+                  <video src={v.src} controls preload="metadata" playsInline />
+                  {v.title && <figcaption>{v.title}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {project.problem && (
           <section className="pv-section">
             <span className="pv-eyebrow">The problem</span>
@@ -130,3 +144,4 @@ export default function ProjectViewer({ projectId }) {
     </div>
   );
 }
+

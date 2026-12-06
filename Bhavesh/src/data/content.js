@@ -127,6 +127,10 @@ export const projects = [
       'React + Vite frontend with vanilla CSS, Node.js + Express backend, MongoDB for hunts, findings and billing. Google sign-in, manual UPI payments with admin approval, and an admin panel. Deployed on Oracle Cloud (Always Free) at hackwithai.xyz.',
     tags: ['React', 'Node.js', 'MongoDB', 'AI Agent'],
     live: 'https://hackwithai.xyz/',
+    videos: [
+      { src: '/projects/B0SS/boss-demo.mp4', title: 'B0SS — watch the hunt', kind: 'video' },
+      { src: '/projects/B0SS/boss-reel.mp4', title: 'B0SS — reel', kind: 'reel' },
+    ],
     year: '2026',
     accent: 'cyan',
   },
@@ -271,3 +275,4 @@ export const nav = [
   { id: 'resume', label: 'Résumé' },
   { id: 'contact', label: 'Contact' },
 ];
+

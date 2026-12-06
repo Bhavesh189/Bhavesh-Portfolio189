@@ -342,6 +342,43 @@
   height: 100vh;
 }
 
+/* ---- Videos ---- */
+
+.pv-video-grid {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.pv-video-item {
+  margin: 0;
+}
+
+.pv-video-item video {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.pv-video-video {
+  flex: 1 1 100%;
+}
+
+.pv-video-reel {
+  flex: 0 0 300px;
+  max-width: 300px;
+}
+
+.pv-video-item figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
 @media (max-width: 860px) {
   .hide-mobile {
     display: none;
@@ -356,3 +393,4 @@
     padding: 2rem 1.25rem 4rem;
   }
 }
+
