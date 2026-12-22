@@ -9,8 +9,9 @@ import Magnetic from './Magnetic';
 import './Resume.css';
 
 const updated = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
-// Semester is calculated from today's date (Sem 4 from 2 Jan 2027, then
-// +1 every 6 months) so the site and the downloaded résumé never go stale.
+// Semester is calculated from the current moment (Sem 4 from 2 Jan 2027,
+// 1:30 PM IST, then +1 every 6 months at 13:30 IST) so the site and the
+// downloaded résumé never go stale.
 const semester = semesterLabel();
 
 const facts = [

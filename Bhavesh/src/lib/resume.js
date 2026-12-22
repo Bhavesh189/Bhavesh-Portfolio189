@@ -1,23 +1,36 @@
 // Dynamic résumé generation.
 //
-// The semester is calculated from the current date every time the résumé is
-// downloaded, so the PDF a visitor gets always shows the right semester
+// The semester is calculated from the current moment every time the résumé
+// is downloaded, so the PDF a visitor gets always shows the right semester
 // without anyone having to rebuild or re-upload a static file.
 //
-// Timeline (Bhavesh's): Semester 3 until 1 Jan 2027, Semester 4 starts
-// 2 Jan 2027, then +1 semester every 6 months (Sem 5 ~Jul 2027, Sem 6
-// ~Jan 2028, Sem 7 ~Jul 2028, Sem 8 ~Jan 2029). After Semester 8 the
-// résumé says "B.Tech CSE (Graduating)".
+// Timeline (Bhavesh's): Semester 3 until 2 January 2027, 1:30 PM IST.
+// At exactly 2 Jan 2027 13:30 IST it becomes Semester 4, then +1 semester
+// every 6 months at the same time of day — 2 Jul / 2 Jan, 13:30 IST
+// (Sem 5: 2 Jul 2027, Sem 6: 2 Jan 2028, Sem 7: 2 Jul 2028,
+// Sem 8: 2 Jan 2029). After Semester 8 the résumé says
+// "B.Tech CSE (Graduating)".
+//
+// Boundaries are absolute timestamps in IST (Asia/Kolkata, UTC+05:30), so
+// the change happens at the same instant for every visitor, wherever they
+// are: 13:30 IST is 08:00 UTC.
 
-const SEM4_START = new Date(2027, 0, 2); // 2 January 2027 (local time)
+const SEMESTER_BOUNDARIES = [
+  { from: Date.UTC(2027, 0, 2, 8, 0, 0), semester: 4 }, // 2 Jan 2027, 13:30 IST
+  { from: Date.UTC(2027, 6, 2, 8, 0, 0), semester: 5 }, // 2 Jul 2027, 13:30 IST
+  { from: Date.UTC(2028, 0, 2, 8, 0, 0), semester: 6 }, // 2 Jan 2028, 13:30 IST
+  { from: Date.UTC(2028, 6, 2, 8, 0, 0), semester: 7 }, // 2 Jul 2028, 13:30 IST
+  { from: Date.UTC(2029, 0, 2, 8, 0, 0), semester: 8 }, // 2 Jan 2029, 13:30 IST
+  { from: Date.UTC(2029, 6, 2, 8, 0, 0), semester: 9 }, // 2 Jul 2029, 13:30 IST -> Graduating
+];
 
 export function currentSemester(now = new Date()) {
-  if (now < SEM4_START) return 3;
-  const months =
-    (now.getFullYear() - SEM4_START.getFullYear()) * 12 +
-    (now.getMonth() - SEM4_START.getMonth()) -
-    (now.getDate() < SEM4_START.getDate() ? 1 : 0);
-  return 4 + Math.floor(months / 6);
+  const t = now.getTime();
+  let semester = 3;
+  for (const boundary of SEMESTER_BOUNDARIES) {
+    if (t >= boundary.from) semester = boundary.semester;
+  }
+  return semester;
 }
 
 export function semesterLabel(now = new Date()) {
