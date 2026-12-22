@@ -17,6 +17,7 @@ import Skills from './components/Skills';
 import Journey from './components/Journey';
 import Projects from './components/Projects';
 import Certifications from './components/Certifications';
+import Hackathons from './components/Hackathons';
 import Resume from './components/Resume';
 import Contact from './components/Contact';
 import LiquidCursor from './components/LiquidCursor';
@@ -142,6 +143,9 @@ export default function App() {
             </LazySection>
             <LazySection id="certs">
               <Certifications />
+            </LazySection>
+            <LazySection id="hackathons">
+              <Hackathons />
             </LazySection>
             <LazySection id="booking">
               <BookingSystem isMobile={isMobile} />

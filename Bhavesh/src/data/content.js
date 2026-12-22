@@ -271,6 +271,7 @@ export const nav = [
   { id: 'journey', label: 'Journey' },
   { id: 'work', label: 'Work' },
   { id: 'certs', label: 'Certificates' },
+  { id: 'hackathons', label: 'Hackathons' },
   { id: 'booking', label: 'Connect' },
   { id: 'resume', label: 'Résumé' },
   { id: 'contact', label: 'Contact' },

@@ -12,7 +12,9 @@ const facts = [
   'System Design & Architecture',
   'Distributed Systems & Microservices',
   'MERN Stack Development',
-  'Bug Bounty Expert'
+  'Bug Bounty Expert',
+  'Homingo Hack Days — B0SS shortlisted, rank 107 of 179 (6000+ participants)',
+  'Industry Solve Hackathon 2025 — IIIT Delhi'
 ];
 
 export default function Resume() {
