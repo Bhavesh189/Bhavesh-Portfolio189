@@ -138,7 +138,7 @@ const Home = () => {
               </span>
             </h1>
             <p>
-              I am an ambitious, highly analytical, and detail-oriented Computer Science Engineering student and full-stack developer based in Jaipur / Alwar, Rajasthan. Currently pursuing my Bachelor of Technology (B.Tech) in Computer Science Engineering (2025–2029 cohort) with a current CGPA of 9.20, I have systematically built a strong foundation in modern software engineering, scalable cloud architectures, and competitive programming.
+              I am an ambitious, highly analytical, and detail-oriented Computer Science Engineering student and full-stack developer based in Jaipur / Alwar, Rajasthan. Currently pursuing my Bachelor of Technology (B.Tech) in Computer Science Engineering (2025–2029 cohort) with a current CGPA of 9.22, I have systematically built a strong foundation in modern software engineering, scalable cloud architectures, and competitive programming.
               <br /><br />
               Driven by curiosity about how high-throughput systems scale, my core technical expertise is centered around the MERN (MongoDB, Express.js, React.js, Node.js) and Go backend architectures. I balance product development with disciplined daily practice in Data Structures and Algorithms (DSA), holding <strong>419+ solved problems on LeetCode</strong> (Contest Rating 1,611, Max Streak 277 Days, 200 Days Badge 2026) and strong foundations in C++, C, JavaScript, and Python.
               <br /><br />

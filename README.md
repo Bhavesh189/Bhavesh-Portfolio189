@@ -78,7 +78,7 @@ I have worked on projects that combine real-world engineering with strong produc
 ## Achievements
 
 - 350+ DSA problems solved on LeetCode
-- CGPA of 9.20
+- CGPA of 9.22
 - Built multiple full-stack and frontend projects
 - Strong interest in distributed systems and scalable architecture
 - Consistently improving through hands-on development and problem solving

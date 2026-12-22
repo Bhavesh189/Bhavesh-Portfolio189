@@ -7,7 +7,7 @@ import './BhaveshAI.css';
 const RESUME_DATA = {
   education: {
     title: " Education / B.Tech Degree",
-    content: "I am pursuing my B.Tech in Computer Science & Engineering at Bikaner Technical University (BTU), Bikaner (Rajasthan). Batch: 2025 – 2029. Current CGPA: 9.20 / 10. Core coursework includes: Data Structures & Algorithms (DSA), Operating Systems (OS), DBMS, Computer Networks, and Object-Oriented Programming (OOP)."
+    content: "I am pursuing my B.Tech in Computer Science & Engineering at Bikaner Technical University (BTU), Bikaner (Rajasthan). Batch: 2025 – 2029. Current CGPA: 9.22 / 10. Core coursework includes: Data Structures & Algorithms (DSA), Operating Systems (OS), DBMS, Computer Networks, and Object-Oriented Programming (OOP)."
   },
   experience: {
     title: " Experience / Internships",

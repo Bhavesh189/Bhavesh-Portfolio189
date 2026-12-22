@@ -1,0 +1,257 @@
+// Dynamic résumé generation.
+//
+// The semester is calculated from the current date every time the résumé is
+// downloaded, so the PDF a visitor gets always shows the right semester
+// without anyone having to rebuild or re-upload a static file.
+//
+// Timeline (Bhavesh's): Semester 3 until 1 Jan 2027, Semester 4 starts
+// 2 Jan 2027, then +1 semester every 6 months (Sem 5 ~Jul 2027, Sem 6
+// ~Jan 2028, Sem 7 ~Jul 2028, Sem 8 ~Jan 2029). After Semester 8 the
+// résumé says "B.Tech CSE (Graduating)".
+
+const SEM4_START = new Date(2027, 0, 2); // 2 January 2027 (local time)
+
+export function currentSemester(now = new Date()) {
+  if (now < SEM4_START) return 3;
+  const months =
+    (now.getFullYear() - SEM4_START.getFullYear()) * 12 +
+    (now.getMonth() - SEM4_START.getMonth()) -
+    (now.getDate() < SEM4_START.getDate() ? 1 : 0);
+  return 4 + Math.floor(months / 6);
+}
+
+export function semesterLabel(now = new Date()) {
+  const sem = currentSemester(now);
+  return sem > 8 ? 'B.Tech CSE (Graduating)' : `Semester ${sem}`;
+}
+
+export function resumeData(now = new Date()) {
+  const sem = semesterLabel(now);
+  const semShort = currentSemester(now) > 8 ? 'Graduating' : `Semester ${currentSemester(now)}`;
+  return {
+    name: 'Bhavesh Sharma',
+    title: 'Full-Stack Developer · Go Backend · Bug Bounty Hunter',
+    contact:
+      'Jaipur, Rajasthan, India · bhaveshyt.infinity@gmail.com · +91 63764 11796',
+    links:
+      'thebhavesh.online | github.com/Bhavesh189 | linkedin.com/in/bhaveshsharmainfinity',
+    summary:
+      `Computer Science undergraduate (${semShort}, CGPA 9.22/10, Bikaner Technical University) who ships production full-stack products with React, Node.js/Express, MongoDB and Go. Creator of B0SS, an AI bug bounty agent shortlisted at Homingo Hack Days (rank 107 of 179, 6000+ participants), and of the notes platform classmates use every day. Meshery (Layer5) open-source contributor and active Bugcrowd & HackerOne hunter; 455+ LeetCode problems solved.`,
+    education: {
+      heading: 'B.Tech, Computer Science — Bikaner Technical University (BTU/LIET)',
+      period: 'Aug 2025 – Jun 2029',
+      line: `CGPA 9.22/10 · ${sem} · Coursework: DSA, OOP, DBMS, Operating Systems, Computer Networks`,
+    },
+    experience: [
+      {
+        role: 'Backend Engineer (Go) — Obfinity',
+        period: 'Jul 2026 – Present',
+        place: 'Remote',
+        bullets: [
+          'Building backend systems for an AI-powered cybersecurity platform in Go: REST APIs, PostgreSQL, Docker, security automation and reconnaissance orchestration.',
+        ],
+      },
+      {
+        role: 'Full Stack Web Development Intern — Kinetrexa Software Pvt. Ltd.',
+        period: 'Jul 2026 – Aug 2026',
+        place: 'Remote',
+        bullets: [
+          'Built responsive full-stack web applications with React.js and Node.js; REST API integration and database state handling.',
+        ],
+      },
+      {
+        role: 'Web Developer Intern — Squarecell Resource India Pvt. Ltd.',
+        period: 'Jan 2026 – Feb 2026',
+        place: 'Remote',
+        bullets: [
+          'Built a coding-practice platform on React.js + Node.js/Express; cut average page load time by 35%.',
+          'Optimised MongoDB data pipelines and state synchronisation, reducing data-retrieval latency by 40%.',
+        ],
+      },
+    ],
+    projects: [
+      {
+        name: 'B0SS — AI Bug Bounty Agent',
+        meta: '2026 · hackwithai.xyz · React, Node.js/Express, MongoDB, AI APIs',
+        bullets: [
+          'AI agent that plans hunts, runs recon, verifies findings and writes reports — scope-checked tool calls refuse out-of-scope targets before any request goes out.',
+          'HackerOne/Bugcrowd Armory with encrypted API tokens, live hunt-steps panel, Google sign-in, UPI payments.',
+        ],
+      },
+      {
+        name: 'Bhavesh Notes — College Notes Platform',
+        meta: '2026 · notes.thebhavesh.online · React, GitHub Pages, CI/CD',
+        bullets: [
+          'Unit-wise notes and previous-year papers for every subject and semester, used daily by classmates; access-code gate, Important Questions/Solutions cards, and a chatbot that answers from the notes.',
+        ],
+      },
+      {
+        name: 'DocAna AI — Document Assistant',
+        meta: '2025 · React, Google Gemini API, Jest',
+        bullets: [
+          'Upload clinical documents and get summaries plus grounded Q&A answered only from the document text; 32 Jest tests passing.',
+        ],
+      },
+      {
+        name: 'StudyTop — E-Learning Platform',
+        meta: '2025 · study-top.vercel.app · React, Node.js/Express, MongoDB',
+        bullets: [
+          'Netflix-style learning platform: continue-watching, streaks, live search, certificate verifier; 98% Lighthouse.',
+        ],
+      },
+    ],
+    achievements: [
+      'Homingo Hack Days, Edition 01 (2026) — B0SS shortlisted in the top 179 projects out of 6000+ participants; final rank 107 of 179 shortlisted teams; Certificate of Merit.',
+      'Industry Solve Hackathon 2026 — IIIT Delhi — ideathon on industry-grade product engineering and deployable intelligent systems (CiPD / Institute Innovation Council / ECE IIITD); Certificate of Participation.',
+      'Meshery (Layer5) Open Source Contributor — merged and open pull requests to meshery.io; active in the Meshery community.',
+      'Active Bugcrowd & HackerOne Hunter (Bhavesh189) — security research and responsible disclosure alongside product development.',
+      '455+ LeetCode problems solved, with a public daily training journal at daily.thebhavesh.online.',
+    ],
+    skills: [
+      ['Languages', 'C, C++, JavaScript (ES6+), Go, Python, SQL'],
+      [
+        'Frontend / Backend',
+        'React.js, Vite, HTML5, CSS3, responsive UI/UX · Node.js, Express.js, Go, REST APIs, JWT, MongoDB, PostgreSQL, Redis',
+      ],
+      [
+        'DevOps & Tools',
+        'Git, GitHub Actions CI/CD, Docker, Caddy, Linux, Vercel, Render, Postman',
+      ],
+      [
+        'Security & AI',
+        'Bug bounty methodology, vulnerability research, Gemini/Muse APIs, AI agents',
+      ],
+    ],
+    certifications:
+      'Full Stack Web Development Internship (Kinetrexa, 2026) · Web Developer Internship + Letter of Recommendation (Squarecell, 2026) · ReactJS Foundations (ScholarHat, 2026) · Node.js Certification (Scaler, 2026) · Full Stack Development — Key Skills for 2026 (GUVI × HCL)',
+  };
+}
+
+// Render the résumé into a jsPDF document (one A4 page, selectable text,
+// standard headings so ATS parsers read it cleanly). The jsPDF constructor is
+// passed in so this module stays dependency-free until download is clicked.
+export function buildResumePdf(JsPdf, now = new Date()) {
+  const d = resumeData(now);
+  const doc = new JsPdf({ unit: 'pt', format: 'a4' });
+  const W = doc.internal.pageSize.getWidth();
+  const M = 42; // margin
+  const CW = W - M * 2;
+  const INK = [18, 24, 38];
+  const ACCENT = [35, 72, 110]; // ink blue
+  const MUTED = [90, 100, 115];
+  let y = 40;
+
+  const text = (str, x, size, style = 'normal', color = INK) => {
+    doc.setFont('helvetica', style);
+    doc.setFontSize(size);
+    doc.setTextColor(...color);
+    doc.text(str, x, y);
+  };
+  const wrap = (str, size, style = 'normal', color = INK, x = M, width = CW, lh = 1.32) => {
+    doc.setFont('helvetica', style);
+    doc.setFontSize(size);
+    doc.setTextColor(...color);
+    const lines = doc.splitTextToSize(str, width);
+    lines.forEach((line) => {
+      doc.text(line, x, y);
+      y += size * lh;
+    });
+    return lines.length;
+  };
+  const section = (label) => {
+    y += 5;
+    doc.setDrawColor(...ACCENT);
+    doc.setLineWidth(1.4);
+    doc.line(M, y - 8.5, M + 14, y - 8.5);
+    text(label.toUpperCase(), M + 20, 10.5, 'bold', ACCENT);
+    y += 5;
+    doc.setDrawColor(214, 220, 230);
+    doc.setLineWidth(0.6);
+    doc.line(M, y, W - M, y);
+    y += 11.5;
+  };
+  const bullet = (str) => {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.1);
+    doc.setTextColor(...ACCENT);
+    doc.text('•', M + 2, y);
+    wrap(str, 9.1, 'normal', INK, M + 13, CW - 13, 1.26);
+    y += 1;
+  };
+  const entryHead = (left, right) => {
+    text(left, M, 10.2, 'bold');
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(...MUTED);
+    doc.text(right, W - M, y, { align: 'right' });
+    y += 11.5;
+  };
+
+  // Header
+  text(d.name, M, 24, 'bold');
+  y += 18;
+  text(d.title, M, 11, 'bold', ACCENT);
+  y += 15;
+  text(d.contact, M, 9.2, 'normal', MUTED);
+  y += 12.5;
+  text(d.links, M, 9.2, 'normal', MUTED);
+  y += 9;
+  doc.setDrawColor(...ACCENT);
+  doc.setLineWidth(2.2);
+  doc.line(M, y, W - M, y);
+  y += 13;
+
+  section('Summary');
+  wrap(d.summary, 9.3, 'normal', INK, M, CW, 1.32);
+
+  section('Education');
+  entryHead(d.education.heading, d.education.period);
+  wrap(d.education.line, 9.3, 'normal', MUTED);
+
+  section('Experience');
+  d.experience.forEach((job) => {
+    entryHead(job.role, `${job.period} · ${job.place}`);
+    job.bullets.forEach(bullet);
+    y += 2;
+  });
+
+  section('Projects');
+  d.projects.forEach((p) => {
+    entryHead(p.name, p.meta.split(' · ')[0]);
+    wrap(p.meta.split(' · ').slice(1).join(' · '), 8.8, 'italic', MUTED);
+    y += 1;
+    p.bullets.forEach(bullet);
+    y += 2;
+  });
+
+  section('Hackathons & Achievements');
+  d.achievements.forEach(bullet);
+
+  section('Technical Skills');
+  d.skills.forEach(([k, v]) => {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.3);
+    const kw = doc.getTextWidth(`${k}: `);
+    text(`${k}:`, M, 9.3, 'bold');
+    wrap(v, 9.3, 'normal', INK, M + kw, CW - kw, 1.3);
+    y += 1.5;
+  });
+
+  section('Certifications');
+  wrap(d.certifications, 9.2, 'normal', INK, M, CW, 1.35);
+
+  doc.setProperties({
+    title: 'Bhavesh Sharma — Resume',
+    author: 'Bhavesh Sharma',
+    subject: `Full-Stack Developer · ${semesterLabel(now)} · CGPA 9.22`,
+    keywords: 'Bhavesh Sharma, resume, full-stack, Go, React, bug bounty, Meshery',
+  });
+  return doc;
+}
+
+// Browser entry point: lazy-load jsPDF only when someone actually downloads.
+export async function downloadResume(now = new Date()) {
+  const { jsPDF } = await import('jspdf');
+  const doc = buildResumePdf(jsPDF, now);
+  doc.save('Bhavesh-Sharma-Resume.pdf');
+}

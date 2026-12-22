@@ -1,80 +1,900 @@
-%PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
-1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R /F3 4 0 R
->>
-endobj
-2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
-endobj
+%PDF-1.3
+%ºß¬à
 3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
 >>
 endobj
 4 0 obj
 <<
-/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+/Length 13684
+>>
+stream
+0.200025 w
+0 G
+BT
+/F2 24 Tf
+27.5999999999999979 TL
+0.071 0.094 0.149 rg
+42. 801.8899999999999864 Td
+(Bhavesh Sharma) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.137 0.282 0.431 rg
+42. 783.8899999999999864 Td
+(Full-Stack Developer · Go Backend · Bug Bounty Hunter) Tj
+ET
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.353 0.392 0.451 rg
+42. 768.8899999999999864 Td
+(Jaipur, Rajasthan, India · bhaveshyt.infinity@gmail.com · +91 63764 11796) Tj
+ET
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.353 0.392 0.451 rg
+42. 756.3899999999999864 Td
+(thebhavesh.online | github.com/Bhavesh189 | linkedin.com/in/bhaveshsharmainfinity) Tj
+ET
+0.14 0.28 0.43 RG
+2.2000000000000002 w
+42. 747.3899999999999864 m
+553.2799999999999727 747.3899999999999864 l
+S
+0.14 0.28 0.43 RG
+1.3999999999999999 w
+42. 737.8899999999999864 m
+56. 737.8899999999999864 l
+S
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.137 0.282 0.431 rg
+62. 729.3899999999999864 Td
+(SUMMARY) Tj
+ET
+0.84 0.86 0.9 RG
+0.6 w
+42. 724.3899999999999864 m
+553.2799999999999727 724.3899999999999864 l
+S
+BT
+/F1 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+42. 712.8899999999999864 Td
+(Computer Science undergraduate \(Semester 3, CGPA 9.22/10, Bikaner Technical University\) who ships production full-stack) Tj
+ET
+BT
+/F1 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+42. 700.6140000000000327 Td
+(products with React, Node.js/Express, MongoDB and Go. Creator of B0SS, an AI bug bounty agent shortlisted at Homingo) Tj
+ET
+BT
+/F1 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+42. 688.3379999999999654 Td
+(Hack Days \(rank 107 of 179, 6000+ participants\), and of the notes platform classmates use every day. Meshery \(Layer5\)) Tj
+ET
+BT
+/F1 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+42. 676.0619999999998981 Td
+(open-source contributor and active Bugcrowd & HackerOne hunter; 455+ LeetCode problems solved.) Tj
+ET
+0.14 0.28 0.43 RG
+1.3999999999999999 w
+42. 667.2859999999999445 m
+56. 667.2859999999999445 l
+S
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.137 0.282 0.431 rg
+62. 658.7859999999999445 Td
+(EDUCATION) Tj
+ET
+0.84 0.86 0.9 RG
+0.6 w
+42. 653.7859999999999445 m
+553.2799999999999727 653.7859999999999445 l
+S
+BT
+/F2 10.2 Tf
+11.7299999999999986 TL
+0.071 0.094 0.149 rg
+42. 642.2859999999999445 Td
+(B.Tech, Computer Science — Bikaner Technical University \(BTU/LIET\)) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.353 0.392 0.451 rg
+468.4099999999999682 642.2859999999999445 Td
+(Aug 2025 – Jun 2029) Tj
+ET
+BT
+/F1 9.3 Tf
+10.6950000000000003 TL
+0.353 0.392 0.451 rg
+42. 630.7859999999999445 Td
+(CGPA 9.22/10 · Semester 3 · Coursework: DSA, OOP, DBMS, Operating Systems, Computer Networks) Tj
+ET
+0.14 0.28 0.43 RG
+1.3999999999999999 w
+42. 622.0099999999999909 m
+56. 622.0099999999999909 l
+S
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.137 0.282 0.431 rg
+62. 613.5099999999999909 Td
+(EXPERIENCE) Tj
+ET
+0.84 0.86 0.9 RG
+0.6 w
+42. 608.5099999999999909 m
+553.2799999999999727 608.5099999999999909 l
+S
+BT
+/F2 10.2 Tf
+11.7299999999999986 TL
+0.071 0.094 0.149 rg
+42. 597.0099999999999909 Td
+(Backend Engineer \(Go\) — Obfinity) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.353 0.392 0.451 rg
+439.8799999999999955 597.0099999999999909 Td
+(Jul 2026 – Present · Remote) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 585.5099999999999909 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 585.5099999999999909 Td
+(Building backend systems for an AI-powered cybersecurity platform in Go: REST APIs, PostgreSQL, Docker, security) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 574.043999999999869 Td
+(automation and reconnaissance orchestration.) Tj
+ET
+BT
+/F2 10.2 Tf
+11.7299999999999986 TL
+0.071 0.094 0.149 rg
+42. 559.5779999999999745 Td
+(Full Stack Web Development Intern — Kinetrexa Software Pvt. Ltd.) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.353 0.392 0.451 rg
+432.4999999999999432 559.5779999999999745 Td
+(Jul 2026 – Aug 2026 · Remote) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 548.0779999999999745 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 548.0779999999999745 Td
+(Built responsive full-stack web applications with React.js and Node.js; REST API integration and database state handling.) Tj
+ET
+BT
+/F2 10.2 Tf
+11.7299999999999986 TL
+0.071 0.094 0.149 rg
+42. 533.6119999999998527 Td
+(Web Developer Intern — Squarecell Resource India Pvt. Ltd.) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.353 0.392 0.451 rg
+429.9799999999999613 533.6119999999998527 Td
+(Jan 2026 – Feb 2026 · Remote) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 522.1119999999998527 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 522.1119999999998527 Td
+(Built a coding-practice platform on React.js + Node.js/Express; cut average page load time by 35%.) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 509.6459999999999013 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 509.6459999999999013 Td
+(Optimised MongoDB data pipelines and state synchronisation, reducing data-retrieval latency by 40%.) Tj
+ET
+0.14 0.28 0.43 RG
+1.3999999999999999 w
+42. 498.6799999999998931 m
+56. 498.6799999999998931 l
+S
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.137 0.282 0.431 rg
+62. 490.1799999999998931 Td
+(PROJECTS) Tj
+ET
+0.84 0.86 0.9 RG
+0.6 w
+42. 485.1799999999998931 m
+553.2799999999999727 485.1799999999998931 l
+S
+BT
+/F2 10.2 Tf
+11.7299999999999986 TL
+0.071 0.094 0.149 rg
+42. 473.6799999999998931 Td
+(B0SS — AI Bug Bounty Agent) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.353 0.392 0.451 rg
+533.4800000000000182 473.6799999999998931 Td
+(2026) Tj
+ET
+BT
+/F3 8.8 Tf
+10.1199999999999992 TL
+0.353 0.392 0.451 rg
+42. 462.1799999999998931 Td
+(hackwithai.xyz · React, Node.js/Express, MongoDB, AI APIs) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 449.5639999999999077 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 449.5639999999999077 Td
+(AI agent that plans hunts, runs recon, verifies findings and writes reports — scope-checked tool calls refuse out-of-scope) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 438.0979999999998995 Td
+(targets before any request goes out.) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 425.6319999999998913 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 425.6319999999998913 Td
+(HackerOne/Bugcrowd Armory with encrypted API tokens, live hunt-steps panel, Google sign-in, UPI payments.) Tj
+ET
+BT
+/F2 10.2 Tf
+11.7299999999999986 TL
+0.071 0.094 0.149 rg
+42. 411.1659999999998831 Td
+(Bhavesh Notes — College Notes Platform) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.353 0.392 0.451 rg
+533.4800000000000182 411.1659999999998831 Td
+(2026) Tj
+ET
+BT
+/F3 8.8 Tf
+10.1199999999999992 TL
+0.353 0.392 0.451 rg
+42. 399.6659999999998831 Td
+(notes.thebhavesh.online · React, GitHub Pages, CI/CD) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 387.0499999999998977 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 387.0499999999998977 Td
+(Unit-wise notes and previous-year papers for every subject and semester, used daily by classmates; access-code gate,) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 375.5839999999998895 Td
+(Important Questions/Solutions cards, and a chatbot that answers from the notes.) Tj
+ET
+BT
+/F2 10.2 Tf
+11.7299999999999986 TL
+0.071 0.094 0.149 rg
+42. 361.1179999999998813 Td
+(DocAna AI — Document Assistant) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.353 0.392 0.451 rg
+533.4800000000000182 361.1179999999998813 Td
+(2025) Tj
+ET
+BT
+/F3 8.8 Tf
+10.1199999999999992 TL
+0.353 0.392 0.451 rg
+42. 349.6179999999998813 Td
+(React, Google Gemini API, Jest) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 337.0019999999998959 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 337.0019999999998959 Td
+(Upload clinical documents and get summaries plus grounded Q&A answered only from the document text; 32 Jest tests) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 325.5359999999999445 Td
+(passing.) Tj
+ET
+BT
+/F2 10.2 Tf
+11.7299999999999986 TL
+0.071 0.094 0.149 rg
+42. 311.0699999999999363 Td
+(StudyTop — E-Learning Platform) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.353 0.392 0.451 rg
+533.4800000000000182 311.0699999999999363 Td
+(2025) Tj
+ET
+BT
+/F3 8.8 Tf
+10.1199999999999992 TL
+0.353 0.392 0.451 rg
+42. 299.5699999999999363 Td
+(study-top.vercel.app · React, Node.js/Express, MongoDB) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 286.9539999999999509 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 286.9539999999999509 Td
+(Netflix-style learning platform: continue-watching, streaks, live search, certificate verifier; 98% Lighthouse.) Tj
+ET
+0.14 0.28 0.43 RG
+1.3999999999999999 w
+42. 275.9879999999999427 m
+56. 275.9879999999999427 l
+S
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.137 0.282 0.431 rg
+62. 267.4879999999999427 Td
+(HACKATHONS & ACHIEVEMENTS) Tj
+ET
+0.84 0.86 0.9 RG
+0.6 w
+42. 262.4879999999999427 m
+553.2799999999999727 262.4879999999999427 l
+S
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 250.9879999999999427 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 250.9879999999999427 Td
+(Homingo Hack Days, Edition 01 \(2026\) — B0SS shortlisted in the top 179 projects out of 6000+ participants; final rank 107) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 239.5219999999999345 Td
+(of 179 shortlisted teams; Certificate of Merit.) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 227.0559999999999263 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 227.0559999999999263 Td
+(Industry Solve Hackathon 2026 — IIIT Delhi — ideathon on industry-grade product engineering and deployable intelligent) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 215.5899999999999181 Td
+(systems \(CiPD / Institute Innovation Council / ECE IIITD\); Certificate of Participation.) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 203.12399999999991 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 203.12399999999991 Td
+(Meshery \(Layer5\) Open Source Contributor — merged and open pull requests to meshery.io; active in the Meshery) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 191.6579999999999018 Td
+(community.) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 179.1919999999998936 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 179.1919999999998936 Td
+(Active Bugcrowd & HackerOne Hunter \(Bhavesh189\) — security research and responsible disclosure alongside product) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 167.7259999999998854 Td
+(development.) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.137 0.282 0.431 rg
+44. 155.2599999999998772 Td
+(•) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.071 0.094 0.149 rg
+55. 155.2599999999998772 Td
+(455+ LeetCode problems solved, with a public daily training journal at daily.thebhavesh.online.) Tj
+ET
+0.14 0.28 0.43 RG
+1.3999999999999999 w
+42. 146.293999999999869 m
+56. 146.293999999999869 l
+S
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.137 0.282 0.431 rg
+62. 137.793999999999869 Td
+(TECHNICAL SKILLS) Tj
+ET
+0.84 0.86 0.9 RG
+0.6 w
+42. 132.793999999999869 m
+553.2799999999999727 132.793999999999869 l
+S
+BT
+/F2 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+42. 121.293999999999869 Td
+(Languages:) Tj
+ET
+BT
+/F1 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+96.4980000000000047 121.293999999999869 Td
+(C, C++, JavaScript \(ES6+\), Go, Python, SQL) Tj
+ET
+BT
+/F2 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+42. 107.7039999999998372 Td
+(Frontend / Backend:) Tj
+ET
+BT
+/F1 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+134.1630000000000109 107.7039999999998372 Td
+(React.js, Vite, HTML5, CSS3, responsive UI/UX · Node.js, Express.js, Go, REST APIs, JWT,) Tj
+ET
+BT
+/F1 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+134.1630000000000109 95.6139999999998054 Td
+(MongoDB, PostgreSQL, Redis) Tj
+ET
+BT
+/F2 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+42. 82.0239999999997735 Td
+(DevOps & Tools:) Tj
+ET
+BT
+/F1 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+117.6090000000000089 82.0239999999997735 Td
+(Git, GitHub Actions CI/CD, Docker, Caddy, Linux, Vercel, Render, Postman) Tj
+ET
+BT
+/F2 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+42. 68.4339999999997417 Td
+(Security & AI:) Tj
+ET
+BT
+/F1 9.3 Tf
+10.6950000000000003 TL
+0.071 0.094 0.149 rg
+105.3330000000000126 68.4339999999997417 Td
+(Bug bounty methodology, vulnerability research, Gemini/Muse APIs, AI agents) Tj
+ET
+0.14 0.28 0.43 RG
+1.3999999999999999 w
+42. 58.3439999999997099 m
+56. 58.3439999999997099 l
+S
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.137 0.282 0.431 rg
+62. 49.8439999999997099 Td
+(CERTIFICATIONS) Tj
+ET
+0.84 0.86 0.9 RG
+0.6 w
+42. 44.8439999999997099 m
+553.2799999999999727 44.8439999999997099 l
+S
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.071 0.094 0.149 rg
+42. 33.3439999999997099 Td
+(Full Stack Web Development Internship \(Kinetrexa, 2026\) · Web Developer Internship + Letter of Recommendation) Tj
+ET
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.071 0.094 0.149 rg
+42. 20.9239999999997508 Td
+(\(Squarecell, 2026\) · ReactJS Foundations \(ScholarHat, 2026\) · Node.js Certification \(Scaler, 2026\) · Full Stack Development) Tj
+ET
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.071 0.094 0.149 rg
+42. 8.5039999999997917 Td
+(— Key Skills for 2026 \(GUVI × HCL\)) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R ]
+/Count 1
 >>
 endobj
 5 0 obj
 <<
-/Contents 9 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 8 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 6 0 obj
 <<
-/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 7 0 obj
 <<
-/Author (Bhavesh Sharma) /CreationDate (D:20261222045954+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261222045954+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (Bhavesh Sharma \204 Resume) /Trapped /False
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 8 0 obj
 <<
-/Count 1 /Kids [ 5 0 R ] /Type /Pages
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 9 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 3994
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
-stream
-Gb!;f?!$&G&q04U;(j^Q]d1T>EGTj6C^=_\'0[=iRFuY+;/DAngU>nG%%TQYj0rPZZ-ss0)B*dsk5^?M8L;p#FfQbiFSod95D'g2?ip4t$ntABgjmf&\hG#>E:WGO4/6QD[C)TAlWnHl?*bLe?c/e1me0>p#0jB!DU/C/Zolh$5rO(F>oKb@Yhp9f0Yq_i#c96O2]Pojbasa=-R#i,k2_ijF7A?<Mog=5I"BC(TX3J^kO]YlD46gOeFQi_gld:/L8PnpVs;:+j93U3l#K+Z@6(3EG*oFHfk<n-_J_!4"'V=S.-gSZ"CL,LhU74X1kTSMkJ.[b"8nT7U&'.5bi"!fM-.PJrhN\6`7jDc(t#ZIGG>bIk*9QB*j3%N=^c!PZGQZDl]m3l4oEX:pKJPV6<IE%D7Ciu81s$MBu;>*),ZTiWo[RnN?pM7@:JcQ=\Mqn"[#g;p,iG'QIG0Z^lI$INGHi(!Scu/Q49j1F*j?ci,!nc3&.=r"WC/\Q;E*PK!#'O?N;l/k/C;gZX:83iHk6%iN$="aHEhL9D5D]o?o(S/$h!ZIEE)R^&lRAk?V.FQYU)E#2EXVPBYd:o()!M;K`Y)X]q6l@iHF4n@+Erl#m#%#Ao;08If6Dq,aJlrQB[BQf%n69h08*A(jS>**:hqR]B-0>W%osS(.%gg7@m,krf,"kr3VD67)4?])4\ql*-2.J)3J,^uMde["9ARRKO=^,c'*E,@Nk@L$P%#A"(RF<Z;65(Obd0;fBPSqaqM!G!^h,_?(@d<PiWfQD94?^P?O>,'9UugdhLg9*.[@*Ys=Ji=;Cj/h%)pHb#<NS;\UMa$tm,M4O0uC1$Q1iV,1(H/=9ST$6ug!>&e3,Hej*UI=S[p^J5,^>Hp8cl_5f1RKX5+u>YnaQGZ!&ORL(+9IRKN:Z%J>]L`cjR'6Clig7n2P!mc"jJ3MLq)DH%.OCNLu`hTjOZgq+[h2iB[@7mRbf$0?8CG/gb='c`fu>]=sFhk)UUO"S4C%Fe/ih/Smso2hDAM^G^)+0:IaM[]8WcA7/UN>CO++kOUKE.c<Ecs`gkXiY_q#dh-GbPAMuS_fnU^OJ<h9jdRhi5Irt@!drZXQA9@j(ajpB81n7gchn!]+cdgB_D`PZ$9`7=l7]KYne8A$lf@+Q^e=B2Oo[0p;h6c9sHZ2k.nrpQBiUtd&l$_F"]j7Fgeb8Dj=];BVb/28D.lL8j]4-JBgq5CEesrEt%sX5uoT!Qk5JWuMDo;DH72l^I:(ansW$mI`<8fM"SN(P(e/9"lV0iN72=6,mcND>I(W4GDn8'f6AQ[a+?\fC:\+V\A;@0pC1.)WsQ!Wd4,Fb#b3M3Ips&[!eKBAZ+]u7`Y&P:=;.3)T#=?q=B_-jtHj"R]#>Ou/4#+%0dGk&;ifT*L>$<js+1-WbQG'CKXd(2+TV]5`LhmC"MZ.@#-EF4UG.c"3]k@q?a\\]CqTMoj;PO^f(@E8im;^=^K'U^5b<A7qi#2p)33V4]G^DJ,/06f*])>-4T&_\5:7CBgVYEmA4.?Hl8N22C[Ac0ed^lsGU4=?;\Go"Vd6F*o5p-?/TMJ]u5hKf@$aLhdX?M#&)/p!dilA^o7rJAD8*sa*RdI.3cIO"8O7cE?-BJ:247/pU*:HU(tp!#IrU._'*XLI$e8>tF*[fDS&DZQ$sC_W:!5tI['jsa)H.K:;YpC:J\UhPL&6MbV!nY2g2rOnB'+'/_76jYotC.*_CO=<J\M1)*2a-8I"r+r7da3k'o0TB.f70<o74dnq2^D5u2!CbXGdN%o[Jm9V[DZU27dsGsA#a."EnHk1W#K0g3*<:Z.]EKFhT)7Z#+:rK0=ZU8OhTg),=!7\EH3Jj_p`[EL#XO#[U[Z:)%9!!HiZnZC@a(nh@+i<^iq`7N\..]pl>(C2ik/ESiH(Ep8i/oX;C]jGM?4Kpo0j;91S1h`KROjh"g__WS)l/k%-%Sf\!WK>11Jh?OGhN:T=>^N5VJmm0.tRHL4b>tK/[7GUAm8kh!JR<H;/7XqnAf1rhrudm*?RooG+=J0TdD=VlI>9eqe)>g#GKN[G46Gs*UQ0A+5\UN\Kktinl6[;g"ZRiP$f)[,l=#!P*hM)0T:EGU)1+P>tU/1f?kZ_r*/*4_RYmi8:AiD$/3']4$M:9UR.F._sr8'W/01ato/1B?C;bPoURN.%$.a30,1);']B%a:].>7#0ZAb%;SlZln%\@UE&k'MEG1"hsc65j8\5Naq&64-Z/ELq)lBOeo.tdHiuhqZs5Fj*)[=Z^>A5-(C"gZ:-7DG>]^nNqj$bFsJB#>^;Q=1sIaa,W'7G:;UWUOt)qI*JPMQKs.:_+bb4@,irRI?4DnGTU4pDkcCjGQEDt#;+*,KWin%T0`$8k24!8[MX\riR^+iPh*:[JEm>71a2J`F&@&O@1tj#k5)ofiDH)eULh3_%-9?@L+$c*a-$^VMhD/EuSHU;WqD8OqQ*-n;7]>CeoEu+]&f+LCXY#I\TrM!`fhbbR56;,mUu>&kld@TeWkEsg7^43gJo(0a15a:dp3dts.]3SD(08Cq'R`N-;dRiqP2]b-]8Xe9WiiGU+cEh@Ah=m,!Ha)ZkU/bfTFu5=Yp`QGI\*lN)ZHUAZ[X$4Q;R8LM^0DP:PrD<BZq)9fshJ=kSH<g8p<1blol._S"[30fHlUtfW+hZ9$;T+5aEh!r*d"d$=+K:&OLJ210,Il'KOAm0$hC$poKKGIojD]Q$_NnUmsm@jNA$!d-os==D#*'paI$T#&pDp`F_0G*>PIG]&tBR.)NrVV[=-Uc56j8OU9/06jWX7<1**sSpTO=SN;A#)DZ7s,E8M`:7Cos^mN@[\5sJWB2mYSloQ\t"i<E+DZ;JSs*uPI,$7aic5dM5*1sVnRE[/U\eJa:^*A]o!h'E0_LYC&.nuO^"OI#U`b[OLF,Xc(8XZYoS(m@ePZ2&iE4'7mY)BTl5PV!<3Bf\!iHOJrN^puOLSr%r>uFnUDI*Ekn^Dp8m+,1Kf:Ye.5$`%c-6IuD/5GI7>aJp(3YQB*;QDiWQ+:r,gmo`;73YdJE'/CW0#^GNT#d,iT!%C+W+jU]!es<RTKp?;$!B;6a]GE1=j=6`kfsB%`K%1oqbq6)6r4M+kC\LribPIUR_.WPBQRP4H_ZQ<-"2@4>C\@[&X</[&4gpEdt,n[1kA"4c.SE]@3JY>i;]nDY9WL`d,cP_bdu:9TEK^HNM[OW(M&DV+:H^s`0th0`\&f<P-/!kG&[fb0M5/&MF,C1Do-EmJU;pP2.."[*Y*qdKFb9DhqOKUV+3Xq$FJM/h#8lo^Xps&%po(I<DdN/$SO:-mgmq`P'_J5>`;VZLsga%9GTIkJYt?h<0_Mr^_rUWo)?gTlcA7A9aW,?WU,D=lRAmq>$XmcG8jRA_62\aZFW3ZV5f?8iSaKI2!C":s'ml,mm+F<mJVWO@blIA];;t.KRgZXcL-GO0hGu2bYg[\#ODFHf=a=Hg>nRp6,lfR4#ceYHe7__,&bB<6:/3lro`fM,,nuh09YK^LW_kmkf5Ld2jh9@.;6Vk%'rklSt(gX>RKAtg<ER*X3ppshogq:;LC(b1>WBWe`DMp@oYQ!,FfB]jkk)m)lMF<In_htaK$e&oCVpCL2;WkVS"tdCm"J@5'KP9cdNl1c\1n'PN*[g\qD8G\B18UXJ+.aqZ@IcM`,=\V"frh<N9G@^:Ze2Q6[g!;k29W&`esb^X8MFbA.S9#Y,i"jIj6G(K3_-a<Nmd"h6.YKP"c;,5JOWQ_NQEb*;WrAKb-cdB\56+X>dV.^%W5Q00mj@!F[LI2])cJ338'iumO:A%t"nG3)TcWrFZ]l2t*j]<5jOlGi%_G;A_L_Z[*L\s1SHV.*HQ[d!.iHp`X0+X8<`P"Q__(qU3AN4EiVkM#6G=Z+[YH\PHoX>rnpCF;;nP/W.?Fo_4Kb]uU^@j9Le<&%<=(KI47,a&^S[V_Dh1gSp)Tr8dB13p$Q);P'?=/?j?7ot2#i7c&fa+NoqgQ(dk^]0$,;u~>endstream
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+/F3 7 0 R
+/F4 8 0 R
+/F5 9 0 R
+/F6 10 0 R
+/F7 11 0 R
+/F8 12 0 R
+/F9 13 0 R
+/F10 14 0 R
+/F11 15 0 R
+/F12 16 0 R
+/F13 17 0 R
+/F14 18 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+19 0 obj
+<<
+/Producer (jsPDF 2.5.2)
+/Title (þÿ B h a v e s h   S h a r m a      R e s u m e)
+/Subject (Full-Stack Developer · Semester 3 · CGPA 9.22)
+/Author (Bhavesh Sharma)
+/Keywords (Bhavesh Sharma, resume, full-stack, Go, React, bug bounty, Meshery)
+/CreationDate (D:20261222051325-00'00')
+>>
+endobj
+20 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
 endobj
 xref
-0 10
+0 21
 0000000000 65535 f 
-0000000061 00000 n 
-0000000112 00000 n 
-0000000219 00000 n 
-0000000331 00000 n 
-0000000446 00000 n 
-0000000649 00000 n 
-0000000717 00000 n 
-0000001011 00000 n 
-0000001070 00000 n 
+0000013889 00000 n 
+0000015706 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000013946 00000 n 
+0000014071 00000 n 
+0000014201 00000 n 
+0000014334 00000 n 
+0000014471 00000 n 
+0000014594 00000 n 
+0000014723 00000 n 
+0000014855 00000 n 
+0000014991 00000 n 
+0000015119 00000 n 
+0000015246 00000 n 
+0000015375 00000 n 
+0000015508 00000 n 
+0000015610 00000 n 
+0000015954 00000 n 
+0000016259 00000 n 
 trailer
 <<
-/ID 
-[<cd94473593e6929772f9e162b7f11ab6><cd94473593e6929772f9e162b7f11ab6>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 7 0 R
-/Root 6 0 R
-/Size 10
+/Size 21
+/Root 20 0 R
+/Info 19 0 R
+/ID [ <262A4D7F7E45D1940232DC76D9D53573> <262A4D7F7E45D1940232DC76D9D53573> ]
 >>
 startxref
-5155
+16363
 %%EOF

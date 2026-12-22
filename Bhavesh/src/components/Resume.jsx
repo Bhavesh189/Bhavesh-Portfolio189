@@ -1,24 +1,51 @@
+import { useState } from 'react';
 import { FiDownload, FiExternalLink, FiFileText, FiCheckCircle } from 'react-icons/fi';
 import resumeUrl from '../assets/Bhavesh.pdf';
 import resumePreview from '../assets/resume-preview.png';
+import { semesterLabel, downloadResume } from '../lib/resume';
 import { useToast } from './Toast';
 import Reveal from './Reveal';
 import Magnetic from './Magnetic';
 import './Resume.css';
 
 const updated = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
+// Semester is calculated from today's date (Sem 4 from 2 Jan 2027, then
+// +1 every 6 months) so the site and the downloaded résumé never go stale.
+const semester = semesterLabel();
 
 const facts = [
   'System Design & Architecture',
   'Distributed Systems & Microservices',
   'MERN Stack Development',
-  'Bug Bounty Expert',
+  'Meshery (Layer5) Open Source Contributor',
+  'Active Bugcrowd & HackerOne Hunter',
   'Homingo Hack Days — B0SS shortlisted, rank 107 of 179 (6000+ participants)',
   'Industry Solve Hackathon 2026 — IIIT Delhi'
 ];
 
 export default function Resume() {
   const toast = useToast();
+  const [generating, setGenerating] = useState(false);
+
+  // Generate the PDF in the browser at click time so it always carries the
+  // current semester. If generation fails for any reason, fall back to the
+  // static PDF bundled with the site.
+  const handleDownload = async () => {
+    if (generating) return;
+    setGenerating(true);
+    try {
+      await downloadResume();
+      toast('Downloading résumé… ∞', 'success');
+    } catch {
+      const a = document.createElement('a');
+      a.href = resumeUrl;
+      a.download = 'Bhavesh-Sharma-Resume.pdf';
+      a.click();
+      toast('Downloading résumé… ∞', 'success');
+    } finally {
+      setGenerating(false);
+    }
+  };
 
   return (
     <section id="resume" className="section resume">
@@ -62,7 +89,9 @@ export default function Resume() {
               <FiFileText />
             </span>
             <h3 className="resume-card-title">Bhavesh Sharma — Résumé</h3>
-            <p className="resume-card-meta">PDF · 1 page · updated {updated}</p>
+            <p className="resume-card-meta">
+              PDF · 1 page · {semester} · CGPA 9.22 · updated {updated}
+            </p>
 
             <ul className="resume-facts">
               {facts.map((f) => (
@@ -74,14 +103,14 @@ export default function Resume() {
 
             <div className="resume-buttons">
               <Magnetic>
-                <a
+                <button
+                  type="button"
                   className="btn"
-                  href={resumeUrl}
-                  download="Bhavesh-Sharma-Resume.pdf"
-                  onClick={() => toast('Downloading résumé… ∞', 'success')}
+                  onClick={handleDownload}
+                  disabled={generating}
                 >
-                  <FiDownload /> Download CV
-                </a>
+                  <FiDownload /> {generating ? 'Generating…' : 'Download CV'}
+                </button>
               </Magnetic>
               <a className="btn btn-ghost" href={resumeUrl} target="_blank" rel="noopener noreferrer">
                 <FiExternalLink /> Open in new tab

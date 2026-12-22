@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 
-const SNIPPET = "import React, { useState, useEffect } from 'react'; console.log('Welcome to Bhavesh Infinity Portfolio'); const dev = { name: 'Bhavesh Sharma', role: 'MERN & Distributed Systems', cgpa: 9.20 }; function hireBhavesh() { return status === 'hired'; } npm run dev --open ... ";
+const SNIPPET = "import React, { useState, useEffect } from 'react'; console.log('Welcome to Bhavesh Infinity Portfolio'); const dev = { name: 'Bhavesh Sharma', role: 'MERN & Distributed Systems', cgpa: 9.22 }; function hireBhavesh() { return status === 'hired'; } npm run dev --open ... ";
 
 export default function Cursor() {
   const canvasRef = useRef(null);

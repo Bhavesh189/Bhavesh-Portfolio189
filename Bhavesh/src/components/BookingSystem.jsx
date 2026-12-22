@@ -121,7 +121,7 @@ END:VCARD`;
   const handleCopyTemplate = async () => {
     const templateText = `Hi Team,
 
-I just scheduled a discussion with Bhavesh Sharma. He's a Computer Science student (CGPA 9.20) specializing in the MERN stack with 419+ LeetCode DSA solves.
+I just scheduled a discussion with Bhavesh Sharma. He's a Computer Science student (CGPA 9.22) specializing in the MERN stack with 419+ LeetCode DSA solves.
 
 Here is a link to his credentials:
 • Portfolio: https://bhavesh-portfolio189.vercel.app/
@@ -342,7 +342,7 @@ He seems like a highly qualified candidate for our software engineering / full-s
                           </button>
                         </div>
                         <pre style={{ margin: 0, fontSize: '0.8rem', whiteSpace: 'pre-wrap', fontFamily: 'inherit', color: 'var(--muted)', lineHeight: '1.4' }}>
-                          {`Hi Team,\n\nI just scheduled a discussion with Bhavesh Sharma. He's a Computer Science student (CGPA 9.20) specializing in the MERN stack with 419+ LeetCode DSA solves.\n\nHere is a link to his credentials:\n• Portfolio: https://bhavesh-portfolio189.vercel.app/\n• Email: bhaveshyt.infinity@gmail.com\n\nHe seems like a highly qualified candidate for our software engineering / full-stack opening.`}
+                          {`Hi Team,\n\nI just scheduled a discussion with Bhavesh Sharma. He's a Computer Science student (CGPA 9.22) specializing in the MERN stack with 419+ LeetCode DSA solves.\n\nHere is a link to his credentials:\n• Portfolio: https://bhavesh-portfolio189.vercel.app/\n• Email: bhaveshyt.infinity@gmail.com\n\nHe seems like a highly qualified candidate for our software engineering / full-stack opening.`}
                         </pre>
                       </motion.div>
                     )}

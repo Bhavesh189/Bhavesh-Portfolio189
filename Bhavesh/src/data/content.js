@@ -27,7 +27,7 @@ export const socials = [
 ];
 
 export const stats = [
-  { value: '9.20', label: 'CGPA / 10', suffix: '' },
+  { value: '9.22', label: 'CGPA / 10', suffix: '' },
   { value: '419', label: 'DSA problems solved', suffix: '+' },
   { value: '6', label: 'Projects shipped', suffix: '' },
   { value: '5', label: 'Certifications', suffix: '' },
@@ -35,7 +35,7 @@ export const stats = [
 
 export const about = {
   paragraphs: [
-    'I am a Computer Science undergraduate at Bikaner Technical University with a current CGPA of 9.20, active as a premium MERN Stack Developer, Software Developer, and Bug Bounty Expert.',
+    'I am a Computer Science undergraduate at Bikaner Technical University with a current CGPA of 9.22, active as a premium MERN Stack Developer, Software Developer, and Bug Bounty Expert.',
     'My comfort zone spans the full stack — crafting responsive React interfaces on the front, engineering clean Node.js and Express REST APIs on the back, and modelling data in MongoDB. Alongside product work, I sharpen fundamentals daily through 419+ solved problems on LeetCode.',
     'As a bug bounty expert, I apply a defensive security mindset to software design. Right now I am drawn to distributed systems and performance — the parts of engineering where an idea has to hold up under real load. I am looking for software / full-stack roles where I can keep learning at the edge.',
   ],
@@ -96,7 +96,7 @@ export const journey = [
     kind: 'education',
     role: 'B.Tech, Computer Science',
     org: 'Bikaner Technical University',
-    meta: 'Aug 2025 – Jun 2029 · CGPA 9.20 / 10',
+    meta: 'Aug 2025 – Jun 2029 · CGPA 9.22 / 10',
     points: [
       'Coursework across data structures, algorithms, operating systems, DBMS and computer networks.',
       'Active in competitive programming and full-stack side projects outside the curriculum.',
