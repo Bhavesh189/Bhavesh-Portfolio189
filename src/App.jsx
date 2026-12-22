@@ -6,6 +6,7 @@ import About from './component/About.jsx'
 import Contact from './component/Contact.jsx'
 import Exp from './component/Exp.jsx'
 import Projects from './component/Projects.jsx'
+import Hackathons from './component/Hackathons.jsx'
 import Home from './component/Home.jsx'
 import Notfound from './component/Notfound.jsx'
 
@@ -20,6 +21,11 @@ function App() {
         {
             path : '/skills',
             element : <About />
+        },
+
+        {
+            path : '/hackathons',
+            element : <Hackathons />
         },
 
         {
