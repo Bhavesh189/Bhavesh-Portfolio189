@@ -257,6 +257,8 @@ export const projects = [
 ];
 
 export const certifications = [
+  { id: 'homingo', name: 'Homingo Hack Days — Certificate of Merit (B0SS, Rank 107 of 179 Shortlisted)', issuer: 'Homingo Hackathon · Edition 01', year: '2026' },
+  { id: 'iiitdelhi', name: 'Industry Solve Hackathon — Certificate of Participation', issuer: 'IIIT Delhi (CiPD / Institute Innovation Council / ECE)', year: '2026' },
   { id: 'kinetrexa', name: 'Full Stack Web Development Internship Certificate', issuer: 'Kinetrexa Software Private Limited', year: '2026' },
   { id: 'internship', name: 'Web Developer Internship Certificate', issuer: 'Squarecell Resource India Pvt. Ltd.', year: '2026' },
   { id: 'lor', name: 'Letter of Recommendation (LOR)', issuer: 'Squarecell Resource India Pvt. Ltd.', year: '2026' },

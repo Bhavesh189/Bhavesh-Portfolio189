@@ -24,7 +24,24 @@ import SquarCellPdf from '../assets/Certificates/SquarCell.pdf';
 import SquarCellLorImg from '../assets/Certificates/SquarCell_LOR.png';
 import SquarCellLorPdf from '../assets/Certificates/SquarCell_LOR.pdf';
 
+import HomingoMeritImg from '../assets/Certificates/Homingo-Merit-Certificate.jpg';
+import HomingoMeritPdf from '../assets/Certificates/Homingo-Certificate-of-Merit.pdf';
+
+import IIITDelhiImg from '../assets/Certificates/IIIT-Delhi-Hackathon-Certificate.jpg';
+
 const CERT_MAP = {
+  homingo: {
+    image: HomingoMeritImg,
+    file: HomingoMeritPdf,
+    type: 'image',
+    orientation: 'landscape'
+  },
+  iiitdelhi: {
+    image: IIITDelhiImg,
+    file: IIITDelhiImg,
+    type: 'image',
+    orientation: 'landscape'
+  },
   kinetrexa: {
     image: KineTrexaImg,
     file: KineTrexaPdf,

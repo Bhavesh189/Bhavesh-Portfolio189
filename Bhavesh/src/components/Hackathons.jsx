@@ -24,11 +24,11 @@ const hackathons = [
     ],
   },
   {
-    name: 'Industry Solve Hackathon 2025 — IIIT Delhi',
-    meta: 'Indraprastha Institute of Information Technology, Delhi · 4th & 25th October 2025',
+    name: 'Industry Solve Hackathon 2026 — IIIT Delhi',
+    meta: 'Indraprastha Institute of Information Technology, Delhi · 4th & 25th October 2026',
     detail:
       'Ideathon on industry-grade product engineering, modular development, system integration and deployable intelligent systems, by CiPD, Institute Innovation Council and ECE IIITD.',
-    year: '2025',
+    year: '2026',
     image: IIITCertificateImg,
     links: [{ label: 'View Certificate', href: IIITCertificateImg }],
   },

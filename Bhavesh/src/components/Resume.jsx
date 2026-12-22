@@ -14,7 +14,7 @@ const facts = [
   'MERN Stack Development',
   'Bug Bounty Expert',
   'Homingo Hack Days — B0SS shortlisted, rank 107 of 179 (6000+ participants)',
-  'Industry Solve Hackathon 2025 — IIIT Delhi'
+  'Industry Solve Hackathon 2026 — IIIT Delhi'
 ];
 
 export default function Resume() {
