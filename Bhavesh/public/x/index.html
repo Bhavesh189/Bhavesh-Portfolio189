@@ -35,7 +35,7 @@ h2.sec{font-family:Fraunces,serif;margin:28px 0 10px}.weeks{display:grid;grid-te
 <div class="controls">
 <input type="search" id="q" placeholder="Search topic… e.g. HashMap, Kafka, JWT">
 <select id="filter"><option value="all">All</option><option value="todo">Not done</option><option value="done">Done</option><option value="progress">In progress</option></select>
-<button id="expand">Expand all</button><button id="exportBtn">Export</button><button id="importBtn">Import</button>
+<button id="expand">Expand all</button><button id="collapse">Collapse all</button><button id="exportBtn">Export</button><button id="importBtn">Import</button>
 <input type="file" id="importFile" accept=".json" class="hidden"><button id="reset">Reset</button>
 </div>
 <div id="modules"></div>
@@ -86,6 +86,7 @@ const curWeek=diff>=0?Math.min(26,Math.floor(diff/7)+1):0;
 weeks.innerHTML=DATA.weeks.map(w=>`<div class="week ${w.n===curWeek?'now':''}"><span>WEEK ${w.n} · ${esc(w.dates)} 2027</span><p>${esc(w.topics)}</p></div>`).join('');
 q.oninput=render;filter.onchange=render;
 expand.onclick=()=>document.querySelectorAll('.module').forEach(m=>m.classList.add('open'));
+collapse.onclick=()=>document.querySelectorAll('.module').forEach(m=>m.classList.remove('open'));
 exportBtn.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='java-tracker-progress.json';a.click()};
 importBtn.onclick=()=>importFile.click();
 importFile.onchange=async e=>{try{state=JSON.parse(await e.target.files[0].text());save();render()}catch{alert('Invalid file')}};
