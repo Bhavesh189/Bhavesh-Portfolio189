@@ -57,6 +57,9 @@ const Navbar = () => {
             <li style={location.pathname == '/hackathons' ? activeStyle : {}} onClick={()=> {
               navigate('/hackathons'); 
             }}>Hackathons</li>
+            <li style={location.pathname == '/opensource' ? activeStyle : {}} onClick={()=> {
+              navigate('/opensource');
+            }}>Open Source</li>
             <li style={location.pathname == '/contact' ? activeStyle : {}} onClick={()=> {
               navigate('/contact'); 
             }}>Contact</li>
