@@ -99,6 +99,11 @@ export default function Navbar() {
                 </button>
               </Magnetic>
             ))}
+            <Magnetic strength={0.2}>
+              <button className="nav-link" onClick={() => { window.location.href = '/opensource'; }}>
+                Open Source
+              </button>
+            </Magnetic>
           </nav>
 
 
