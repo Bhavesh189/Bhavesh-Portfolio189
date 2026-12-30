@@ -14,8 +14,8 @@ const ADVISORIES = [
     repo: 'mozilla/nss',
     title: 'ECH outer_extensions decompression matches list sentinel for type 0, producing empty SNI',
     url: 'https://bugzilla.mozilla.org/show_bug.cgi?id=2112389',
-    severity: 'Moderate',
-    status: 'Triage',
+    severity: 'nosec',
+    status: 'Duplicate of Bug 2090560',
     date: '2026-12-30',
   },
   {
