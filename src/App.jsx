@@ -9,6 +9,7 @@ import Projects from './component/Projects.jsx'
 import Hackathons from './component/Hackathons.jsx'
 import Home from './component/Home.jsx'
 import Notfound from './component/Notfound.jsx'
+import Opensource from './component/Opensource.jsx'
 
 function App() {
   
@@ -41,6 +42,10 @@ function App() {
         {
             path : '/projects',
             element : <Projects />
+        },
+        {
+            path : '/opensource',
+            element : <Opensource />
         },
         {
             path : '*',
