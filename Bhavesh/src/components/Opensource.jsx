@@ -10,6 +10,15 @@ const FALLBACK = [{"repo": "GoogleCloudPlatform/k8s-config-connector", "number":
 // public when the advisory is published.
 const ADVISORIES = [
   {
+    id: 'Bug 2112389',
+    repo: 'mozilla/nss',
+    title: 'ECH outer_extensions decompression matches list sentinel for type 0, producing empty SNI',
+    url: 'https://bugzilla.mozilla.org/show_bug.cgi?id=2112389',
+    severity: 'Moderate',
+    status: 'Triage',
+    date: '2026-12-30',
+  },
+  {
     id: 'GHSA-36qg-9r6f-7c6v',
     repo: 'google/cybernetic-agent-governance-engine',
     title: 'Unknown-actuation reconciler settles the fiscal hold before resolving the execution ledger and ignores both results; standalone MCP server never starts the reconciler',
