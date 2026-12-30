@@ -24,10 +24,12 @@ import LiquidCursor from './components/LiquidCursor';
 import BookingSystem from './components/BookingSystem';
 import Cursor from './components/Cursor';
 import ProjectViewer from './components/ProjectViewer';
+import Opensource from './components/Opensource';
 
 export default function App() {
   const currentPath = useRouting();
   const isProjectRoute = currentPath.startsWith('/project/');
+  const isOpensourceRoute = currentPath === '/opensource' || currentPath === '/opensource/';
   const projectMatch = currentPath.match(/^\/project\/([^/]+)/);
   const projectId = projectMatch ? projectMatch[1] : null;
 
@@ -120,7 +122,9 @@ export default function App() {
         </>
       )}
 
-      {isProjectRoute && projectId ? (
+      {isOpensourceRoute ? (
+        <Opensource />
+      ) : isProjectRoute && projectId ? (
         <Suspense fallback={<div className="loading-state">Loading project viewer...</div>}>
           <ProjectViewer projectId={projectId} />
         </Suspense>
