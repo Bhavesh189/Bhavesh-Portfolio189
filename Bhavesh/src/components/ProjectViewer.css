@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
-  width: 100vw;
+  width: 100%;
   background: var(--bg);
   color: var(--text);
   overflow: hidden;
@@ -387,3 +387,35 @@
   }
 }
 
+
+/* ---- Mobile responsive fixes (2026-12-31) ---- */
+.pv-container { max-width: 100%; overflow-x: hidden; }
+.pv-detail-body { box-sizing: border-box; width: 100%; }
+.pv-hero-title, .pv-hero-blurb, .pv-hero-detail, .pv-section p, .pv-features li { overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .pv-header { height: auto; min-height: 64px; padding: 12px 16px; gap: 12px; flex-wrap: wrap; box-sizing: border-box; width: 100%; }
+  .pv-header-left { max-width: 100%; flex: 1 1 auto; min-width: 0; gap: 12px; }
+  .pv-divider { display: none; }
+  .pv-info { min-width: 0; }
+  .pv-title { font-size: 1.05rem; flex-wrap: wrap; overflow-wrap: anywhere; }
+  .pv-header-right { margin-left: auto; flex-shrink: 0; }
+  .pv-tags.hide-mobile { display: none; }
+  .pv-action-btn { padding: 0 12px; height: 38px; font-size: 13px; white-space: nowrap; }
+  .pv-back-btn { padding: 8px 12px; white-space: nowrap; flex-shrink: 0; }
+  .pv-detail-body { padding: 2rem 1.1rem 3.5rem; }
+  .pv-hero { padding-bottom: 1.8rem; }
+  .pv-hero-title { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .pv-hero-blurb { font-size: 1.02rem; }
+  .pv-hero-actions { flex-direction: column; align-items: stretch; }
+  .pv-live-btn { justify-content: center; width: 100%; box-sizing: border-box; }
+  .pv-section { margin-top: 2rem; }
+  .pv-video-reel { width: 100%; }
+  .pv-error-card { padding: 28px 20px; margin: 0 16px; box-sizing: border-box; }
+}
+@media (max-width: 420px) {
+  .pv-header { padding: 10px 12px; }
+  .pv-title { font-size: 0.98rem; }
+  .pv-year { display: none; }
+  .pv-action-btn { padding: 0 10px; font-size: 12px; }
+  .pv-detail-body { padding: 1.6rem 1rem 3rem; }
+}
