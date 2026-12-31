@@ -116,7 +116,7 @@ export function resumeData(now = new Date()) {
       },
     ],
     achievements: [
-      'Open Source — 240+ contributions, 63 organizations, 19 merged PRs (Google aetherux/three-live, faac, libplist, Meshery, kubernetes/website). Record: thebhavesh.online/opensource.',
+      'Open Source — 240+ contributions, 63 organizations, 19 merged PRs (Google aetherux/three-live, faac, libplist, Meshery, kubernetes/website). Record: thebhavesh.online/merged.',
       'Security Research — 18 private GHSA advisories plus VRP reports (Google OSS VRP, Bugcrowd, vendor security teams); active Bugcrowd & HackerOne hunter.',
       'Homingo Hack Days 01 (2026) — B0SS shortlisted top 179 of 6000+ participants, rank 107/179; Certificate of Merit.',
       'Industry Solve Hackathon 2026 — IIIT Delhi; Certificate of Participation.',
