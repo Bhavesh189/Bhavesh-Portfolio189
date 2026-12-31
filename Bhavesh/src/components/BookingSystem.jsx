@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { FiCalendar, FiCheck, FiArrowLeft, FiCode, FiMessageSquare, FiCopy, FiUserPlus } from 'react-icons/fi';
-import resumeUrl from '../assets/Bhavesh.pdf';
+import resumeUrl from '../assets/Bhavesh-Sharma-Resume-2026-12-31-v2.pdf';
 import { telegram } from '../config';
 import { useToast } from './Toast';
 import './BookingSystem.css';

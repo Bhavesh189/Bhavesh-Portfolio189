@@ -6,7 +6,7 @@ import {
 import { nav, profile, socials } from '../data/content';
 import { accents, applyAccent } from '../config';
 import { scrollToSection } from '../hooks/useSmoothScroll';
-import resumeUrl from '../assets/Bhavesh.pdf';
+import resumeUrl from '../assets/Bhavesh-Sharma-Resume-2026-12-31-v2.pdf';
 import { useToast } from './Toast';
 import './CommandPalette.css';
 

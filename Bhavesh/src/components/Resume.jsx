@@ -2,17 +2,13 @@ import { useState } from 'react';
 import { FiDownload, FiExternalLink, FiFileText, FiCheckCircle } from 'react-icons/fi';
 import resumeUrl from '../assets/Bhavesh-Sharma-Resume-2026-12-31-v2.pdf';
 import resumePreview from '../assets/resume-preview-2026-12-31-v2.png';
-import { semesterLabel, downloadResume } from '../lib/resume';
+import { downloadResume } from '../lib/resume';
 import { useToast } from './Toast';
 import Reveal from './Reveal';
 import Magnetic from './Magnetic';
 import './Resume.css';
 
 const updated = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
-// Semester is calculated from the current moment (Sem 4 from 2 Jan 2027,
-// 1:30 PM IST, then +1 every 6 months at 13:30 IST) so the site and the
-// downloaded résumé never go stale.
-const semester = semesterLabel();
 
 const facts = [
   '240+ open-source contributions across 63 organizations',
@@ -29,7 +25,7 @@ export default function Resume() {
   const [generating, setGenerating] = useState(false);
 
   // Generate the PDF in the browser at click time so it always carries the
-  // current semester. If generation fails for any reason, fall back to the
+  // latest details. If generation fails for any reason, fall back to the
   // static PDF bundled with the site.
   const handleDownload = async () => {
     if (generating) return;
@@ -91,7 +87,7 @@ export default function Resume() {
             </span>
             <h3 className="resume-card-title">Bhavesh Sharma — Résumé</h3>
             <p className="resume-card-meta">
-              PDF · 1 page · {semester} · CGPA 9.22 · updated {updated}
+              PDF · 1 page · CGPA 9.22 · updated {updated}
             </p>
 
             <ul className="resume-facts">
