@@ -582,10 +582,32 @@ const Opensource = () => {
   const [section, setSection] = useState('all') // all | opensource | private | vrp
 
   useEffect(() => {
-    fetch('https://api.github.com/search/issues?q=author%3ABhavesh189%20-user%3ABhavesh189%20-org%3AObfinityy&per_page=100&sort=created&order=desc')
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((data) => {
-        const external = data.items
+    // The search API returns at most 100 results per page, newest first.
+    // There are well over 100 contributions now, so a single page pushed
+    // the older merged PRs out of the list entirely (the Merged count
+    // showed only the few merged PRs that happened to be recent).
+    // Page through every result instead. If a later page fails (for
+    // example the unauthenticated search rate limit), keep whatever
+    // pages already arrived rather than dropping back to the snapshot.
+    const fetchAll = async () => {
+      const base =
+        'https://api.github.com/search/issues?q=author%3ABhavesh189%20-user%3ABhavesh189%20-org%3AObfinityy&per_page=100&sort=created&order=desc'
+      const all = []
+      for (let page = 1; page <= 10; page += 1) {
+        const r = await fetch(`${base}&page=${page}`)
+        if (!r.ok) {
+          if (page === 1) throw new Error(r.status)
+          break
+        }
+        const data = await r.json()
+        all.push(...data.items)
+        if (all.length >= data.total_count || data.items.length < 100) break
+      }
+      return all
+    }
+    fetchAll()
+      .then((allItems) => {
+        const external = allItems
           .map((i) => ({
             repo: i.repository_url.split('/').slice(-2).join('/'),
             number: i.number,
@@ -607,7 +629,15 @@ const Opensource = () => {
   }, [])
 
   const visible = useMemo(
-    () => items.filter((i) => !EXCLUDED_REPOS.includes(i.repo)),
+    () =>
+      items.filter(
+        (i) =>
+          !EXCLUDED_REPOS.includes(i.repo) &&
+          // Closed without merging means the PR was rejected — those
+          // never show here. Merged PRs (including MANUALLY_MERGED),
+          // open PRs/issues and closed issues stay.
+          !(i.is_pr && i.state === 'closed' && !isMerged(i))
+      ),
     [items]
   )
 
