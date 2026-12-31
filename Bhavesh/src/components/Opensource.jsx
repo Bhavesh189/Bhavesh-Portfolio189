@@ -11,6 +11,12 @@ const EXTRA = [{"repo": "google/adk-python", "number": 9111, "title": "fix(workf
 
 const PRIVATE_REPORTS = [
   {
+    "repo": "angular/angular",
+    "id": "GHSA-fv7w-h6qm-6mrc",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
     "repo": "openmrs/openmrs-core",
     "id": "GHSA-wgp3-gg5q-6393",
     "status": "Triage",
