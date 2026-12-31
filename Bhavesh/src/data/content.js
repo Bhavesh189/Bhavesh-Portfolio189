@@ -22,13 +22,13 @@ export const profile = {
 export const socials = [
   { label: 'GitHub', short: 'github.com/Bhavesh189', href: 'https://github.com/Bhavesh189', icon: 'github' },
   { label: 'LinkedIn', short: 'in/bhaveshsharmainfinity', href: 'https://www.linkedin.com/in/bhaveshsharmainfinity', icon: 'linkedin' },
-  { label: 'LeetCode', short: '419+ solved', href: 'https://leetcode.com/u/bhavesh1899287/', icon: 'code' },
+  { label: 'LeetCode', short: '522+ solved', href: 'https://leetcode.com/u/bhavesh1899287/', icon: 'code' },
   { label: 'Portfolio', short: 'thebhavesh.online', href: 'https://thebhavesh.online/', icon: 'globe' },
 ];
 
 export const stats = [
   { value: '9.22', label: 'CGPA / 10', suffix: '' },
-  { value: '419', label: 'DSA problems solved', suffix: '+' },
+  { value: '522', label: 'DSA problems solved', suffix: '+' },
   { value: '6', label: 'Projects shipped', suffix: '' },
   { value: '5', label: 'Certifications', suffix: '' },
 ];
@@ -36,7 +36,7 @@ export const stats = [
 export const about = {
   paragraphs: [
     'I am a Computer Science undergraduate at Bikaner Technical University with a current CGPA of 9.22, active as a premium MERN Stack Developer, Software Developer, and Bug Bounty Expert.',
-    'My comfort zone spans the full stack — crafting responsive React interfaces on the front, engineering clean Node.js and Express REST APIs on the back, and modelling data in MongoDB. Alongside product work, I sharpen fundamentals daily through 419+ solved problems on LeetCode.',
+    'My comfort zone spans the full stack — crafting responsive React interfaces on the front, engineering clean Node.js and Express REST APIs on the back, and modelling data in MongoDB. Alongside product work, I sharpen fundamentals daily through 522+ solved problems on LeetCode.',
     'As a bug bounty expert, I apply a defensive security mindset to software design. Right now I am drawn to distributed systems and performance — the parts of engineering where an idea has to hold up under real load. I am looking for software / full-stack roles where I can keep learning at the edge.',
   ],
 };

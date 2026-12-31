@@ -43,13 +43,13 @@ export function resumeData(now = new Date()) {
   const semShort = currentSemester(now) > 8 ? 'Graduating' : `Semester ${currentSemester(now)}`;
   return {
     name: 'Bhavesh Sharma',
-    title: 'Full-Stack Developer · Go Backend · Bug Bounty Hunter',
+    title: 'Software Engineer · Backend & Full-Stack · Open Source & Security Research',
     contact:
       'Jaipur, Rajasthan, India · bhaveshyt.infinity@gmail.com · +91 63764 11796',
     links:
       'thebhavesh.online | github.com/Bhavesh189 | linkedin.com/in/bhaveshsharmainfinity',
     summary:
-      `Computer Science undergraduate (${semShort}, CGPA 9.22/10, Bikaner Technical University) who ships production full-stack products with React, Node.js/Express, MongoDB and Go. Creator of B0SS, an AI bug bounty agent shortlisted at Homingo Hack Days (rank 107 of 179, 6000+ participants), and of the notes platform classmates use every day. Meshery (Layer5) open-source contributor and active Bugcrowd & HackerOne hunter; 455+ LeetCode problems solved.`,
+      `Computer Science undergraduate (${semShort}, CGPA 9.22/10, Bikaner Technical University); software engineer strong in DSA, system design, backend and full-stack engineering (React, Node.js/Express, MongoDB, Go). 240+ open-source contributions across 63 organizations, 19 merged PRs including Google, faac, libplist, Meshery and Kubernetes. Security researcher — 18 private GHSA advisories and VRP reports; Bugcrowd & HackerOne hunter. Creator of B0SS (Homingo Hack Days shortlist, rank 107/179). 522+ LeetCode solved.`,
     education: {
       heading: 'B.Tech, Computer Science — Bikaner Technical University (BTU/LIET)',
       period: 'Aug 2025 – Jun 2029',
@@ -114,11 +114,11 @@ export function resumeData(now = new Date()) {
       },
     ],
     achievements: [
-      'Homingo Hack Days, Edition 01 (2026) — B0SS shortlisted in the top 179 projects out of 6000+ participants; final rank 107 of 179 shortlisted teams; Certificate of Merit.',
-      'Industry Solve Hackathon 2026 — IIIT Delhi — ideathon on industry-grade product engineering and deployable intelligent systems (CiPD / Institute Innovation Council / ECE IIITD); Certificate of Participation.',
-      'Meshery (Layer5) Open Source Contributor — merged and open pull requests to meshery.io; active in the Meshery community.',
-      'Active Bugcrowd & HackerOne Hunter (Bhavesh189) — security research and responsible disclosure alongside product development.',
-      '455+ LeetCode problems solved, with a public daily training journal at daily.thebhavesh.online.',
+      'Open Source — 240+ contributions, 63 organizations, 19 merged PRs (Google aetherux/three-live, faac, libplist, Meshery, kubernetes/website). Record: thebhavesh.online/opensource.',
+      'Security Research — 18 private GHSA advisories plus VRP reports (Google OSS VRP, Bugcrowd, vendor security teams); active Bugcrowd & HackerOne hunter.',
+      'Homingo Hack Days 01 (2026) — B0SS shortlisted top 179 of 6000+ participants, rank 107/179; Certificate of Merit.',
+      'Industry Solve Hackathon 2026 — IIIT Delhi; Certificate of Participation.',
+      '522+ LeetCode problems solved, with a public daily training journal at daily.thebhavesh.online.',
     ],
     skills: [
       ['Languages', 'C, C++, JavaScript (ES6+), Go, Python, SQL'],
@@ -256,8 +256,8 @@ export function buildResumePdf(JsPdf, now = new Date()) {
   doc.setProperties({
     title: 'Bhavesh Sharma — Resume',
     author: 'Bhavesh Sharma',
-    subject: `Full-Stack Developer · ${semesterLabel(now)} · CGPA 9.22`,
-    keywords: 'Bhavesh Sharma, resume, full-stack, Go, React, bug bounty, Meshery',
+    subject: `Software Engineer · ${semesterLabel(now)} · CGPA 9.22`,
+    keywords: 'Bhavesh Sharma, resume, software engineer, backend, full-stack, DSA, system design, open source, security research, Google, Meshery',
   });
   return doc;
 }

@@ -42,21 +42,20 @@ function StatCounter({ value, suffix, label }) {
   );
 }
 
-// Fallback used only when the backend API is unreachable / errors.
-// (Values supplied as the offline snapshot.)
+// Offline snapshot, shown only until the first successful API fetch.
+// (Last verified from the API on 31 Dec 2026.)
 const LC_FALLBACK = {
-  totalSolved: 419,
-  easySolved: 163,
-  mediumSolved: 225,
-  hardSolved: 31,
-  ranking: '290,526',
-  contributionPoint: 1680,
-  reputation: 682,
-  // Not provided by the API - kept as static display values:
-  totalQuestions: 4033,
-  totalEasy: 961,
-  totalMedium: 2105,
-  totalHard: 967,
+  totalSolved: 522,
+  easySolved: 195,
+  mediumSolved: 292,
+  hardSolved: 35,
+  ranking: '205,020',
+  contributionPoint: 2882,
+  reputation: 1286,
+  totalQuestions: 4157,
+  totalEasy: 983,
+  totalMedium: 2168,
+  totalHard: 1006,
   streak: 277,
   rating: 1611,
   badge: '200 Days Badge 2026',
@@ -64,39 +63,90 @@ const LC_FALLBACK = {
   views: '4.9K',
 };
 
-const LC_API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-  ? 'http://localhost:8045/'
-  : 'https://portfolio-backend-22i2.onrender.com/';
+// Free LeetCode stats API (rate-limited), so the browser fetches at most
+// once every 8 hours — about 3 times a day — and serves the cached copy
+// from localStorage in between. If the API is unreachable the last cached
+// numbers (or the snapshot above) stay on screen; nothing breaks.
+const LC_USERNAME = 'bhavesh1899287';
+const LC_API = `https://alfa-leetcode-api.onrender.com/${LC_USERNAME}/profile`;
+const LC_CACHE_KEY = 'bhavesh-leetcode-stats-v1';
+const LC_CACHE_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours -> max ~3 fetches/day
+const LC_RETRY_MS = 60 * 60 * 1000; // after a failed fetch, wait 1h before retrying
+
+function readLcCache() {
+  try {
+    const raw = window.localStorage.getItem(LC_CACHE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeLcCache(cache) {
+  try {
+    window.localStorage.setItem(LC_CACHE_KEY, JSON.stringify(cache));
+  } catch {
+    // Storage full/blocked - the numbers still show for this visit.
+  }
+}
+
+// Current consecutive-day streak from the API submission calendar
+// (keys are UTC-midnight epoch seconds).
+function streakFromCalendar(calendar) {
+  if (!calendar || typeof calendar !== 'object') return null;
+  const days = new Set(Object.keys(calendar).map(Number).filter((t) => calendar[t] > 0));
+  const DAY = 86400;
+  let cursor = Math.floor(Date.now() / 1000 / DAY) * DAY;
+  if (!days.has(cursor)) cursor -= DAY; // today not solved yet - streak can still be alive
+  let streak = 0;
+  while (days.has(cursor)) {
+    streak += 1;
+    cursor -= DAY;
+  }
+  return streak || null;
+}
 
 export default function About() {
   const [lcData, setLcData] = useState(LC_FALLBACK);
-  const [isLive, setIsLive] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     let active = true;
+    const cache = readLcCache();
+    if (cache?.data) {
+      setLcData((prev) => ({ ...prev, ...cache.data }));
+    }
+    const now = Date.now();
+    const fresh = cache?.savedAt && now - cache.savedAt < LC_CACHE_TTL_MS;
+    const recentlyTried = cache?.lastAttempt && now - cache.lastAttempt < LC_RETRY_MS;
+    if (fresh || recentlyTried) return undefined;
+
     const fetchLeetCode = async () => {
       try {
         const res = await fetch(LC_API);
         if (!res.ok) throw new Error(`API responded ${res.status}`);
         const data = await res.json();
-        if (!active || !data) return;
-        setIsLive(true);
-
-        // Real data from the API - only override fields the API actually sends,
-        // keeping the static fallbacks for everything it doesn't.
-        setLcData(prev => ({
-          ...prev,
-          totalSolved: data.totalSolved ?? prev.totalSolved,
-          easySolved: data.easySolved ?? prev.easySolved,
-          mediumSolved: data.mediumSolved ?? prev.mediumSolved,
-          hardSolved: data.hardSolved ?? prev.hardSolved,
-          ranking: data.ranking != null ? data.ranking.toLocaleString() : prev.ranking,
-          contributionPoint: data.contributionPoint ?? prev.contributionPoint,
-          reputation: data.reputation ?? prev.reputation,
-        }));
-      } catch (err) {
-        // API errored - keep the fallback snapshot already in state.
+        if (!data || !(data.totalSolved > 0)) throw new Error('Unexpected API response');
+        const next = {
+          totalSolved: data.totalSolved,
+          easySolved: data.easySolved,
+          mediumSolved: data.mediumSolved,
+          hardSolved: data.hardSolved,
+          ranking: data.ranking != null ? Number(data.ranking).toLocaleString() : LC_FALLBACK.ranking,
+          contributionPoint: data.contributionPoint,
+          reputation: data.reputation,
+          totalQuestions: data.totalQuestions,
+          totalEasy: data.totalEasy,
+          totalMedium: data.totalMedium,
+          totalHard: data.totalHard,
+          streak: streakFromCalendar(data.submissionCalendar) ?? LC_FALLBACK.streak,
+        };
+        writeLcCache({ savedAt: Date.now(), lastAttempt: Date.now(), data: next });
+        if (active) setLcData((prev) => ({ ...prev, ...next }));
+      } catch {
+        // Keep showing the cached/snapshot numbers; just note the attempt
+        // so a down API is not hammered on every page load.
+        writeLcCache({ ...(cache || {}), lastAttempt: Date.now() });
       }
     };
     fetchLeetCode();
@@ -165,13 +215,6 @@ export default function About() {
             <div className="about-leetcode">
               <div className="leetcode-title">
                 <span>DSA Console (LeetCode)</span>
-                <span
-                  className={`leetcode-status ${isLive ? 'is-live' : 'is-cached'}`}
-                  title={isLive ? 'Live from API' : 'Cached snapshot (API unreachable)'}
-                >
-                  <span className="leetcode-status-dot" />
-                  {isLive ? 'LIVE' : 'CACHED'}
-                </span>
               </div>
 
               <div className="leetcode-overview">

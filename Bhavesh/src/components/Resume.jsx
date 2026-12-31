@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FiDownload, FiExternalLink, FiFileText, FiCheckCircle } from 'react-icons/fi';
-import resumeUrl from '../assets/Bhavesh.pdf';
-import resumePreview from '../assets/resume-preview.png';
+import resumeUrl from '../assets/Bhavesh-Sharma-Resume-2026-12-31.pdf';
+import resumePreview from '../assets/resume-preview-2026-12-31.png';
 import { semesterLabel, downloadResume } from '../lib/resume';
 import { useToast } from './Toast';
 import Reveal from './Reveal';
@@ -15,11 +15,11 @@ const updated = new Date().toLocaleString('en-US', { month: 'short', year: 'nume
 const semester = semesterLabel();
 
 const facts = [
+  '240+ open-source contributions across 63 organizations',
+  '19 merged PRs — Google (aetherux, three-live), faac, libplist, Meshery, Kubernetes',
+  'Security research — 18 private GHSA advisories & VRP reports',
+  '522+ LeetCode problems solved · DSA & System Design',
   'System Design & Architecture',
-  'Distributed Systems & Microservices',
-  'MERN Stack Development',
-  'Meshery (Layer5) Open Source Contributor',
-  'Active Bugcrowd & HackerOne Hunter',
   'Homingo Hack Days — B0SS shortlisted, rank 107 of 179 (6000+ participants)',
   'Industry Solve Hackathon 2026 — IIIT Delhi'
 ];
