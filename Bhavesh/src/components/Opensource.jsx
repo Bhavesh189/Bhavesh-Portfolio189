@@ -823,6 +823,27 @@ const Opensource = () => {
 
         </>)}
 
+        {(section === 'all' || section === 'opensource') && (<>
+
+        {groups.length === 0 ? (
+          <p className="os-empty">Nothing matches these filters. Try clearing them.</p>
+        ) : (
+          groups.map((group) => (
+            <section key={group.key} className="os-group">
+              <h2>
+                {group.label}
+                <span className="os-group-count">
+                  {group.count} {group.count === 1 ? 'contribution' : 'contributions'}
+                </span>
+              </h2>
+              <div className="os-grid">
+                {group.units.map((unit) => <UnitCard key={unit.key} unit={unit} />)}
+              </div>
+            </section>
+          ))
+        )}
+        </>)}
+
         {(section === 'all' || section === 'private') && (
         <section className="os-group">
           <h2>
@@ -875,26 +896,6 @@ const Opensource = () => {
         </section>
         )}
 
-        {(section === 'all' || section === 'opensource') && (<>
-
-        {groups.length === 0 ? (
-          <p className="os-empty">Nothing matches these filters. Try clearing them.</p>
-        ) : (
-          groups.map((group) => (
-            <section key={group.key} className="os-group">
-              <h2>
-                {group.label}
-                <span className="os-group-count">
-                  {group.count} {group.count === 1 ? 'contribution' : 'contributions'}
-                </span>
-              </h2>
-              <div className="os-grid">
-                {group.units.map((unit) => <UnitCard key={unit.key} unit={unit} />)}
-              </div>
-            </section>
-          ))
-        )}
-        </>)}
       </div>
     </main>
   )

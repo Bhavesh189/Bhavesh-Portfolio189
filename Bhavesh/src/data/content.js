@@ -42,18 +42,19 @@ export const about = {
 };
 
 export const skills = [
-  { group: 'Languages', items: ['C', 'C++', 'Python', 'JavaScript (ES6+)', 'Go', 'SQL'] },
-  { group: 'Frontend', items: ['HTML5', 'CSS3', 'React.js'] },
-  { group: 'Backend', items: ['Node.js', 'Express.js', 'REST APIs'] },
-  { group: 'Databases', items: ['MongoDB', 'SQL', 'NoSQL', 'JSONPowerDB'] },
-  { group: 'DevOps & Tools', items: ['Git', 'GitHub', 'Docker', 'Kubernetes', 'Postman'] },
-  { group: 'Core CS', items: ['Data Structures & Algorithms', 'OOP', 'NumPy', 'Pandas'] },
+  { group: 'Languages', items: ['C', 'C++', 'JavaScript', 'Go', 'Python', 'Java'] },
+  { group: 'Frontend', items: ['React', 'Vite', 'HTML', 'CSS', 'Responsive UI/UX'] },
+  { group: 'Backend', items: ['Node.js', 'Express.js', 'Go', 'REST API', 'JWT', 'MongoDB', 'PostgreSQL', 'Redis'] },
+  { group: 'DevOps & Tools', items: ['Git', 'GitHub', 'CI/CD', 'Docker', 'Linux', 'Vercel', 'Render', 'Postman'] },
+  { group: 'Security & AI', items: ['Bug Bounty Methodology', 'Vulnerability Research', 'Gemini API', 'AI Agents'] },
+  { group: 'Core CS', items: ['Data Structures & Algorithms', 'System Design', 'OOP', 'DBMS', 'Operating Systems'] },
 ];
 
 
 export const techMarquee = [
-  'React', 'Node.js', 'Express', 'MongoDB', 'JavaScript', 'TypeScript-ready',
-  'Docker', 'Kubernetes', 'Go', 'Python', 'C++', 'REST APIs', 'Git', 'DSA',
+  'React', 'Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Redis', 'JavaScript',
+  'Java', 'Go', 'Python', 'C++', 'Docker', 'CI/CD', 'DSA', 'System Design',
+  'Open Source', 'Security Research',
 ];
 
 export const journey = [
