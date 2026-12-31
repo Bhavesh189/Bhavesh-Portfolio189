@@ -100,7 +100,7 @@ export default function Navbar() {
               </Magnetic>
             ))}
             <Magnetic strength={0.2}>
-              <button className="nav-link" onClick={() => { window.location.href = '/opensource'; }}>
+              <button className="nav-link" onClick={() => { window.location.href = '/merged'; }}>
                 Open Source
               </button>
             </Magnetic>
