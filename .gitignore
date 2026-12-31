@@ -44,3 +44,7 @@ dist-ssr
 # Exclude offline/problematic subprojects
 Bhavesh/Projects/bhavesh/
 Bhavesh/Projects/dataChatBackend/
+
+# Local secrets
+.env*
+!.env.example

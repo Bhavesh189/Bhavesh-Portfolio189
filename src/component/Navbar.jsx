@@ -60,6 +60,7 @@ const Navbar = () => {
             <li style={location.pathname == '/opensource' ? activeStyle : {}} onClick={()=> {
               navigate('/opensource');
             }}>Open Source</li>
+            <li style={location.pathname == '/ai' ? activeStyle : {}}><Link to="/ai" style={{color:"inherit"}} aria-current={location.pathname === '/ai' ? "page" : undefined}>AI</Link></li>
             <li style={location.pathname == '/contact' ? activeStyle : {}} onClick={()=> {
               navigate('/contact'); 
             }}>Contact</li>

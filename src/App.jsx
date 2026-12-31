@@ -10,6 +10,7 @@ import Hackathons from './component/Hackathons.jsx'
 import Home from './component/Home.jsx'
 import Notfound from './component/Notfound.jsx'
 import Opensource from './component/Opensource.jsx'
+import PortfolioAI from './component/PortfolioAI.jsx'
 
 function App() {
   
@@ -46,6 +47,10 @@ function App() {
         {
             path : '/opensource',
             element : <Opensource />
+        },
+        {
+            path : '/ai',
+            element : <PortfolioAI />
         },
         {
             path : '*',
