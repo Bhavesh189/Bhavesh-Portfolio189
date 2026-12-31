@@ -115,7 +115,8 @@ const PRIVATE_REPORTS = [
   {
     "repo": "google/cybernetic-agent-governance-engine",
     "id": "GHSA-36qg-9r6f-7c6v",
-    "status": "Triage",
+    "status": "Closed \u2014 fix merged",
+    "note": "Fixed in PR #1202, credited to @Bhavesh189. No CVE: affected code was unreleased only.",
     "date": "2026-12-30"
   }
 ]
@@ -292,6 +293,14 @@ function isMerged(item) {
   return Boolean(
     item.is_pr && (item.merged || MANUALLY_MERGED.has(`${item.repo}#${item.number}`))
   )
+}
+
+// Badge colour for GHSA / VRP cards, derived from the status text.
+function reportBadgeClass(status) {
+  const s = String(status || '').toLowerCase()
+  if (s.startsWith('closed') || s.includes("won't fix") || s.includes('duplicate') || s.includes('infeasible')) return 'os-closed'
+  if (s.startsWith('accepted') || s.includes('merged')) return 'os-merged'
+  return 'os-open'
 }
 
 function statusOf(item) {
@@ -778,9 +787,10 @@ const Opensource = () => {
               <a className="os-card os-card-link" key={a.id} href={`https://github.com/${a.repo}/security/advisories/${a.id}`} target="_blank" rel="noreferrer">
                 <div className="os-card-top">
                   <span className="os-repo">{a.repo}</span>
-                  <span className="os-badge os-open">{a.status}</span>
+                  <span className={'os-badge ' + reportBadgeClass(a.status)}>{a.status}</span>
                 </div>
                 <div className="os-title">Private security advisory</div>
+                {a.note && <div className="os-meta">{a.note}</div>}
                 <div className="os-meta">{a.id} &middot; {formatDate(a.date)}</div>
                 <div className="os-open-link">Open report &#8599;</div>
               </a>
@@ -801,7 +811,7 @@ const Opensource = () => {
               const inner = (<>
                 <div className="os-card-top">
                   <span className="os-repo">{a.project}</span>
-                  <span className="os-badge os-open">{a.status}</span>
+                  <span className={'os-badge ' + reportBadgeClass(a.status)}>{a.status}</span>
                 </div>
                 <div className="os-title">{a.program}</div>
                 <div className="os-meta">{a.id} &middot; {formatDate(a.date)}</div>
