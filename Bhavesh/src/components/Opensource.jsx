@@ -11,18 +11,6 @@ const EXTRA = [{"repo": "ClickHouse/ClickHouse", "number": 148779, "title": "Val
 
 const PRIVATE_REPORTS = [
   {
-    "repo": "Jenkins Git plugin",
-    "id": "SECURITY-6891",
-    "status": "Private report",
-    "date": "2027-01-01"
-  },
-  {
-    "repo": "Jenkins Harbor plugin",
-    "id": "SECURITY-6890",
-    "status": "Private report",
-    "date": "2027-01-01"
-  },
-  {
     "repo": "google/clusterfuzz",
     "id": "GHSA-25pq-qh43-cvhv",
     "status": "Triage",
@@ -188,6 +176,20 @@ const PRIVATE_REPORTS = [
 ]
 
 const VRP_REPORTS = [
+  {
+    "program": "Jenkins Security",
+    "id": "SECURITY-6891",
+    "project": "Jenkins Git plugin",
+    "status": "Tracking",
+    "date": "2027-01-01"
+  },
+  {
+    "program": "Jenkins Security",
+    "id": "SECURITY-6890",
+    "project": "Jenkins Harbor plugin",
+    "status": "Tracking",
+    "date": "2027-01-01"
+  },
   {
     "program": "Sourceware Bugzilla",
     "id": "Bug 35262",
