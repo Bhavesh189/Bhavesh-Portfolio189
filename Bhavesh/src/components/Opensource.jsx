@@ -11,6 +11,12 @@ const EXTRA = [{"repo": "google/capsem", "number": 503, "title": "A sandbox can 
 
 const PRIVATE_REPORTS = [
   {
+    "repo": "fsspec/filesystem_spec",
+    "id": "GHSA-pxjh-4mww-f8wf",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
     "repo": "mvel/mvel",
     "id": "GHSA-cqw4-7q77-r23m",
     "status": "Triage",
