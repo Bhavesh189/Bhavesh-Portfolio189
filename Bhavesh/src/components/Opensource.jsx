@@ -5,57 +5,269 @@ import './Opensource.css'
 const FALLBACK = [{"repo": "GoogleCloudPlatform/k8s-config-connector", "number": 20157, "title": "manual-validate: connectivity test list leak check always reports zero", "url": "https://github.com/GoogleCloudPlatform/k8s-config-connector/issues/20157", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-30"}, {"repo": "GoogleCloudPlatform/k8s-config-connector", "number": 20156, "title": "hack/manual-validate: fix connectivity test leak check", "url": "https://github.com/GoogleCloudPlatform/k8s-config-connector/pull/20156", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-30"}, {"repo": "google/wuffs", "number": 332, "title": "gzip: concatenated streams fail with \"bad I/O position\" when fed in small chunks", "url": "https://github.com/google/wuffs/issues/332", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-30"}, {"repo": "google/wuffs", "number": 331, "title": "std/deflate: fix concatenated gzip streams after dst compaction", "url": "https://github.com/google/wuffs/pull/331", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-30"}, {"repo": "GoogleCloudPlatform/scion", "number": 8169, "title": "Broker budget charge ignores kubernetes.resources CPU/memory override", "url": "https://github.com/GoogleCloudPlatform/scion/issues/8169", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-29"}, {"repo": "GoogleCloudPlatform/scion", "number": 8168, "title": "fix(hub): charge kubernetes.resources override against broker budget", "url": "https://github.com/GoogleCloudPlatform/scion/pull/8168", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-29"}, {"repo": "googleapis/mcp-toolbox", "number": 4964, "title": "fix(tool/neo4j-execute-cypher): make Cypher classifier string-aware so comment markers in literals cannot hide writes", "url": "https://github.com/googleapis/mcp-toolbox/pull/4964", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-29"}, {"repo": "googleapis/mcp-toolbox", "number": 4963, "title": "Cypher classifier: comment marker inside string literal hides write clauses from read-only check", "url": "https://github.com/googleapis/mcp-toolbox/issues/4963", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-29"}, {"repo": "meshery/meshery", "number": 24603, "title": "[Docs] Fix hero logo top spacing on docs homepage", "url": "https://github.com/meshery/meshery/pull/24603", "state": "closed", "merged": true, "is_pr": true, "created_at": "2026-11-29"}, {"repo": "meshery/meshery", "number": 24572, "title": "[Docs] Follow-up to #21256: Homepage hero logo still sits almost flush against the navbar", "url": "https://github.com/meshery/meshery/issues/24572", "state": "closed", "merged": null, "is_pr": false, "created_at": "2026-11-28"}, {"repo": "blowhorn-ai/blowhorn-site", "number": 827, "title": "Fix docs sidebar active indicator spacing", "url": "https://github.com/blowhorn-ai/blowhorn-site/pull/827", "state": "closed", "merged": true, "is_pr": true, "created_at": "2026-11-27"}, {"repo": "meshery/meshery.io", "number": 3294, "title": "Fix low contrast of Subscribe button on the Blog page", "url": "https://github.com/meshery/meshery.io/pull/3294", "state": "closed", "merged": true, "is_pr": true, "created_at": "2026-11-26"}, {"repo": "meshery/meshery.io", "number": 3292, "title": "[Blog] Subscribe button text is not clearly readable", "url": "https://github.com/meshery/meshery.io/issues/3292", "state": "closed", "merged": null, "is_pr": false, "created_at": "2026-11-26"}, {"repo": "meshery/meshery", "number": 24412, "title": "[Blog] Subscribe button text is not clearly readable", "url": "https://github.com/meshery/meshery/issues/24412", "state": "closed", "merged": null, "is_pr": false, "created_at": "2026-11-26"}, {"repo": "meshery/meshery", "number": 20789, "title": "Archived v0.9 Tutorials category page has broken UI layout", "url": "https://github.com/meshery/meshery/issues/20789", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-07-19"}, {"repo": "meshery/meshery", "number": 20783, "title": "fix(docs): update broken tutorial links in archived v0.9 docs", "url": "https://github.com/meshery/meshery/pull/20783", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-07-18"}, {"repo": "meshery/meshery", "number": 20781, "title": "Broken Tutorials link in archived v0.9 documentation redirects to a 404 page", "url": "https://github.com/meshery/meshery/issues/20781", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-07-18"}, {"repo": "meshery/meshery", "number": 20748, "title": "Bhavesh Sharma Attendance", "url": "https://github.com/meshery/meshery/pull/20748", "state": "closed", "merged": true, "is_pr": true, "created_at": "2026-07-17"}, {"repo": "meshery/meshery", "number": 20702, "title": "fix(docs): correct broken installation image references", "url": "https://github.com/meshery/meshery/pull/20702", "state": "closed", "merged": true, "is_pr": true, "created_at": "2026-07-16"}, {"repo": "meshery/meshery", "number": 20701, "title": "Broken installation image references across README and documentation", "url": "https://github.com/meshery/meshery/issues/20701", "state": "closed", "merged": null, "is_pr": false, "created_at": "2026-07-16"}, {"repo": "kubernetes/website", "number": 56491, "title": "Move security.txt to static/.well-known so Hugo serves it", "url": "https://github.com/kubernetes/website/pull/56491", "state": "closed", "merged": true, "is_pr": true, "created_at": "2026-07-14"}]
 
 
-// Private security advisories I have reported. Links open for the
-// reporter and maintainers while an advisory is in triage; they become
-// public when the advisory is published.
-const EXTRA = [{"repo": "golang/oauth2", "number": 819, "title": "google/downscope: limit token response body size", "url": "https://github.com/golang/oauth2/pull/819", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "golang/oauth2", "number": 820, "title": "google/downscope: unbounded read of token response body", "url": "https://github.com/golang/oauth2/issues/820", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "golang/oauth2", "number": 821, "title": "oauth2: clamp expires_in before converting to time.Duration", "url": "https://github.com/golang/oauth2/pull/821", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "golang/oauth2", "number": 822, "title": "Large expires_in values overflow time.Duration outside internal/token.go JSON path", "url": "https://github.com/golang/oauth2/issues/822", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libarchive/libarchive", "number": 4099, "title": "shar writer: entry fields starting with '-' are emitted as command options", "url": "https://github.com/libarchive/libarchive/issues/4099", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libarchive/libarchive", "number": 4100, "title": "shar: prefix leading-dash operands with ./ in generated script", "url": "https://github.com/libarchive/libarchive/pull/4100", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "libarchive/libarchive", "number": 4101, "title": "gzip filter: FNAME/FCOMMENT length cap depends on upstream buffering", "url": "https://github.com/libarchive/libarchive/issues/4101", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libarchive/libarchive", "number": 4102, "title": "gzip: enforce FNAME/FCOMMENT length cap regardless of buffering", "url": "https://github.com/libarchive/libarchive/pull/4102", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "derek73/python-nameparser", "number": 1559, "title": "perf: `_name_words` drops leading titles with one `del words[0]` per title, quadratic in a long title run", "url": "https://github.com/derek73/python-nameparser/issues/1559", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libass/libass", "number": 1015, "title": "UB with a huge \\bord value in measure_text_on_eol", "url": "https://github.com/libass/libass/issues/1015", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libass/libass", "number": 1016, "title": "render: clamp layout border sizes to int range", "url": "https://github.com/libass/libass/pull/1016", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "libass/libass", "number": 1017, "title": "UB with a huge \\pbo value", "url": "https://github.com/libass/libass/issues/1017", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libass/libass", "number": 1018, "title": "render: clamp \\pbo before storing it as int", "url": "https://github.com/libass/libass/pull/1018", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "hunspell/hunspell", "number": 1210, "title": "analyze() can return a morph result far beyond MAXMORPHRESULT", "url": "https://github.com/hunspell/hunspell/issues/1210", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "hunspell/hunspell", "number": 1211, "title": "Enforce MAXMORPHRESULT on the analyze() morph result", "url": "https://github.com/hunspell/hunspell/pull/1211", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "hunspell/hunspell", "number": 1212, "title": "Dictionary load is quadratic with many homonyms of one word", "url": "https://github.com/hunspell/hunspell/issues/1212", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "hunspell/hunspell", "number": 1213, "title": "hashmgr: index buckets during dictionary load", "url": "https://github.com/hunspell/hunspell/pull/1213", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "lxml/lxml", "number": 727, "title": "Report srcset, imagesrcset and poster links from iterlinks()", "url": "https://github.com/lxml/lxml/pull/727", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "imageio/imageio", "number": 1325, "title": "BSDF reader accepts blob allocated_size < used_size and deeply nested structures raise RecursionError", "url": "https://github.com/imageio/imageio/issues/1325", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "imageio/imageio", "number": 1326, "title": "BUG: Reject malformed BSDF blob sizes and excessive nesting", "url": "https://github.com/imageio/imageio/pull/1326", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "joblib/joblib", "number": 2009, "title": "Memory returns the wrong cached result for closures capturing different values", "url": "https://github.com/joblib/joblib/issues/2009", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "joblib/joblib", "number": 2010, "title": "FIX include captured closure values in the Memory cache key", "url": "https://github.com/joblib/joblib/pull/2010", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "GrokImageCompression/grok", "number": 456, "title": "MJ2: jp2x box aborts grk_decompress (uncaught exception pointer)", "url": "https://github.com/GrokImageCompression/grok/issues/456", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 321, "title": "Number length limit is bypassed for decimal literals without USE_HI_PRECISION_FLOAT", "url": "https://github.com/netplex/json-smart-v2/issues/321", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 322, "title": "Apply the number length limit to float literals before parsing them", "url": "https://github.com/netplex/json-smart-v2/pull/322", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 323, "title": "Strict modes accept \"-\" as 0 and \"1.\" / \"-.5\" as numbers", "url": "https://github.com/netplex/json-smart-v2/issues/323", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 324, "title": "Reject invalid number forms in strict modes", "url": "https://github.com/netplex/json-smart-v2/pull/324", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 325, "title": "Typed array mapping shifts elements after null, truncates long[], and returns int arrays for short[]", "url": "https://github.com/netplex/json-smart-v2/issues/325", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 326, "title": "Fix typed array mapping: null positions, long truncation, short array type", "url": "https://github.com/netplex/json-smart-v2/pull/326", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "kohsuke/args4j", "number": 198, "title": "Fail fast when an argument handler consumes no tokens", "url": "https://github.com/kohsuke/args4j/pull/198", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "libecc/libecc", "number": 22, "title": "Bos-Coster batch verification times out when some scalars are zero", "url": "https://github.com/libecc/libecc/issues/22", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libecc/libecc", "number": 23, "title": "Count only nonzero scalars as active in Bos-Coster batch verification", "url": "https://github.com/libecc/libecc/pull/23", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "pybind/pybind11", "number": 6416, "title": "std::filesystem::path caster swallows __fspath__ exceptions (including KeyboardInterrupt)", "url": "https://github.com/pybind/pybind11/issues/6416", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "pybind/pybind11", "number": 6417, "title": "Propagate __fspath__ errors in std::filesystem::path caster", "url": "https://github.com/pybind/pybind11/pull/6417", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1544, "title": "Parameter binding crashes when conversion shrinks the caller's list, and on a bad TVP sequence", "url": "https://github.com/mkleehammer/pyodbc/issues/1544", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1545, "title": "params: raise instead of crashing on overflow and shrinking parameter lists", "url": "https://github.com/mkleehammer/pyodbc/pull/1545", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1546, "title": "Deleting readvar_initsize / compat_diagrec_byte_length crashes, and attrs_before overflow is passed to the driver as -1", "url": "https://github.com/mkleehammer/pyodbc/issues/1546", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1547, "title": "connection: raise on attrs_before overflow and deleting attributes", "url": "https://github.com/mkleehammer/pyodbc/pull/1547", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1548, "title": "Driver-reported sql_variant type, SQLGetData length and SQLGetInfo length can hang or error the interpreter", "url": "https://github.com/mkleehammer/pyodbc/issues/1548", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1549, "title": "getdata: stop on driver-reported types and lengths that cannot progress", "url": "https://github.com/mkleehammer/pyodbc/pull/1549", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "mpdavis/python-jose", "number": 442, "title": "Duplicate JSON keys in JOSE header / JWT claims are silently accepted (last value wins)", "url": "https://github.com/mpdavis/python-jose/issues/442", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "mpdavis/python-jose", "number": 443, "title": "Reject duplicate keys in JOSE header and JWT claims JSON", "url": "https://github.com/mpdavis/python-jose/pull/443", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "mpdavis/python-jose", "number": 444, "title": "Malformed alg/enc or key escapes jwt.decode/jwe.decrypt as TypeError/JWKError instead of JWTError/JWEError", "url": "https://github.com/mpdavis/python-jose/issues/444", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "mpdavis/python-jose", "number": 445, "title": "Surface malformed alg/enc and key errors as JOSE errors", "url": "https://github.com/mpdavis/python-jose/pull/445", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}]
+// Recent public contributions, pinned so they show even before the
+// live GitHub search indexes them.
+const EXTRA = [{"repo": "google/adk-python", "number": 9111, "title": "fix(workflow): peer-stamped wf_auth interrupt id blocks credential resume (Ambiguous interrupt id)", "url": "https://github.com/google/adk-python/issues/9111", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "google/adk-python", "number": 9112, "title": "fix(workflow): ignore peer-stamped wf_auth ids in rehydration", "url": "https://github.com/google/adk-python/pull/9112", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "OSGeo/PROJ", "number": 5022, "title": "Ordinal coordinate system with no axis is accepted and crashes WKT1 export", "url": "https://github.com/OSGeo/PROJ/issues/5022", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "OSGeo/PROJ", "number": 5023, "title": "Reject ordinal coordinate system without axis", "url": "https://github.com/OSGeo/PROJ/pull/5023", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "OSGeo/PROJ", "number": 5024, "title": "CTable2: north extent uses resX instead of resY, oversized dimensions overflow in valueAt()", "url": "https://github.com/OSGeo/PROJ/issues/5024", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "OSGeo/PROJ", "number": 5025, "title": "CTable2: fix north extent and reject oversized dimensions", "url": "https://github.com/OSGeo/PROJ/pull/5025", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "FFTW/fftw3", "number": 436, "title": "Reject out-of-range wisdom flags instead of aborting on import", "url": "https://github.com/FFTW/fftw3/pull/436", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "esnet/iperf", "number": 2159, "title": "Rate values at or above 2^64 are accepted and become 0 (unlimited)", "url": "https://github.com/esnet/iperf/issues/2159", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "esnet/iperf", "number": 2160, "title": "Reject out-of-range rates instead of wrapping them to 0 (unlimited)", "url": "https://github.com/esnet/iperf/pull/2160", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "pydata/numexpr", "number": 595, "title": "evaluate('9**9**9') hangs building a huge constant integer", "url": "https://github.com/pydata/numexpr/issues/595", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "pydata/numexpr", "number": 596, "title": "Reject constant integer powers with an unbounded result size", "url": "https://github.com/pydata/numexpr/pull/596", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "libts/tslib", "number": 237, "title": "evthres: heap out-of-bounds access when max_slots grows between read_mt calls", "url": "https://github.com/libts/tslib/issues/237", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libts/tslib", "number": 238, "title": "evthres: grow all per-slot arrays together in read_mt", "url": "https://github.com/libts/tslib/pull/238", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}].concat([{"repo": "golang/oauth2", "number": 819, "title": "google/downscope: limit token response body size", "url": "https://github.com/golang/oauth2/pull/819", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "golang/oauth2", "number": 820, "title": "google/downscope: unbounded read of token response body", "url": "https://github.com/golang/oauth2/issues/820", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "golang/oauth2", "number": 821, "title": "oauth2: clamp expires_in before converting to time.Duration", "url": "https://github.com/golang/oauth2/pull/821", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "golang/oauth2", "number": 822, "title": "Large expires_in values overflow time.Duration outside internal/token.go JSON path", "url": "https://github.com/golang/oauth2/issues/822", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libarchive/libarchive", "number": 4099, "title": "shar writer: entry fields starting with '-' are emitted as command options", "url": "https://github.com/libarchive/libarchive/issues/4099", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libarchive/libarchive", "number": 4100, "title": "shar: prefix leading-dash operands with ./ in generated script", "url": "https://github.com/libarchive/libarchive/pull/4100", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "libarchive/libarchive", "number": 4101, "title": "gzip filter: FNAME/FCOMMENT length cap depends on upstream buffering", "url": "https://github.com/libarchive/libarchive/issues/4101", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libarchive/libarchive", "number": 4102, "title": "gzip: enforce FNAME/FCOMMENT length cap regardless of buffering", "url": "https://github.com/libarchive/libarchive/pull/4102", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "derek73/python-nameparser", "number": 1559, "title": "perf: `_name_words` drops leading titles with one `del words[0]` per title, quadratic in a long title run", "url": "https://github.com/derek73/python-nameparser/issues/1559", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libass/libass", "number": 1015, "title": "UB with a huge \\bord value in measure_text_on_eol", "url": "https://github.com/libass/libass/issues/1015", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libass/libass", "number": 1016, "title": "render: clamp layout border sizes to int range", "url": "https://github.com/libass/libass/pull/1016", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "libass/libass", "number": 1017, "title": "UB with a huge \\pbo value", "url": "https://github.com/libass/libass/issues/1017", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libass/libass", "number": 1018, "title": "render: clamp \\pbo before storing it as int", "url": "https://github.com/libass/libass/pull/1018", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "hunspell/hunspell", "number": 1210, "title": "analyze() can return a morph result far beyond MAXMORPHRESULT", "url": "https://github.com/hunspell/hunspell/issues/1210", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "hunspell/hunspell", "number": 1211, "title": "Enforce MAXMORPHRESULT on the analyze() morph result", "url": "https://github.com/hunspell/hunspell/pull/1211", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "hunspell/hunspell", "number": 1212, "title": "Dictionary load is quadratic with many homonyms of one word", "url": "https://github.com/hunspell/hunspell/issues/1212", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "hunspell/hunspell", "number": 1213, "title": "hashmgr: index buckets during dictionary load", "url": "https://github.com/hunspell/hunspell/pull/1213", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "lxml/lxml", "number": 727, "title": "Report srcset, imagesrcset and poster links from iterlinks()", "url": "https://github.com/lxml/lxml/pull/727", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "imageio/imageio", "number": 1325, "title": "BSDF reader accepts blob allocated_size < used_size and deeply nested structures raise RecursionError", "url": "https://github.com/imageio/imageio/issues/1325", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "imageio/imageio", "number": 1326, "title": "BUG: Reject malformed BSDF blob sizes and excessive nesting", "url": "https://github.com/imageio/imageio/pull/1326", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "joblib/joblib", "number": 2009, "title": "Memory returns the wrong cached result for closures capturing different values", "url": "https://github.com/joblib/joblib/issues/2009", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "joblib/joblib", "number": 2010, "title": "FIX include captured closure values in the Memory cache key", "url": "https://github.com/joblib/joblib/pull/2010", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "GrokImageCompression/grok", "number": 456, "title": "MJ2: jp2x box aborts grk_decompress (uncaught exception pointer)", "url": "https://github.com/GrokImageCompression/grok/issues/456", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 321, "title": "Number length limit is bypassed for decimal literals without USE_HI_PRECISION_FLOAT", "url": "https://github.com/netplex/json-smart-v2/issues/321", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 322, "title": "Apply the number length limit to float literals before parsing them", "url": "https://github.com/netplex/json-smart-v2/pull/322", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 323, "title": "Strict modes accept \"-\" as 0 and \"1.\" / \"-.5\" as numbers", "url": "https://github.com/netplex/json-smart-v2/issues/323", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 324, "title": "Reject invalid number forms in strict modes", "url": "https://github.com/netplex/json-smart-v2/pull/324", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 325, "title": "Typed array mapping shifts elements after null, truncates long[], and returns int arrays for short[]", "url": "https://github.com/netplex/json-smart-v2/issues/325", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "netplex/json-smart-v2", "number": 326, "title": "Fix typed array mapping: null positions, long truncation, short array type", "url": "https://github.com/netplex/json-smart-v2/pull/326", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "kohsuke/args4j", "number": 198, "title": "Fail fast when an argument handler consumes no tokens", "url": "https://github.com/kohsuke/args4j/pull/198", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "libecc/libecc", "number": 22, "title": "Bos-Coster batch verification times out when some scalars are zero", "url": "https://github.com/libecc/libecc/issues/22", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "libecc/libecc", "number": 23, "title": "Count only nonzero scalars as active in Bos-Coster batch verification", "url": "https://github.com/libecc/libecc/pull/23", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "pybind/pybind11", "number": 6416, "title": "std::filesystem::path caster swallows __fspath__ exceptions (including KeyboardInterrupt)", "url": "https://github.com/pybind/pybind11/issues/6416", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "pybind/pybind11", "number": 6417, "title": "Propagate __fspath__ errors in std::filesystem::path caster", "url": "https://github.com/pybind/pybind11/pull/6417", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1544, "title": "Parameter binding crashes when conversion shrinks the caller's list, and on a bad TVP sequence", "url": "https://github.com/mkleehammer/pyodbc/issues/1544", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1545, "title": "params: raise instead of crashing on overflow and shrinking parameter lists", "url": "https://github.com/mkleehammer/pyodbc/pull/1545", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1546, "title": "Deleting readvar_initsize / compat_diagrec_byte_length crashes, and attrs_before overflow is passed to the driver as -1", "url": "https://github.com/mkleehammer/pyodbc/issues/1546", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1547, "title": "connection: raise on attrs_before overflow and deleting attributes", "url": "https://github.com/mkleehammer/pyodbc/pull/1547", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1548, "title": "Driver-reported sql_variant type, SQLGetData length and SQLGetInfo length can hang or error the interpreter", "url": "https://github.com/mkleehammer/pyodbc/issues/1548", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "mkleehammer/pyodbc", "number": 1549, "title": "getdata: stop on driver-reported types and lengths that cannot progress", "url": "https://github.com/mkleehammer/pyodbc/pull/1549", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "mpdavis/python-jose", "number": 442, "title": "Duplicate JSON keys in JOSE header / JWT claims are silently accepted (last value wins)", "url": "https://github.com/mpdavis/python-jose/issues/442", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "mpdavis/python-jose", "number": 443, "title": "Reject duplicate keys in JOSE header and JWT claims JSON", "url": "https://github.com/mpdavis/python-jose/pull/443", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}, {"repo": "mpdavis/python-jose", "number": 444, "title": "Malformed alg/enc or key escapes jwt.decode/jwe.decrypt as TypeError/JWKError instead of JWTError/JWEError", "url": "https://github.com/mpdavis/python-jose/issues/444", "state": "open", "merged": null, "is_pr": false, "created_at": "2026-12-31"}, {"repo": "mpdavis/python-jose", "number": 445, "title": "Surface malformed alg/enc and key errors as JOSE errors", "url": "https://github.com/mpdavis/python-jose/pull/445", "state": "open", "merged": false, "is_pr": true, "created_at": "2026-12-31"}])
 
-const ADVISORIES = [
+const PRIVATE_REPORTS = [
   {
-    id: 'Bug 35257',
-    repo: 'binutils',
-    title: 'od-macho: out-of-bounds read of CodeDirectory scatter offset (objdump -P codesign)',
-    url: 'https://sourceware.org/bugzilla/show_bug.cgi?id=35257',
-    severity: 'normal',
-    status: 'Reported',
-    date: '2026-12-31',
+    "repo": "PyCalendar/icalendar",
+    "id": "GHSA-3chh-px6q-rc64",
+    "status": "Triage",
+    "date": "2026-12-31"
   },
   {
-    id: 'Work item 2069',
-    repo: 'eclipse-ee4j/jakarta-mail',
-    title: 'Jakarta Mail header injection report',
-    url: 'https://gitlab.eclipse.org/security/vulnerability-reports/-/work_items/2069',
-    severity: 'security',
-    status: 'Reported',
-    date: '2026-12-31',
+    "repo": "cloud-custodian/cloud-custodian",
+    "id": "GHSA-x972-2mfw-gfwq",
+    "status": "Triage",
+    "date": "2026-12-31"
   },
   {
-    id: 'Bug 2112389',
-    repo: 'mozilla/nss',
-    title: 'ECH outer_extensions decompression matches list sentinel for type 0, producing empty SNI',
-    url: 'https://bugzilla.mozilla.org/show_bug.cgi?id=2112389',
-    severity: 'nosec',
-    status: 'Duplicate of Bug 2090560',
-    date: '2026-12-30',
+    "repo": "javaparser/javaparser",
+    "id": "GHSA-98pm-qc4j-xjhw",
+    "status": "Triage",
+    "date": "2026-12-31"
   },
   {
-    id: 'GHSA-36qg-9r6f-7c6v',
-    repo: 'google/cybernetic-agent-governance-engine',
-    title: 'Unknown-actuation reconciler settles the fiscal hold before resolving the execution ledger and ignores both results; standalone MCP server never starts the reconciler',
-    url: 'https://github.com/google/cybernetic-agent-governance-engine/security/advisories/GHSA-36qg-9r6f-7c6v',
-    severity: 'Moderate',
-    status: 'Triage',
-    date: '2026-12-30',
+    "repo": "harfbuzz/harfbuzz",
+    "id": "GHSA-47wg-3742-xcfp",
+    "status": "Triage",
+    "date": "2026-12-31"
   },
   {
-    id: 'GHSA-8836-rxmp-xcw6',
-    repo: 'google/cybernetic-agent-governance-engine',
-    title: 'PII scrub bypass in cybernetic-agent-governance-engine',
-    url: 'https://github.com/google/cybernetic-agent-governance-engine/security/advisories/GHSA-8836-rxmp-xcw6',
-    severity: 'Moderate',
-    status: 'Triage',
-    date: '2026-12-30',
+    "repo": "harfbuzz/harfbuzz",
+    "id": "GHSA-h2h8-vrc9-43mx",
+    "status": "Triage",
+    "date": "2026-12-31"
   },
+  {
+    "repo": "libarchive/libarchive",
+    "id": "GHSA-xj6f-vw69-p77w",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
+    "repo": "libde265",
+    "id": "GHSA-g7h6-grcf-446h",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
+    "repo": "libde265",
+    "id": "GHSA-gc4v-m5w2-49c9",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
+    "repo": "libde265",
+    "id": "GHSA-h22f-fjmh-f383",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
+    "repo": "mpv",
+    "id": "GHSA-vwrx-j549-g5h5",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
+    "repo": "cpuinfo",
+    "id": "GHSA-5fx6-m96j-q682",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
+    "repo": "cpuinfo",
+    "id": "GHSA-2334-f2h6-45cf",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
+    "repo": "google/go-containerregistry",
+    "id": "GHSA-8fw5-67hp-xrp5",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
+    "repo": "kubeflow",
+    "id": "GHSA-j6hp-3478-rxpg",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
+    "repo": "kubeflow",
+    "id": "GHSA-xmg4-jr6g-2g5c",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
+    "repo": "msgpack/msgpack-python",
+    "id": "GHSA-3wr4-px52-wm4h",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
+    "repo": "google/cybernetic-agent-governance-engine",
+    "id": "GHSA-8836-rxmp-xcw6",
+    "status": "Accepted \u2014 coordinated disclosure",
+    "date": "2026-12-30"
+  },
+  {
+    "repo": "google/cybernetic-agent-governance-engine",
+    "id": "GHSA-36qg-9r6f-7c6v",
+    "status": "Triage",
+    "date": "2026-12-30"
+  }
+]
+
+const VRP_REPORTS = [
+  {
+    "program": "Google OSS VRP",
+    "id": "Report 601736526",
+    "project": "gemini-cli",
+    "status": "New",
+    "date": "2026-12-30"
+  },
+  {
+    "program": "Google OSS VRP",
+    "id": "Report 601525151",
+    "project": "gemini-cli",
+    "status": "New",
+    "date": "2026-12-30"
+  },
+  {
+    "program": "Google OSS VRP",
+    "id": "15 reports",
+    "project": "googleapis",
+    "status": "9 New \u00b7 6 Infeasible",
+    "date": "2026-12-28"
+  },
+  {
+    "program": "Google OSS VRP",
+    "id": "Report 601428359",
+    "project": "Scion",
+    "status": "Won't Fix",
+    "date": "2026-12-29"
+  },
+  {
+    "program": "Bugcrowd",
+    "id": "BB2912264287111",
+    "project": "Tata Play",
+    "status": "Under investigation",
+    "date": "2026-12-29"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "TYPO3",
+    "status": "Reported",
+    "date": "2026-12-30"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "Quicko",
+    "status": "Reported",
+    "date": "2026-12-29"
+  },
+  {
+    "program": "Sourceware Bugzilla",
+    "id": "Bug 35257",
+    "project": "binutils",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Eclipse GitLab",
+    "id": "Work item 2069",
+    "project": "jakarta-mail",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Mozilla Bugzilla",
+    "id": "Bug 2112389",
+    "project": "NSS",
+    "status": "Duplicate",
+    "date": "2026-12-30"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "IPFS kubo",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "KDE kimageformats",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "MKVToolNix",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "cert-manager",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "x265",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "LZO",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "Exim",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "GNU cpio",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "dulwich",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "Apache Felix",
+    "status": "Reported",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Security email",
+    "id": "\u2014",
+    "project": "OpenSSH",
+    "status": "Reported",
+    "date": "2026-12-31"
+  }
 ]
 
 const OWN_OWNERS = ['Bhavesh189', 'Obfinityy']
@@ -352,6 +564,7 @@ const Opensource = () => {
   const [status, setStatus] = useState('all') // all | merged | open | closed
   const [time, setTime] = useState('all') // all | 30 | 90 | year
   const [sort, setSort] = useState('new') // new | old
+  const [section, setSection] = useState('all') // all | opensource | private | vrp
 
   useEffect(() => {
     fetch('https://api.github.com/search/issues?q=author%3ABhavesh189%20-user%3ABhavesh189%20-org%3AObfinityy&per_page=100&sort=created&order=desc')
@@ -458,12 +671,19 @@ const Opensource = () => {
     <main className="os-page">
       <div className="os-inner">
         <a className="os-back" href="/">&larr; Back to portfolio</a>
-        <h1>Open Source</h1>
+        <h1>Open Source &amp; Security Research</h1>
         <p className="os-sub">
-          Pull requests and issues I have opened in other people&rsquo;s projects
-          {live ? ' \u00b7 live from GitHub' : ''}.
+          Everything in one place: open-source pull requests and issues,
+          private security advisories, and vulnerability research reports
+          {live ? ' \u00b7 open-source list live from GitHub' : ''}.
         </p>
+        <nav className="os-sections" aria-label="Sections">
+          {[['all','All'],['opensource','Open Source'],['private','Private Reports (GHSA)'],['vrp','Vulnerability Research (VRP)']].map(([key,label]) => (
+            <button key={key} type="button" className={'os-section-tab' + (section === key ? ' os-section-active' : '')} onClick={() => setSection(key)}>{label}</button>
+          ))}
+        </nav>
 
+        {(section === 'all' || section === 'opensource') && (<>
         <section className="os-stats" aria-label="Summary">
           <div className="os-stat os-stat-today"><strong>{stats.today}</strong><span>Today</span></div>
           <div className="os-stat"><strong>{stats.prs}</strong><span>Pull requests</span></div>
@@ -538,26 +758,53 @@ const Opensource = () => {
         </section>
 
 
+        </>)}
+
+        {(section === 'all' || section === 'private') && (
         <section className="os-group">
           <h2>
-            Security Advisories
-            <span className="os-group-count">
-              {ADVISORIES.length} {ADVISORIES.length === 1 ? 'advisory' : 'advisories'}
-            </span>
+            Private Reports (GHSA)
+            <span className="os-group-count">{PRIVATE_REPORTS.length} advisories</span>
           </h2>
+          <p className="os-note">Private security advisories I have reported. Only the project and status are shown here; details stay private until each advisory is published.</p>
           <div className="os-grid">
-            {ADVISORIES.map((a) => (
-              <a className="os-card" key={a.id} href={a.url} target="_blank" rel="noopener noreferrer">
+            {PRIVATE_REPORTS.map((a) => (
+              <div className="os-card" key={a.id}>
                 <div className="os-card-top">
                   <span className="os-repo">{a.repo}</span>
                   <span className="os-badge os-open">{a.status}</span>
                 </div>
-                <div className="os-title">{a.title}</div>
-                <div className="os-meta">{a.id} &middot; {a.severity} &middot; {formatDate(a.date)}</div>
-              </a>
+                <div className="os-title">Private security advisory</div>
+                <div className="os-meta">{a.id} &middot; {formatDate(a.date)}</div>
+              </div>
             ))}
           </div>
         </section>
+        )}
+
+        {(section === 'all' || section === 'vrp') && (
+        <section className="os-group">
+          <h2>
+            Vulnerability Research (VRP)
+            <span className="os-group-count">{VRP_REPORTS.length} reports</span>
+          </h2>
+          <p className="os-note">Reports filed through vulnerability reward programs, bug bounty platforms and project security channels. Project and status only; report details stay with the program.</p>
+          <div className="os-grid">
+            {VRP_REPORTS.map((a, idx) => (
+              <div className="os-card" key={a.program + a.project + idx}>
+                <div className="os-card-top">
+                  <span className="os-repo">{a.project}</span>
+                  <span className="os-badge os-open">{a.status}</span>
+                </div>
+                <div className="os-title">{a.program}</div>
+                <div className="os-meta">{a.id} &middot; {formatDate(a.date)}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+        )}
+
+        {(section === 'all' || section === 'opensource') && (<>
 
         {groups.length === 0 ? (
           <p className="os-empty">Nothing matches these filters. Try clearing them.</p>
@@ -576,6 +823,7 @@ const Opensource = () => {
             </section>
           ))
         )}
+        </>)}
       </div>
     </main>
   )
