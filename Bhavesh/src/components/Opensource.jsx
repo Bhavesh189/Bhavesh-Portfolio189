@@ -67,7 +67,7 @@ const PRIVATE_REPORTS = [
   {
     "repo": "PyCalendar/icalendar",
     "id": "GHSA-3chh-px6q-rc64",
-    "status": "Triage",
+    "status": "Triage \u2014 High 7.5, patched in 7.0.4 listed, no CVE",
     "date": "2026-12-31"
   },
   {
