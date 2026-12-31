@@ -4,19 +4,19 @@ export const profile = {
   name: 'Bhavesh Sharma',
   initials: 'BS',
   roles: [
-    'MERN Stack Developer',
-    'Software Developer',
-    'Bug Bounty Expert',
-    'Distributed Systems',
-    'Competitive Programmer',
+    'Backend Engineer',
+    'Full-Stack Engineer',
+    'System Design',
+    'Open-Source Contributor',
+    'DSA',
   ],
   location: 'Jaipur, Rajasthan, India',
   email: 'bhaveshyt.infinity@gmail.com',
   phone: '+91 63764 11796',
   availability: 'Open to SDE & full-stack internships / roles',
-  heroLine: 'I build scalable, full-stack web experiences',
+  heroLine: 'Software Engineer | 240+ Open-Source Contributions | System Design & DSA',
   heroSub:
-    'Computer Science undergrad turning algorithms into interfaces — from React pixels to Node pipelines, with an eye on distributed systems and cybersecurity.',
+    'Backend and full-stack engineer with 240+ open-source contributions across 63 organizations, including Google. Strong in DSA, system design, and security research.',
 };
 
 export const socials = [
