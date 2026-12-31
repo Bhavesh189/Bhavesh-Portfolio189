@@ -11,6 +11,18 @@ const EXTRA = [{"repo": "ClickHouse/ClickHouse", "number": 148779, "title": "Val
 
 const PRIVATE_REPORTS = [
   {
+    "repo": "Jenkins Git plugin",
+    "id": "SECURITY-6891",
+    "status": "Private report",
+    "date": "2027-01-01"
+  },
+  {
+    "repo": "Jenkins Harbor plugin",
+    "id": "SECURITY-6890",
+    "status": "Private report",
+    "date": "2027-01-01"
+  },
+  {
     "repo": "google/clusterfuzz",
     "id": "GHSA-25pq-qh43-cvhv",
     "status": "Triage",
