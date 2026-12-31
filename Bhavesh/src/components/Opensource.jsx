@@ -177,6 +177,22 @@ const PRIVATE_REPORTS = [
 
 const VRP_REPORTS = [
   {
+    "program": "Google OSS VRP",
+    "id": "Report 601983873",
+    "url": "https://issuetracker.google.com/issues/601983873",
+    "project": "guice",
+    "status": "Submitted",
+    "date": "2026-12-31"
+  },
+  {
+    "program": "Google OSS VRP",
+    "id": "Report 601981466",
+    "url": "https://issuetracker.google.com/issues/601981466",
+    "project": "chrome-devtools-mcp",
+    "status": "Submitted",
+    "date": "2026-12-31"
+  },
+  {
     "program": "Sourceware Bugzilla",
     "id": "Bug 35262",
     "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=35262",
