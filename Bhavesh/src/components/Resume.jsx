@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FiDownload, FiExternalLink, FiFileText, FiCheckCircle } from 'react-icons/fi';
-import resumeUrl from '../assets/Bhavesh-Sharma-Resume-2026-12-31.pdf';
-import resumePreview from '../assets/resume-preview-2026-12-31.png';
+import resumeUrl from '../assets/Bhavesh-Sharma-Resume-2026-12-31-v2.pdf';
+import resumePreview from '../assets/resume-preview-2026-12-31-v2.png';
 import { semesterLabel, downloadResume } from '../lib/resume';
 import { useToast } from './Toast';
 import Reveal from './Reveal';

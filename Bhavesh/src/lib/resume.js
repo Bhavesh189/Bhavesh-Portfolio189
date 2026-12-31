@@ -39,8 +39,6 @@ export function semesterLabel(now = new Date()) {
 }
 
 export function resumeData(now = new Date()) {
-  const sem = semesterLabel(now);
-  const semShort = currentSemester(now) > 8 ? 'Graduating' : `Semester ${currentSemester(now)}`;
   return {
     name: 'Bhavesh Sharma',
     title: 'Software Engineer · Backend & Full-Stack · Open Source & Security Research',
@@ -49,11 +47,11 @@ export function resumeData(now = new Date()) {
     links:
       'thebhavesh.online | github.com/Bhavesh189 | linkedin.com/in/bhaveshsharmainfinity',
     summary:
-      `Computer Science undergraduate (${semShort}, CGPA 9.22/10, Bikaner Technical University); software engineer strong in DSA, system design, backend and full-stack engineering (React, Node.js/Express, MongoDB, Go). 240+ open-source contributions across 63 organizations, 19 merged PRs including Google, faac, libplist, Meshery and Kubernetes. Security researcher — 18 private GHSA advisories and VRP reports; Bugcrowd & HackerOne hunter. Creator of B0SS (Homingo Hack Days shortlist, rank 107/179). 522+ LeetCode solved.`,
+      `BTech in Computer Science Engineering undergraduate (CGPA 9.22/10, Bikaner Technical University); software engineer strong in DSA, system design, backend and full-stack engineering (React, Node.js/Express, MongoDB, Go). 240+ open-source contributions across 63 organizations, 19 merged PRs including Google, faac, libplist, Meshery and Kubernetes. Security researcher — 18 private GHSA advisories and VRP reports; Bugcrowd & HackerOne hunter. Creator of B0SS (Homingo Hack Days shortlist, rank 107/179). 522+ LeetCode solved.`,
     education: {
-      heading: 'B.Tech, Computer Science — Bikaner Technical University (BTU/LIET)',
-      period: 'Aug 2025 – Jun 2029',
-      line: `CGPA 9.22/10 · ${sem} · Coursework: DSA, OOP, DBMS, Operating Systems, Computer Networks`,
+      heading: 'BTech in Computer Science Engineering, Bikaner Technical University',
+      period: '2025 – June 2029',
+      line: 'CGPA 9.22/10',
     },
     experience: [
       {
@@ -85,6 +83,7 @@ export function resumeData(now = new Date()) {
     projects: [
       {
         name: 'B0SS — AI Bug Bounty Agent',
+        url: 'https://hackwithai.xyz',
         meta: '2026 · hackwithai.xyz · React, Node.js/Express, MongoDB, AI APIs',
         bullets: [
           'AI agent that plans hunts, runs recon, verifies findings and writes reports — scope-checked tool calls refuse out-of-scope targets before any request goes out.',
@@ -93,6 +92,7 @@ export function resumeData(now = new Date()) {
       },
       {
         name: 'Bhavesh Notes — College Notes Platform',
+        url: 'https://notes.thebhavesh.online',
         meta: '2026 · notes.thebhavesh.online · React, GitHub Pages, CI/CD',
         bullets: [
           'Unit-wise notes and previous-year papers for every subject and semester, used daily by classmates; access-code gate, Important Questions/Solutions cards, and a chatbot that answers from the notes.',
@@ -100,13 +100,15 @@ export function resumeData(now = new Date()) {
       },
       {
         name: 'DocAna AI — Document Assistant',
-        meta: '2025 · React, Google Gemini API, Jest',
+        url: 'https://bhavesh189.github.io/DocAna/',
+        meta: '2025 · bhavesh189.github.io/DocAna · React, Google Gemini API, pdf.js',
         bullets: [
-          'Upload clinical documents and get summaries plus grounded Q&A answered only from the document text; 32 Jest tests passing.',
+          'AI clinical document assistant: upload lab reports, prescriptions and discharge summaries (PDFs read in-browser with pdf.js) for plain-language summaries, key points and Q&A grounded only in the document text.',
         ],
       },
       {
         name: 'StudyTop — E-Learning Platform',
+        url: 'https://study-top.vercel.app',
         meta: '2025 · study-top.vercel.app · React, Node.js/Express, MongoDB',
         bullets: [
           'Netflix-style learning platform: continue-watching, streaks, live search, certificate verifier; 98% Lighthouse.',
@@ -118,21 +120,22 @@ export function resumeData(now = new Date()) {
       'Security Research — 18 private GHSA advisories plus VRP reports (Google OSS VRP, Bugcrowd, vendor security teams); active Bugcrowd & HackerOne hunter.',
       'Homingo Hack Days 01 (2026) — B0SS shortlisted top 179 of 6000+ participants, rank 107/179; Certificate of Merit.',
       'Industry Solve Hackathon 2026 — IIIT Delhi; Certificate of Participation.',
-      '522+ LeetCode problems solved, with a public daily training journal at daily.thebhavesh.online.',
+      '522+ LeetCode problems solved.',
     ],
     skills: [
-      ['Languages', 'C, C++, JavaScript (ES6+), Go, Python, SQL'],
+      ['Languages', 'C, C++, JavaScript, Go, Python, Java'],
+      ['Frontend', 'React, Vite, HTML, CSS, responsive UI/UX'],
       [
-        'Frontend / Backend',
-        'React.js, Vite, HTML5, CSS3, responsive UI/UX · Node.js, Express.js, Go, REST APIs, JWT, MongoDB, PostgreSQL, Redis',
+        'Backend',
+        'Node.js, Express.js, Go, REST API, JWT, MongoDB, PostgreSQL, Redis',
       ],
       [
         'DevOps & Tools',
-        'Git, GitHub Actions CI/CD, Docker, Caddy, Linux, Vercel, Render, Postman',
+        'Git, GitHub, CI/CD, Docker, Linux, Vercel, Render, Postman',
       ],
       [
         'Security & AI',
-        'Bug bounty methodology, vulnerability research, Gemini/Muse APIs, AI agents',
+        'Bug bounty methodology, vulnerability research, Gemini API, AI agents',
       ],
     ],
     certifications:
@@ -191,8 +194,13 @@ export function buildResumePdf(JsPdf, now = new Date()) {
     wrap(str, 9.1, 'normal', INK, M + 13, CW - 13, 1.26);
     y += 1;
   };
-  const entryHead = (left, right) => {
+  const entryHead = (left, right, url) => {
     text(left, M, 10.2, 'bold');
+    if (url) {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.2);
+      doc.link(M, y - 10.2, doc.getTextWidth(left), 13, { url });
+    }
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
     doc.setTextColor(...MUTED);
@@ -230,7 +238,7 @@ export function buildResumePdf(JsPdf, now = new Date()) {
 
   section('Projects');
   d.projects.forEach((p) => {
-    entryHead(p.name, p.meta.split(' · ')[0]);
+    entryHead(p.name, p.meta.split(' · ')[0], p.url);
     wrap(p.meta.split(' · ').slice(1).join(' · '), 8.8, 'italic', MUTED);
     y += 1;
     p.bullets.forEach(bullet);
@@ -246,7 +254,7 @@ export function buildResumePdf(JsPdf, now = new Date()) {
     doc.setFontSize(9.3);
     const kw = doc.getTextWidth(`${k}: `);
     text(`${k}:`, M, 9.3, 'bold');
-    wrap(v, 9.3, 'normal', INK, M + kw, CW - kw, 1.3);
+    wrap(v, 9.3, 'normal', INK, M + kw + 2, CW - kw - 2, 1.3);
     y += 1.5;
   });
 
@@ -256,7 +264,7 @@ export function buildResumePdf(JsPdf, now = new Date()) {
   doc.setProperties({
     title: 'Bhavesh Sharma — Resume',
     author: 'Bhavesh Sharma',
-    subject: `Software Engineer · ${semesterLabel(now)} · CGPA 9.22`,
+    subject: 'Software Engineer · CGPA 9.22',
     keywords: 'Bhavesh Sharma, resume, software engineer, backend, full-stack, DSA, system design, open source, security research, Google, Meshery',
   });
   return doc;
