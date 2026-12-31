@@ -11,6 +11,12 @@ const EXTRA = [{"repo": "google/clusterfuzz", "number": 5766, "title": "crash_an
 
 const PRIVATE_REPORTS = [
   {
+    "repo": "npm/cli",
+    "id": "GHSA-7wx7-q4vh-v7xx",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
     "repo": "google/clusterfuzz",
     "id": "GHSA-vm8c-5g64-2p4q",
     "status": "Triage",
