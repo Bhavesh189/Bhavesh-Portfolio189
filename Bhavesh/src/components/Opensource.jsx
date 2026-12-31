@@ -11,6 +11,12 @@ const EXTRA = [{"repo": "google/adk-python", "number": 9111, "title": "fix(workf
 
 const PRIVATE_REPORTS = [
   {
+    "repo": "openmrs/openmrs-core",
+    "id": "GHSA-wgp3-gg5q-6393",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
     "repo": "libunwind/libunwind",
     "id": "GHSA-f3j5-8f9w-v3cx",
     "status": "Triage",
@@ -19,12 +25,6 @@ const PRIVATE_REPORTS = [
   {
     "repo": "PyCalendar/icalendar",
     "id": "GHSA-3chh-px6q-rc64",
-    "status": "Triage",
-    "date": "2026-12-31"
-  },
-  {
-    "repo": "openmrs/openmrs-core",
-    "id": "GHSA-wgp3-gg5q-6393",
     "status": "Triage",
     "date": "2026-12-31"
   },
