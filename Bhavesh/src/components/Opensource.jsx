@@ -153,6 +153,14 @@ const PRIVATE_REPORTS = [
 
 const VRP_REPORTS = [
   {
+    "program": "Sourceware Bugzilla",
+    "id": "Bug 35262",
+    "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=35262",
+    "project": "elfutils",
+    "status": "Reported \u00b7 UNCONFIRMED",
+    "date": "2026-12-31"
+  },
+  {
     "program": "Google OSS VRP",
     "id": "Report 601736526",
     "url": "https://bughunters.google.com/issues/601736526",
