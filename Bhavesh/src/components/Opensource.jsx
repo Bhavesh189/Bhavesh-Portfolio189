@@ -41,8 +41,23 @@ const ADVISORIES = [
 const OWN_OWNERS = ['Bhavesh189', 'Obfinityy']
 const EXCLUDED_REPOS = ['zulip/zulip']
 
+// Some maintainers merge a pull request by applying its commits to their
+// own branch and then closing the PR, so GitHub reports it as "closed"
+// with no merged_at even though the patch landed (authorship preserved).
+// List those here as "owner/repo#number" so they show as Merged — in the
+// badge, the summary counts and the status filter alike.
+const MANUALLY_MERGED = new Set([
+  'libimobiledevice/libplist#379', // merged as 2626878 by nikias
+])
+
+function isMerged(item) {
+  return Boolean(
+    item.is_pr && (item.merged || MANUALLY_MERGED.has(`${item.repo}#${item.number}`))
+  )
+}
+
 function statusOf(item) {
-  if (item.is_pr && item.merged) return 'merged'
+  if (isMerged(item)) return 'merged'
   return item.state
 }
 
@@ -353,7 +368,7 @@ const Opensource = () => {
     return {
       today: visible.filter((i) => daysAgo(i.created_at) <= 0).length,
       prs: prs.length,
-      merged: prs.filter((i) => i.merged).length,
+      merged: prs.filter((i) => statusOf(i) === 'merged').length,
       open: visible.filter((i) => statusOf(i) === 'open').length,
       issues: visible.filter((i) => !i.is_pr).length,
       orgs: new Set(visible.map(orgOf)).size,
