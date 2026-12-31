@@ -35,9 +35,9 @@ export const stats = [
 
 export const about = {
   paragraphs: [
-    'I am a Computer Science undergraduate at Bikaner Technical University with a current CGPA of 9.22, active as a premium MERN Stack Developer, Software Developer, and Bug Bounty Expert.',
-    'My comfort zone spans the full stack — crafting responsive React interfaces on the front, engineering clean Node.js and Express REST APIs on the back, and modelling data in MongoDB. Alongside product work, I sharpen fundamentals daily through 522+ solved problems on LeetCode.',
-    'As a bug bounty expert, I apply a defensive security mindset to software design. Right now I am drawn to distributed systems and performance — the parts of engineering where an idea has to hold up under real load. I am looking for software / full-stack roles where I can keep learning at the edge.',
+    'I am a Computer Science undergraduate at Bikaner Technical University (CGPA 9.22) and a software engineer who builds backend and full-stack systems, contributes to open source, and hunts security bugs.',
+    'My strengths are data structures & algorithms, system design, backend engineering and full-stack development. I have 240+ open-source contributions across 63 organizations — including Google — with 19 merged pull requests, alongside 522+ solved problems on LeetCode.',
+    'Security research is the other half of my work: private advisories, vulnerability reports and bug bounty hunting have taught me how real systems break — and how to design them so they do not. I am looking for software engineering roles where DSA, system design and secure backend engineering matter.',
   ],
 };
 
@@ -137,7 +137,7 @@ export const projects = [
   {
     id: 'StudyTop',
     name: 'StudyTop',
-    blurb: 'A full-stack MERN e-learning platform with REST APIs and progress-tracking modules.',
+    blurb: 'A full-stack e-learning platform with REST APIs and progress-tracking modules.',
     detail:
       'Achieved a 98% Lighthouse performance score and lifted student engagement by 25% through fast, cross-device delivery.',
     problem:

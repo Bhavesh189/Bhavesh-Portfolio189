@@ -58,6 +58,7 @@
   width: 360px;
   height: 480px;
   max-height: calc(100vh - 120px);
+  max-height: calc(100dvh - 120px);
   background: rgba(9, 9, 11, 0.95);
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -289,17 +290,48 @@
 }
 
 
+.ai-suggestions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 14px 0;
+  background: rgba(10, 10, 12, 0.98);
+}
+
+.ai-suggestion-chip {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.ai-suggestion-chip:hover {
+  border-color: var(--violet);
+  color: #fff;
+}
+
 @media (max-width: 480px) {
   .ai-chat-window {
     right: 12px;
     left: 12px;
     width: auto;
-    bottom: 92px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 96px);
   }
 }
 
+/* Mobile: keep the AI launcher reachable, just smaller. */
 @media (max-width: 860px) {
+  .ai-launcher {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
   .ai-launch-btn {
-    display: none !important;
+    width: 50px;
+    height: 50px;
   }
 }

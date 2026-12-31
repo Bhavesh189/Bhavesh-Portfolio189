@@ -101,7 +101,7 @@ VERSION:3.0
 N:Sharma;Bhavesh;;;
 FN:Bhavesh Sharma
 ORG:Bikaner Technical University
-TITLE:MERN Stack & Software Developer
+TITLE:Software Engineer | Open Source & Security Research
 TEL;TYPE=CELL:+916376411796
 EMAIL;TYPE=PREF,INTERNET:bhaveshyt.infinity@gmail.com
 URL:https://bhavesh-portfolio189.vercel.app/
@@ -121,7 +121,7 @@ END:VCARD`;
   const handleCopyTemplate = async () => {
     const templateText = `Hi Team,
 
-I just scheduled a discussion with Bhavesh Sharma. He's a Computer Science student (CGPA 9.22) specializing in the MERN stack with 419+ LeetCode DSA solves.
+I just scheduled a discussion with Bhavesh Sharma. He's a Computer Science student (CGPA 9.22) specializing in DSA, system design, backend engineering and open source (240+ contributions, 19 merged PRs), with 522+ LeetCode DSA solves.
 
 Here is a link to his credentials:
 • Portfolio: https://bhavesh-portfolio189.vercel.app/
@@ -281,10 +281,10 @@ He seems like a highly qualified candidate for our software engineering / full-s
                     <p className="ds-note">Here are the core areas Bhavesh is ready to discuss and demonstrate:</p>
                     <ul className="ds-list">
                       <li>
-                        <strong>Full-Stack Development (MERN):</strong> Building interactive user interfaces in React.js and highly optimized REST APIs under Node.js & Express.
+                        <strong>Backend & Full-Stack Engineering:</strong> Building scalable REST APIs and backend systems with Node.js, Express and Go, plus React interfaces.
                       </li>
                       <li>
-                        <strong>Data Structures & Algorithms:</strong> Solid computer science fundamentals with 419+ solved challenges on LeetCode.
+                        <strong>Data Structures & Algorithms:</strong> Solid computer science fundamentals with 522+ solved challenges on LeetCode, plus system design and open-source contributions across 63 organizations.
                       </li>
                       <li>
                         <strong>Software Engineering & DevOps:</strong> Practical experience with containerization (Docker, Kubernetes) and structured Git workflows.
@@ -342,7 +342,7 @@ He seems like a highly qualified candidate for our software engineering / full-s
                           </button>
                         </div>
                         <pre style={{ margin: 0, fontSize: '0.8rem', whiteSpace: 'pre-wrap', fontFamily: 'inherit', color: 'var(--muted)', lineHeight: '1.4' }}>
-                          {`Hi Team,\n\nI just scheduled a discussion with Bhavesh Sharma. He's a Computer Science student (CGPA 9.22) specializing in the MERN stack with 419+ LeetCode DSA solves.\n\nHere is a link to his credentials:\n• Portfolio: https://bhavesh-portfolio189.vercel.app/\n• Email: bhaveshyt.infinity@gmail.com\n\nHe seems like a highly qualified candidate for our software engineering / full-stack opening.`}
+                          {`Hi Team,\n\nI just scheduled a discussion with Bhavesh Sharma. He's a Computer Science student (CGPA 9.22) specializing in DSA, system design, backend engineering and open source (240+ contributions, 19 merged PRs), with 522+ LeetCode DSA solves.\n\nHere is a link to his credentials:\n• Portfolio: https://bhavesh-portfolio189.vercel.app/\n• Email: bhaveshyt.infinity@gmail.com\n\nHe seems like a highly qualified candidate for our software engineering / full-stack opening.`}
                         </pre>
                       </motion.div>
                     )}

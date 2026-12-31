@@ -91,7 +91,7 @@ const PARAGRAPHS = {
     "speed and accuracy are key to master typing tests"
   ],
   medium: [
-    "Full-stack MERN engineering combines React user interfaces with Node and Express backends, backed by MongoDB storage schemas.",
+    "Backend engineering combines clean APIs and databases with system design, so products stay fast and reliable under real load.",
     "Web applications should prioritize rich aesthetics, custom layouts, and responsive grids to deliver high-quality digital experiences.",
     "Security penetration testing utilizes defensive scripting to identify vulnerabilities and secure clinical document assets.",
     "Vite bundlers leverage ES modules for rapid hot-reload performance during complex application development cycles."
@@ -111,8 +111,17 @@ const PARAGRAPHS = {
   ]
 };
 
-export default function ArcadeGame({ autoOpen = false }) {
-  const [isOpen, setIsOpen] = useState(autoOpen);
+export default function ArcadeGame({ autoOpen = false, open, onClose }) {
+  const controlled = open !== undefined;
+  const [internalOpen, setInternalOpen] = useState(autoOpen);
+  const isOpen = controlled ? open : internalOpen;
+  const setIsOpen = (next) => {
+    if (controlled) {
+      if (!next && onClose) onClose();
+    } else {
+      setInternalOpen(next);
+    }
+  };
   const [activeGame, setActiveGame] = useState('menu'); // 'menu', 'breaker', 'typer'
 
   // ==========================================
@@ -156,26 +165,43 @@ export default function ArcadeGame({ autoOpen = false }) {
   }, []);
 
   useEffect(() => {
-    if (autoOpen) {
-      setIsOpen(true);
+    if (!controlled && autoOpen) {
+      setInternalOpen(true);
     }
-  }, [autoOpen]);
+  }, [autoOpen, controlled]);
 
   useEffect(() => {
+    if (controlled) return undefined;
     const handleOpen = () => {
-      setIsOpen(true);
+      setInternalOpen(true);
       exitToMenu();
     };
     window.addEventListener('open-bhavesh-arcade', handleOpen);
     return () => window.removeEventListener('open-bhavesh-arcade', handleOpen);
-  }, []);
+  }, [controlled]);
+
+  // While the arcade is open: lock page scroll and allow Escape to close.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') closeArcade();
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleEscape);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
 
   // Handle Breaker canvas resizing & mouse movement
   const game = useRef({
     ball: { x: 200, y: 300, dx: 3, dy: -3, radius: 7 },
     paddle: { x: 155, y: 375, width: 90, height: 10 },
     bricks: [],
-    mouseRelX: 0,
+    mouseRelX: 200,
   });
 
   const initBreakerGame = () => {
@@ -200,6 +226,7 @@ export default function ArcadeGame({ autoOpen = false }) {
     game.current.bricks = list;
     game.current.ball = { x: 200, y: 320, dx: 3.5 * (Math.random() > 0.5 ? 1 : -1), dy: -3.5, radius: 7 };
     game.current.paddle = { x: 155, y: 365, width: 90, height: 10 };
+    game.current.mouseRelX = 200;
     setScore(0);
     setLives(3);
   };
@@ -549,7 +576,9 @@ export default function ArcadeGame({ autoOpen = false }) {
 
   return (
     <>
-      {/* Floating launcher */}
+      {/* Floating launcher (the page-level FloatingTools button is used
+          instead when this component is controlled) */}
+      {!controlled && (
       <div className="arcade-launcher">
         <button
           className="arcade-launch-btn"
@@ -564,6 +593,7 @@ export default function ArcadeGame({ autoOpen = false }) {
           <span className="arcade-badge">ARCADE</span>
         </button>
       </div>
+      )}
 
       <AnimatePresence>
         {isOpen && (
@@ -632,7 +662,7 @@ export default function ArcadeGame({ autoOpen = false }) {
                     </div>
                     <div className="info-instructions">
                       <h4>️ BUG BREAKER</h4>
-                      <p>Slide mouse left/right to position paddle. Squash all the red bugs before you run out of lives!</p>
+                      <p>Slide mouse or drag your finger left/right to position the paddle. Squash all the red bugs before you run out of lives!</p>
                     </div>
                   </div>
 
@@ -642,12 +672,13 @@ export default function ArcadeGame({ autoOpen = false }) {
                       width={400}
                       height={400}
                       onPointerMove={handlePointerMove}
+                      onPointerDown={handlePointerMove}
                     />
 
                     {gameState === 'idle' && (
                       <div className="canvas-overlay">
                         <h2>RESOLVE ALL BUGS</h2>
-                        <p>Move mouse to slide paddle</p>
+                        <p>Move mouse or drag to slide the paddle</p>
                         <button className="btn" onClick={startBreakerGame}>
                           Start Session <FiPlay style={{ marginLeft: 6 }} />
                         </button>

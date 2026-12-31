@@ -16,9 +16,9 @@ console.log(
  |___|_| |_|_| |_|_| |_|_|\\__|\\__, | |____/|_| |_|\\__,_|_|  |_| |_| |_|\\__,_|
                               |___/                                          
 =========================================================================
-‍ Bhavesh Sharma | MERN Stack Developer & Bug Bounty Expert
+‍ Bhavesh Sharma | Software Engineer · Open Source · Security Research
  Live: thebhavesh.online
- BTU Undergrad (CGPA 9.22) | Solved 419+ LeetCode DSA Problems
+ BTU Undergrad (CGPA 9.22) | 240+ Open-Source Contributions | 522+ LeetCode DSA Problems
 =========================================================================
 ️ KEYBOARD SHORTCUTS NAVIGATION:
 [A] -> About      [S] -> Skills      [J] -> Journey
