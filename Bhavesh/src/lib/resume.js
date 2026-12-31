@@ -101,7 +101,7 @@ export function resumeData(now = new Date()) {
       {
         name: 'DocAna AI — Document Assistant',
         url: 'https://bhavesh189.github.io/DocAna/',
-        meta: '2025 · bhavesh189.github.io/DocAna · React, Google Gemini API, pdf.js',
+        meta: '2025 · bhavesh189.github.io/DocAna · JavaScript, Google Gemini API, pdf.js, Jest',
         bullets: [
           'AI clinical document assistant: upload lab reports, prescriptions and discharge summaries (PDFs read in-browser with pdf.js) for plain-language summaries, key points and Q&A grounded only in the document text.',
         ],
@@ -127,7 +127,7 @@ export function resumeData(now = new Date()) {
       ['Frontend', 'React, Vite, HTML, CSS, responsive UI/UX'],
       [
         'Backend',
-        'Node.js, Express.js, Go, REST API, JWT, MongoDB, PostgreSQL, Redis',
+        'Node.js, Express.js, Java, Spring Boot, Go, REST API, JWT, MongoDB, PostgreSQL, Redis',
       ],
       [
         'DevOps & Tools',

@@ -44,7 +44,7 @@ export const about = {
 export const skills = [
   { group: 'Languages', items: ['C', 'C++', 'JavaScript', 'Go', 'Python', 'Java'] },
   { group: 'Frontend', items: ['React', 'Vite', 'HTML', 'CSS', 'Responsive UI/UX'] },
-  { group: 'Backend', items: ['Node.js', 'Express.js', 'Go', 'REST API', 'JWT', 'MongoDB', 'PostgreSQL', 'Redis'] },
+  { group: 'Backend', items: ['Node.js', 'Express.js', 'Java', 'Spring Boot', 'Go', 'REST API', 'JWT', 'MongoDB', 'PostgreSQL', 'Redis'] },
   { group: 'DevOps & Tools', items: ['Git', 'GitHub', 'CI/CD', 'Docker', 'Linux', 'Vercel', 'Render', 'Postman'] },
   { group: 'Security & AI', items: ['Bug Bounty Methodology', 'Vulnerability Research', 'Gemini API', 'AI Agents'] },
   { group: 'Core CS', items: ['Data Structures & Algorithms', 'System Design', 'OOP', 'DBMS', 'Operating Systems'] },
@@ -53,7 +53,7 @@ export const skills = [
 
 export const techMarquee = [
   'React', 'Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Redis', 'JavaScript',
-  'Java', 'Go', 'Python', 'C++', 'Docker', 'CI/CD', 'DSA', 'System Design',
+  'Java', 'Spring Boot', 'Go', 'Python', 'C++', 'Docker', 'CI/CD', 'DSA', 'System Design',
   'Open Source', 'Security Research',
 ];
 
@@ -210,48 +210,50 @@ export const projects = [
   {
     id: 'DocAna',
     name: 'DocAna AI',
-    blurb: 'An AI healthcare document assistant that reads clinical documents for you.',
+    blurb: 'AI clinical document assistant that explains lab reports and prescriptions in plain language.',
     detail:
-      'Integrated the Google Gemini API to parse clinical documents and cut manual review time by 60%; hardened with Jest tests to 85% coverage.',
+      'Upload a lab report, prescription or discharge summary and get a plain-language summary, key points and answers grounded only in that document — powered by Google Gemini through a separate backend, so the API key never reaches the browser.',
     problem:
-      'Reading clinical documents by hand is slow — finding the key facts in a long report takes far longer than acting on them.',
-    why: 'I wanted a document assistant that reads first and answers only from what is actually in the document — no guessing, no made-up answers.',
+      'Clinical documents are written for clinicians, not patients — the values, terms and follow-ups that matter are buried in language most people cannot act on.',
+    why: 'I wanted an assistant that reads the document first and answers only from what is actually in it — explaining what a value means, what to watch, and what to ask the doctor next, without guessing.',
     features: [
-      'Upload documents and keep them in a library',
-      'Summary and key points for every document',
-      'Ask questions — answers grounded in the document text',
-      'Multiple chat sessions per document',
-      'Export summaries and answers',
-      'Settings to control how it behaves',
+      'Upload lab reports, prescriptions and discharge summaries — PDFs read in-browser with pdf.js',
+      'One-tap plain-language summary and key points for every document',
+      'Q&A grounded in the document — it says so when the answer is not in the text',
+      'Multiple saved chat sessions and a document library, stored on-device',
+      'Export chats and summaries; answers in English or simple Hindi',
+      'Graceful failure — clear plain-English errors if the backend is unreachable',
     ],
     built:
-      'React frontend, Google Gemini API for parsing and grounded Q&A, PDF reading in the browser, Jest test suite (32 tests passing).',
-    tags: ['React', 'REST APIs', 'Gemini API', 'Jest'],
+      'Dependency-free HTML/CSS/JavaScript frontend (no framework, no build step) with pdf.js for in-browser PDF reading and localStorage persistence; a separate Vercel backend calls the Google Gemini API so the key stays server-side. Markdown replies are HTML-escaped before rendering, and the core logic is covered by 32 Jest tests.',
+    tags: ['JavaScript', 'Gemini API', 'pdf.js', 'REST APIs', 'Jest'],
     live: 'https://bhavesh189.github.io/DocAna/',
+    github: 'https://github.com/Bhavesh189/DocAna',
     year: '2025',
     accent: 'cyan',
   },
   {
     id: 'TaskWave',
     name: 'TaskWave',
-    blurb: 'A modern, interactive layout for progress and task management.',
+    blurb: 'A social task board where work is public — post a task, show its progress, let people follow the journey.',
     detail:
-      'Sleek list organization to optimize workflows, trace milestones, and manage task items inside local state.',
+      'Every task carries a live status and progress bar, and each update is appended to a visible journey timeline — so progress, momentum and stuck work are seen, not hidden in a private checklist.',
     problem:
-      'Task apps are solo and silent — you tick boxes alone, and nobody sees progress, momentum or what is stuck.',
-    why: 'I rebuilt TaskWave as a social task app — tasks you post, statuses people can follow, and progress that is visible instead of hidden in a private list.',
+      'Most task apps are private checklists — you tick boxes alone, and nobody sees how far the work has come or where it is stuck.',
+    why: 'I built TaskWave around visible work: posting a task in public creates gentle accountability, and the journey itself becomes the record of the work.',
     features: [
-      'Post tasks and follow people',
-      'Live statuses with progress bar and overdue flags',
-      'Per-task journey timeline',
-      'Status board with filters',
-      'Follow and unfollow',
-      'Everything saved in local storage',
+      'Post tasks with category, due date and starting status',
+      'Live status stamps — Planned, Started, In progress, Stuck, Done — with progress bars',
+      'Progress updates appended to a per-task journey timeline',
+      'Follow tasks, comment, and filter the feed to what you follow',
+      'Status board, search, sort and category filters',
+      'Due-date intelligence — Due today / tomorrow / Overdue tags',
     ],
     built:
-      'React + Vite frontend, localStorage persistence, rebuilt as a social task app from the earlier layout version.',
-    tags: ['HTML5', 'CSS3', 'JavaScript'],
-    live: '/projects/TaskWave/index.html',
+      'Dependency-free HTML, CSS and JavaScript — no framework, no build step, no server. State lives in a single script (load, normalise, render, act) persisted to localStorage, with defensive normalisation so older or incomplete records can never blank the board. Editorial paper-and-ink design, fully responsive.',
+    tags: ['JavaScript', 'HTML5', 'CSS3', 'localStorage', 'UI/UX'],
+    live: 'https://bhavesh189.github.io/TaskWave/',
+    github: 'https://github.com/Bhavesh189/TaskWave',
     year: '2026',
     accent: 'pink',
   },

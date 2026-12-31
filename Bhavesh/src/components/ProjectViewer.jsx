@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FiArrowLeft, FiExternalLink, FiCheck } from 'react-icons/fi';
+import { FiArrowLeft, FiExternalLink, FiCheck, FiGithub } from 'react-icons/fi';
 import { projects } from '../data/content';
 import { navigate } from '../hooks/useRouting';
 import './ProjectViewer.css';
@@ -104,6 +104,18 @@ export default function ProjectViewer({ projectId }) {
               <span>Visit live site</span>
               <FiExternalLink />
             </a>
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pv-live-btn"
+                data-cursor
+              >
+                <FiGithub />
+                <span>View on GitHub</span>
+              </a>
+            )}
           </div>
         </section>
 
