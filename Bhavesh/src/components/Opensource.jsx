@@ -11,6 +11,12 @@ const EXTRA = [{"repo": "google/capsem", "number": 503, "title": "A sandbox can 
 
 const PRIVATE_REPORTS = [
   {
+    "repo": "google/guice",
+    "id": "GHSA-cpp4-88wx-63cr",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
     "repo": "ChromeDevTools/chrome-devtools-mcp",
     "id": "GHSA-q645-m63v-v9c5",
     "status": "Triage",
