@@ -11,6 +11,12 @@ const EXTRA = [{"repo": "CrowCpp/Crow", "number": 1349, "title": "Fix top-level 
 
 const PRIVATE_REPORTS = [
   {
+    "repo": "tensorflow/models",
+    "id": "GHSA-6c5x-xxfv-rprc",
+    "status": "Triage",
+    "date": "2027-01-01"
+  },
+  {
     "repo": "google/clusterfuzz",
     "id": "GHSA-25pq-qh43-cvhv",
     "status": "Triage",
