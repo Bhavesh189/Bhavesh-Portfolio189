@@ -47,37 +47,37 @@ const PRIVATE_REPORTS = [
     "date": "2026-12-31"
   },
   {
-    "repo": "libde265",
+    "repo": "strukturag/libde265",
     "id": "GHSA-g7h6-grcf-446h",
     "status": "Triage",
     "date": "2026-12-31"
   },
   {
-    "repo": "libde265",
+    "repo": "strukturag/libde265",
     "id": "GHSA-gc4v-m5w2-49c9",
     "status": "Triage",
     "date": "2026-12-31"
   },
   {
-    "repo": "libde265",
+    "repo": "strukturag/libde265",
     "id": "GHSA-h22f-fjmh-f383",
     "status": "Triage",
     "date": "2026-12-31"
   },
   {
-    "repo": "mpv",
+    "repo": "mpv-player/mpv",
     "id": "GHSA-vwrx-j549-g5h5",
     "status": "Triage",
     "date": "2026-12-31"
   },
   {
-    "repo": "cpuinfo",
+    "repo": "pytorch/cpuinfo",
     "id": "GHSA-5fx6-m96j-q682",
     "status": "Triage",
     "date": "2026-12-31"
   },
   {
-    "repo": "cpuinfo",
+    "repo": "pytorch/cpuinfo",
     "id": "GHSA-2334-f2h6-45cf",
     "status": "Triage",
     "date": "2026-12-31"
@@ -89,13 +89,13 @@ const PRIVATE_REPORTS = [
     "date": "2026-12-31"
   },
   {
-    "repo": "kubeflow",
+    "repo": "kubeflow/spark-operator",
     "id": "GHSA-j6hp-3478-rxpg",
     "status": "Triage",
     "date": "2026-12-31"
   },
   {
-    "repo": "kubeflow",
+    "repo": "kubeflow/spark-operator",
     "id": "GHSA-xmg4-jr6g-2g5c",
     "status": "Triage",
     "date": "2026-12-31"
@@ -124,6 +124,7 @@ const VRP_REPORTS = [
   {
     "program": "Google OSS VRP",
     "id": "Report 601736526",
+    "url": "https://bughunters.google.com/issues/601736526",
     "project": "gemini-cli",
     "status": "New",
     "date": "2026-12-30"
@@ -131,6 +132,7 @@ const VRP_REPORTS = [
   {
     "program": "Google OSS VRP",
     "id": "Report 601525151",
+    "url": "https://bughunters.google.com/issues/601525151",
     "project": "gemini-cli",
     "status": "New",
     "date": "2026-12-30"
@@ -145,6 +147,7 @@ const VRP_REPORTS = [
   {
     "program": "Google OSS VRP",
     "id": "Report 601428359",
+    "url": "https://bughunters.google.com/issues/601428359",
     "project": "Scion",
     "status": "Won't Fix",
     "date": "2026-12-29"
@@ -173,6 +176,7 @@ const VRP_REPORTS = [
   {
     "program": "Sourceware Bugzilla",
     "id": "Bug 35257",
+    "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=35257",
     "project": "binutils",
     "status": "Reported",
     "date": "2026-12-31"
@@ -180,6 +184,7 @@ const VRP_REPORTS = [
   {
     "program": "Eclipse GitLab",
     "id": "Work item 2069",
+    "url": "https://gitlab.eclipse.org/security/vulnerability-reports/-/work_items/2069",
     "project": "jakarta-mail",
     "status": "Reported",
     "date": "2026-12-31"
@@ -187,6 +192,7 @@ const VRP_REPORTS = [
   {
     "program": "Mozilla Bugzilla",
     "id": "Bug 2112389",
+    "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2112389",
     "project": "NSS",
     "status": "Duplicate",
     "date": "2026-12-30"
@@ -769,14 +775,15 @@ const Opensource = () => {
           <p className="os-note">Private security advisories I have reported. Only the project and status are shown here; details stay private until each advisory is published.</p>
           <div className="os-grid">
             {PRIVATE_REPORTS.map((a) => (
-              <div className="os-card" key={a.id}>
+              <a className="os-card os-card-link" key={a.id} href={`https://github.com/${a.repo}/security/advisories/${a.id}`} target="_blank" rel="noreferrer">
                 <div className="os-card-top">
                   <span className="os-repo">{a.repo}</span>
                   <span className="os-badge os-open">{a.status}</span>
                 </div>
                 <div className="os-title">Private security advisory</div>
                 <div className="os-meta">{a.id} &middot; {formatDate(a.date)}</div>
-              </div>
+                <div className="os-open-link">Open report &#8599;</div>
+              </a>
             ))}
           </div>
         </section>
@@ -790,16 +797,22 @@ const Opensource = () => {
           </h2>
           <p className="os-note">Reports filed through vulnerability reward programs, bug bounty platforms and project security channels. Project and status only; report details stay with the program.</p>
           <div className="os-grid">
-            {VRP_REPORTS.map((a, idx) => (
-              <div className="os-card" key={a.program + a.project + idx}>
+            {VRP_REPORTS.map((a, idx) => {
+              const inner = (<>
                 <div className="os-card-top">
                   <span className="os-repo">{a.project}</span>
                   <span className="os-badge os-open">{a.status}</span>
                 </div>
                 <div className="os-title">{a.program}</div>
                 <div className="os-meta">{a.id} &middot; {formatDate(a.date)}</div>
-              </div>
-            ))}
+                {a.url && <div className="os-open-link">Open report &#8599;</div>}
+              </>)
+              return a.url ? (
+                <a className="os-card os-card-link" key={a.program + a.project + idx} href={a.url} target="_blank" rel="noreferrer">{inner}</a>
+              ) : (
+                <div className="os-card" key={a.program + a.project + idx}>{inner}</div>
+              )
+            })}
           </div>
         </section>
         )}
