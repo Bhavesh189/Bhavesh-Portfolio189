@@ -178,6 +178,13 @@ const PRIVATE_REPORTS = [
 const VRP_REPORTS = [
   {
     "program": "Jenkins Security",
+    "id": "SECURITY-6894",
+    "project": "Jenkins Build With Parameters plugin",
+    "status": "Tracking",
+    "date": "2027-01-01"
+  },
+  {
+    "program": "Jenkins Security",
     "id": "SECURITY-6891",
     "project": "Jenkins Git plugin",
     "status": "Tracking",
