@@ -23,6 +23,12 @@ const PRIVATE_REPORTS = [
     "date": "2026-12-31"
   },
   {
+    "repo": "openmrs/openmrs-core",
+    "id": "GHSA-wgp3-gg5q-6393",
+    "status": "Triage",
+    "date": "2026-12-31"
+  },
+  {
     "repo": "cloud-custodian/cloud-custodian",
     "id": "GHSA-x972-2mfw-gfwq",
     "status": "Triage",
