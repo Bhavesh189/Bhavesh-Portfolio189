@@ -19,13 +19,13 @@ const TOPICS = [
   {
     id: 'opensource',
     keys: ['open source', 'opensource', 'contribution', 'contributions', 'merged', 'pull request', 'github', 'google', 'ओपन सोर्स', 'कंट्रीब्यूशन', 'मर्ज', 'गिटहब'],
-    en: "Bhavesh has 240+ open-source contributions across 63 organizations, with 19 merged pull requests — including Google (aetherux and three-live), faac, libplist, Meshery and kubernetes/website.\nFull live list: thebhavesh.online/opensource",
-    hi: "भवेश के 63 organizations में 240+ open-source contributions हैं और 19 pull requests merge हो चुके हैं — Google (aetherux, three-live), faac, libplist, Meshery और kubernetes/website समेत।\nपूरी live list: thebhavesh.online/opensource",
-    hinglish: "Bhavesh ke 63 organizations mein 240+ open-source contributions hain aur 19 pull requests merge ho chuke hain — Google (aetherux, three-live), faac, libplist, Meshery aur kubernetes/website samet.\nPoori live list: thebhavesh.online/opensource",
+    en: "Bhavesh has 240+ open-source contributions across 63 organizations, with 19 merged pull requests — including Google (aetherux and three-live), faac, libplist, Meshery and kubernetes/website.\nFull live list: thebhavesh.online/merged",
+    hi: "भवेश के 63 organizations में 240+ open-source contributions हैं और 19 pull requests merge हो चुके हैं — Google (aetherux, three-live), faac, libplist, Meshery और kubernetes/website समेत।\nपूरी live list: thebhavesh.online/merged",
+    hinglish: "Bhavesh ke 63 organizations mein 240+ open-source contributions hain aur 19 pull requests merge ho chuke hain — Google (aetherux, three-live), faac, libplist, Meshery aur kubernetes/website samet.\nPoori live list: thebhavesh.online/merged",
     more: {
-      en: "More detail: his merged work spans Google's aetherux and three-live, the faac audio codec, libplist, Meshery and kubernetes/website. His open-source page tracks every issue and PR live from GitHub, grouped by organization, with merged/open status and exact dates: thebhavesh.online/opensource",
-      hi: "और detail: उसका merged काम Google के aetherux और three-live, faac audio codec, libplist, Meshery और kubernetes/website में फैला है। उसकी open-source page हर issue और PR को GitHub से live दिखाती है: thebhavesh.online/opensource",
-      hinglish: "Aur detail: uska merged kaam Google ke aetherux aur three-live, faac audio codec, libplist, Meshery aur kubernetes/website mein faila hai. Uski open-source page har issue aur PR ko GitHub se live dikhati hai: thebhavesh.online/opensource",
+      en: "More detail: his merged work spans Google's aetherux and three-live, the faac audio codec, libplist, Meshery and kubernetes/website. His open-source page tracks every issue and PR live from GitHub, grouped by organization, with merged/open status and exact dates: thebhavesh.online/merged",
+      hi: "और detail: उसका merged काम Google के aetherux और three-live, faac audio codec, libplist, Meshery और kubernetes/website में फैला है। उसकी open-source page हर issue और PR को GitHub से live दिखाती है: thebhavesh.online/merged",
+      hinglish: "Aur detail: uska merged kaam Google ke aetherux aur three-live, faac audio codec, libplist, Meshery aur kubernetes/website mein faila hai. Uski open-source page har issue aur PR ko GitHub se live dikhati hai: thebhavesh.online/merged",
     },
     next: ['Security research?', 'Projects?', 'Experience?'],
   },
@@ -179,9 +179,9 @@ const TOPICS = [
     hi: "भवेश Bikaner Technical University से BTech in Computer Science Engineering कर रहा है (2025 – June 2029), CGPA 9.22/10 है। Core subjects: DSA, operating systems, DBMS, computer networks और OOP।",
     hinglish: "Bhavesh Bikaner Technical University se BTech in Computer Science Engineering kar raha hai (2025 – June 2029), CGPA 9.22/10 hai. Core subjects: DSA, operating systems, DBMS, computer networks aur OOP.",
     more: {
-      en: "Alongside college he ships real work: merged PRs in Google projects, security reports, internships and live products — his portfolio's open-source page is the proof: thebhavesh.online/opensource",
-      hi: "College के साथ-साथ वह असली काम ship करता है: Google projects में merged PRs, security reports, internships और live products — सबूत उसकी open-source page है: thebhavesh.online/opensource",
-      hinglish: "College ke saath-saath woh asli kaam ship karta hai: Google projects mein merged PRs, security reports, internships aur live products — saboot uski open-source page hai: thebhavesh.online/opensource",
+      en: "Alongside college he ships real work: merged PRs in Google projects, security reports, internships and live products — his portfolio's open-source page is the proof: thebhavesh.online/merged",
+      hi: "College के साथ-साथ वह असली काम ship करता है: Google projects में merged PRs, security reports, internships और live products — सबूत उसकी open-source page है: thebhavesh.online/merged",
+      hinglish: "College ke saath-saath woh asli kaam ship karta hai: Google projects mein merged PRs, security reports, internships aur live products — saboot uski open-source page hai: thebhavesh.online/merged",
     },
     next: ['Experience?', 'Open source work?', 'Resume?'],
   },
@@ -433,7 +433,7 @@ const DEFAULT_SUGGESTIONS = ['Open source work?', 'Security research?', 'DSA & L
 // Quick actions: real navigation, not just questions.
 const QUICK_ACTIONS = [
   { label: 'Résumé', href: '#resume' },
-  { label: 'Open Source page', href: '/opensource' },
+  { label: 'Merged PRs', href: '/merged' },
   { label: 'Contact', href: '#contact' },
   { label: 'GitHub', href: 'https://github.com/Bhavesh189' },
 ];
