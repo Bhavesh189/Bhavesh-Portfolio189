@@ -183,6 +183,14 @@ const PRIVATE_REPORTS = [
 
 const VRP_REPORTS = [
   {
+    "program": "Security email",
+    "id": "Fix 6c5436d3",
+    "url": "https://codeberg.org/mbunkus/mkvtoolnix/commit/6c5436d39a53dea264b5a06bbed728029fe12222",
+    "project": "MKVToolNix",
+    "status": "Fixed upstream \u00b7 credited in AUTHORS + NEWS",
+    "date": "2027-01-01"
+  },
+  {
     "program": "Jenkins Security",
     "id": "SECURITY-6894",
     "project": "Jenkins Build With Parameters plugin",
@@ -298,13 +306,6 @@ const VRP_REPORTS = [
     "program": "Security email",
     "id": "\u2014",
     "project": "KDE kimageformats",
-    "status": "Reported",
-    "date": "2026-12-31"
-  },
-  {
-    "program": "Security email",
-    "id": "\u2014",
-    "project": "MKVToolNix",
     "status": "Reported",
     "date": "2026-12-31"
   },
