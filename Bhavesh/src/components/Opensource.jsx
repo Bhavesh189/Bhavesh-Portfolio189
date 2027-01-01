@@ -183,6 +183,14 @@ const PRIVATE_REPORTS = [
 
 const VRP_REPORTS = [
   {
+    "program": "Mozilla Bugzilla",
+    "id": "Bug 2113271",
+    "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=2113271",
+    "project": "mozilla/pdf.js",
+    "status": "Reported \u00b7 UNCONFIRMED",
+    "date": "2027-01-01"
+  },
+  {
     "program": "Security email",
     "id": "Fix 6c5436d3",
     "url": "https://codeberg.org/mbunkus/mkvtoolnix/commit/6c5436d39a53dea264b5a06bbed728029fe12222",
