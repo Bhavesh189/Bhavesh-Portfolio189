@@ -4,7 +4,7 @@ import { FiMessageSquare, FiX, FiSend, FiMinimize2 } from 'react-icons/fi';
 import './BhaveshAI.css';
 
 // ---------------------------------------------------------------------------
-// Bhavesh AI — fully local knowledge engine, no external API, no key.
+// Bhavesh AI — server-backed assistant with a local portfolio FAQ fallback.
 //
 // Every answer comes from the verified facts below (the same numbers the
 // portfolio itself shows). The reply language follows the visitor:
@@ -486,6 +486,10 @@ export default function BhaveshAI({ autoOpen = false, open, onClose }) {
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [answerMode, setAnswerMode] = useState('portfolio');
+  const pendingRef = useRef(false);
+  const requestRef = useRef(null);
+  const mountedRef = useRef(true);
   const [suggestions, setSuggestions] = useState(DEFAULT_SUGGESTIONS);
   const topicRef = useRef(null);
   const streamRef = useRef(null);
@@ -495,8 +499,13 @@ export default function BhaveshAI({ autoOpen = false, open, onClose }) {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping, isOpen]);
 
-  useEffect(() => () => {
-    if (streamRef.current) clearInterval(streamRef.current);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      requestRef.current?.abort();
+      if (streamRef.current) clearInterval(streamRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -526,25 +535,64 @@ export default function BhaveshAI({ autoOpen = false, open, onClose }) {
       if (shown >= fullText.length) {
         clearInterval(streamRef.current);
         streamRef.current = null;
+        pendingRef.current = false;
         setIsTyping(false);
       }
     }, 16);
   }, []);
 
-  const ask = (raw) => {
-    const question = raw.trim();
-    if (!question || isTyping) return;
+  const ask = async (raw) => {
+    const question = raw.trim().slice(0, 1600);
+    if (!question || pendingRef.current) return;
+    pendingRef.current = true;
     const time = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    setMessages((prev) => [...prev, { sender: 'user', text: question, time: time() }]);
+    const next = [...messages, { sender: 'user', text: question, time: time() }];
+    setMessages(next);
     setInput('');
     setIsTyping(true);
 
+    // Always prepare a local answer in case the key is not configured, the
+    // site is hosted statically, the provider is unavailable, or quota is hit.
     const reply = answerLocally(question, { topicId: topicRef.current });
     if (reply.topicId) topicRef.current = reply.topicId;
     if (reply.next) setSuggestions(reply.next);
-
-    // Brief "thinking" dots, then the answer streams in.
-    setTimeout(() => streamReply(reply.text, time()), 350);
+    let textToShow = reply.text;
+    let mode = 'local';
+    const aborter = new AbortController();
+    requestRef.current = aborter;
+    const timeout = window.setTimeout(() => aborter.abort(), 18000);
+    try {
+      const history = [];
+      let size = 0;
+      for (const msg of next.slice(1).slice(-9).reverse()) {
+        const content = msg.text.slice(0, 1600);
+        if (!content.trim() || size + content.length > 6000) break;
+        history.unshift({ role: msg.sender === 'user' ? 'user' : 'assistant', content });
+        size += content.length;
+      }
+      const endpoint = import.meta.env.VITE_PORTFOLIO_API_URL || '/api/portfolio-chat';
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: aborter.signal,
+        body: JSON.stringify({ messages: history }),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        if (typeof data.answer === 'string' && data.answer.trim()) {
+          textToShow = data.answer.trim().slice(0, 5000);
+          mode = 'live';
+        }
+      }
+    } catch {
+      // No provider details or credentials are exposed. Use local facts.
+    } finally {
+      window.clearTimeout(timeout);
+      if (mountedRef.current) {
+        setAnswerMode(mode);
+        streamReply(textToShow, time());
+      }
+    }
   };
 
   const handleSend = (e) => {
@@ -582,7 +630,7 @@ export default function BhaveshAI({ autoOpen = false, open, onClose }) {
                 <div className="ai-profile-avatar">∞</div>
                 <div>
                   <h4 className="ai-profile-name">Bhavesh AI</h4>
-                  <span className="ai-profile-status">open source · security · DSA</span>
+                  <span className="ai-profile-status">{answerMode === 'live' ? 'AI-powered answer' : answerMode === 'local' ? 'Local portfolio FAQ' : 'open source · DSA · projects'}</span>
                 </div>
               </div>
               <div className="ai-header-actions">
@@ -595,7 +643,7 @@ export default function BhaveshAI({ autoOpen = false, open, onClose }) {
               </div>
             </div>
 
-            <div className="ai-chat-messages">
+            <div className="ai-chat-messages" role="log" aria-live="polite">
               {messages.map((msg, idx) => (
                 <div key={idx} className={`ai-message-row ${msg.sender === 'user' ? 'is-user' : 'is-bot'}`}>
                   {msg.sender === 'bot' && <div className="ai-msg-avatar">BS</div>}
@@ -621,7 +669,7 @@ export default function BhaveshAI({ autoOpen = false, open, onClose }) {
 
             <div className="ai-suggestions">
               {suggestions.map((s) => (
-                <button key={s} type="button" className="ai-suggestion-chip" onClick={() => ask(s)}>
+                <button key={s} type="button" className="ai-suggestion-chip" onClick={() => ask(s)} disabled={isTyping}>
                   {s}
                 </button>
               ))}
@@ -647,12 +695,14 @@ export default function BhaveshAI({ autoOpen = false, open, onClose }) {
                 placeholder="Ask about open source, DSA, projects..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                maxLength={300}
+                maxLength={1600}
+                aria-label="Ask about Bhavesh"
               />
-              <button type="submit" className="ai-send-btn" aria-label="Send message">
+              <button type="submit" className="ai-send-btn" aria-label="Send message" disabled={isTyping || !input.trim()}>
                 <FiSend size={16} />
               </button>
             </form>
+            <p className="ai-privacy-note">Questions may be sent to an AI provider. Do not share private information.</p>
           </motion.div>
         )}
       </AnimatePresence>
